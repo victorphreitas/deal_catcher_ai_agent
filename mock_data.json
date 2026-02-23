@@ -1,0 +1,502 @@
+[
+  {
+    "company_id": "DE_EXC_001",
+    "name": "ZukunftTech GmbH",
+    "industry": "Software",
+    "health_category_expected": "Stable",
+    "financials": [
+      {
+        "year": 2021,
+        "Bilanzsumme": 1500000,
+        "Eigenkapital": 1000000,
+        "Rueckstellungen": 100000,
+        "Verbindlichkeiten": 400000,
+        "Kurzfristige_Verbindlichkeiten": 150000,
+        "Verbindlichkeiten_LuL": 50000,
+        "Umlaufvermoegen": 800000,
+        "Vorraete": 0,
+        "Forderungen_LuL": 300000,
+        "Kassenbestand": 500000,
+        "Immaterielle_Vermoegensgegenstaende": 100000
+      },
+      {
+        "year": 2022,
+        "Bilanzsumme": 2200000,
+        "Eigenkapital": 1600000,
+        "Rueckstellungen": 150000,
+        "Verbindlichkeiten": 450000,
+        "Kurzfristige_Verbindlichkeiten": 180000,
+        "Verbindlichkeiten_LuL": 60000,
+        "Umlaufvermoegen": 1200000,
+        "Vorraete": 0,
+        "Forderungen_LuL": 400000,
+        "Kassenbestand": 800000,
+        "Immaterielle_Vermoegensgegenstaende": 120000
+      },
+      {
+        "year": 2023,
+        "Bilanzsumme": 3500000,
+        "Eigenkapital": 2700000,
+        "Rueckstellungen": 200000,
+        "Verbindlichkeiten": 600000,
+        "Kurzfristige_Verbindlichkeiten": 200000,
+        "Verbindlichkeiten_LuL": 70000,
+        "Umlaufvermoegen": 1900000,
+        "Vorraete": 0,
+        "Forderungen_LuL": 600000,
+        "Kassenbestand": 1300000,
+        "Immaterielle_Vermoegensgegenstaende": 150000
+      }
+    ]
+  },
+  {
+    "company_id": "DE_EXC_002",
+    "name": "GrueneEnergie AG",
+    "industry": "Renewable Energy",
+    "health_category_expected": "Stable",
+    "financials": [
+      {
+        "year": 2021,
+        "Bilanzsumme": 10000000,
+        "Eigenkapital": 4000000,
+        "Rueckstellungen": 1000000,
+        "Verbindlichkeiten": 5000000,
+        "Kurzfristige_Verbindlichkeiten": 1500000,
+        "Verbindlichkeiten_LuL": 500000,
+        "Umlaufvermoegen": 3000000,
+        "Vorraete": 500000,
+        "Forderungen_LuL": 1000000,
+        "Kassenbestand": 1500000,
+        "Immaterielle_Vermoegensgegenstaende": 200000
+      },
+      {
+        "year": 2022,
+        "Bilanzsumme": 11500000,
+        "Eigenkapital": 5200000,
+        "Rueckstellungen": 1100000,
+        "Verbindlichkeiten": 5200000,
+        "Kurzfristige_Verbindlichkeiten": 1400000,
+        "Verbindlichkeiten_LuL": 450000,
+        "Umlaufvermoegen": 3500000,
+        "Vorraete": 600000,
+        "Forderungen_LuL": 1200000,
+        "Kassenbestand": 1700000,
+        "Immaterielle_Vermoegensgegenstaende": 200000
+      },
+      {
+        "year": 2023,
+        "Bilanzsumme": 13000000,
+        "Eigenkapital": 7100000,
+        "Rueckstellungen": 1200000,
+        "Verbindlichkeiten": 4700000,
+        "Kurzfristige_Verbindlichkeiten": 1200000,
+        "Verbindlichkeiten_LuL": 400000,
+        "Umlaufvermoegen": 4500000,
+        "Vorraete": 700000,
+        "Forderungen_LuL": 1500000,
+        "Kassenbestand": 2300000,
+        "Immaterielle_Vermoegensgegenstaende": 200000
+      }
+    ]
+  },
+  {
+    "company_id": "DE_EXC_003",
+    "name": "MedInnovation GmbH",
+    "industry": "Biotech",
+    "health_category_expected": "Stable",
+    "financials": [
+      {
+        "year": 2021,
+        "Bilanzsumme": 2500000,
+        "Eigenkapital": 2000000,
+        "Rueckstellungen": 100000,
+        "Verbindlichkeiten": 400000,
+        "Kurzfristige_Verbindlichkeiten": 100000,
+        "Verbindlichkeiten_LuL": 50000,
+        "Umlaufvermoegen": 1500000,
+        "Vorraete": 200000,
+        "Forderungen_LuL": 300000,
+        "Kassenbestand": 1000000,
+        "Immaterielle_Vermoegensgegenstaende": 500000
+      },
+      {
+        "year": 2022,
+        "Bilanzsumme": 3600000,
+        "Eigenkapital": 2900000,
+        "Rueckstellungen": 150000,
+        "Verbindlichkeiten": 550000,
+        "Kurzfristige_Verbindlichkeiten": 150000,
+        "Verbindlichkeiten_LuL": 70000,
+        "Umlaufvermoegen": 2200000,
+        "Vorraete": 250000,
+        "Forderungen_LuL": 450000,
+        "Kassenbestand": 1500000,
+        "Immaterielle_Vermoegensgegenstaende": 500000
+      },
+      {
+        "year": 2023,
+        "Bilanzsumme": 6500000,
+        "Eigenkapital": 5400000,
+        "Rueckstellungen": 200000,
+        "Verbindlichkeiten": 900000,
+        "Kurzfristige_Verbindlichkeiten": 200000,
+        "Verbindlichkeiten_LuL": 100000,
+        "Umlaufvermoegen": 4000000,
+        "Vorraete": 300000,
+        "Forderungen_LuL": 700000,
+        "Kassenbestand": 3000000,
+        "Immaterielle_Vermoegensgegenstaende": 500000
+      }
+    ]
+  },
+  {
+    "company_id": "DE_AVG_004",
+    "name": "Bauer Logistik GmbH",
+    "industry": "Logistics",
+    "health_category_expected": "Strained",
+    "financials": [
+      {
+        "year": 2021,
+        "Bilanzsumme": 8000000,
+        "Eigenkapital": 2000000,
+        "Rueckstellungen": 1000000,
+        "Verbindlichkeiten": 5000000,
+        "Kurzfristige_Verbindlichkeiten": 2500000,
+        "Verbindlichkeiten_LuL": 1000000,
+        "Umlaufvermoegen": 3000000,
+        "Vorraete": 500000,
+        "Forderungen_LuL": 2000000,
+        "Kassenbestand": 500000,
+        "Immaterielle_Vermoegensgegenstaende": 100000
+      },
+      {
+        "year": 2022,
+        "Bilanzsumme": 8200000,
+        "Eigenkapital": 1600000,
+        "Rueckstellungen": 1200000,
+        "Verbindlichkeiten": 5400000,
+        "Kurzfristige_Verbindlichkeiten": 3000000,
+        "Verbindlichkeiten_LuL": 1200000,
+        "Umlaufvermoegen": 3200000,
+        "Vorraete": 600000,
+        "Forderungen_LuL": 2200000,
+        "Kassenbestand": 400000,
+        "Immaterielle_Vermoegensgegenstaende": 100000
+      },
+      {
+        "year": 2023,
+        "Bilanzsumme": 8300000,
+        "Eigenkapital": 1200000,
+        "Rueckstellungen": 1300000,
+        "Verbindlichkeiten": 5800000,
+        "Kurzfristige_Verbindlichkeiten": 3500000,
+        "Verbindlichkeiten_LuL": 1500000,
+        "Umlaufvermoegen": 3400000,
+        "Vorraete": 700000,
+        "Forderungen_LuL": 2500000,
+        "Kassenbestand": 200000,
+        "Immaterielle_Vermoegensgegenstaende": 100000
+      }
+    ]
+  },
+  {
+    "company_id": "DE_AVG_005",
+    "name": "StadtBaecker Kette",
+    "industry": "Retail Food",
+    "health_category_expected": "Strained",
+    "financials": [
+      {
+        "year": 2021,
+        "Bilanzsumme": 1500000,
+        "Eigenkapital": 500000,
+        "Rueckstellungen": 100000,
+        "Verbindlichkeiten": 900000,
+        "Kurzfristige_Verbindlichkeiten": 400000,
+        "Verbindlichkeiten_LuL": 200000,
+        "Umlaufvermoegen": 500000,
+        "Vorraete": 300000,
+        "Forderungen_LuL": 100000,
+        "Kassenbestand": null,
+        "Immaterielle_Vermoegensgegenstaende": 0
+      },
+      {
+        "year": 2022,
+        "Bilanzsumme": 1550000,
+        "Eigenkapital": 450000,
+        "Rueckstellungen": 150000,
+        "Verbindlichkeiten": 950000,
+        "Kurzfristige_Verbindlichkeiten": 450000,
+        "Verbindlichkeiten_LuL": 250000,
+        "Umlaufvermoegen": 520000,
+        "Vorraete": 320000,
+        "Forderungen_LuL": 120000,
+        "Kassenbestand": null,
+        "Immaterielle_Vermoegensgegenstaende": 0
+      },
+      {
+        "year": 2023,
+        "Bilanzsumme": 1600000,
+        "Eigenkapital": 400000,
+        "Rueckstellungen": 200000,
+        "Verbindlichkeiten": 1000000,
+        "Kurzfristige_Verbindlichkeiten": 550000,
+        "Verbindlichkeiten_LuL": 350000,
+        "Umlaufvermoegen": 500000,
+        "Vorraete": 350000,
+        "Forderungen_LuL": 100000,
+        "Kassenbestand": null,
+        "Immaterielle_Vermoegensgegenstaende": 0
+      }
+    ]
+  },
+  {
+    "company_id": "DE_AVG_006",
+    "name": "Mittelstand Maschinenbau AG",
+    "industry": "Manufacturing",
+    "health_category_expected": "At Risk",
+    "financials": [
+      {
+        "year": 2021,
+        "Bilanzsumme": 20000000,
+        "Eigenkapital": 5000000,
+        "Rueckstellungen": 3000000,
+        "Verbindlichkeiten": 12000000,
+        "Kurzfristige_Verbindlichkeiten": 6000000,
+        "Verbindlichkeiten_LuL": 3000000,
+        "Umlaufvermoegen": 8000000,
+        "Vorraete": 4000000,
+        "Forderungen_LuL": 3000000,
+        "Kassenbestand": 1000000,
+        "Immaterielle_Vermoegensgegenstaende": 500000
+      },
+      {
+        "year": 2022,
+        "Bilanzsumme": 20500000,
+        "Eigenkapital": 3000000,
+        "Rueckstellungen": 3500000,
+        "Verbindlichkeiten": 14000000,
+        "Kurzfristige_Verbindlichkeiten": 8000000,
+        "Verbindlichkeiten_LuL": 4000000,
+        "Umlaufvermoegen": 7500000,
+        "Vorraete": 4500000,
+        "Forderungen_LuL": 2500000,
+        "Kassenbestand": 500000,
+        "Immaterielle_Vermoegensgegenstaende": 500000
+      },
+      {
+        "year": 2023,
+        "Bilanzsumme": 21000000,
+        "Eigenkapital": 1500000,
+        "Rueckstellungen": 4000000,
+        "Verbindlichkeiten": 15500000,
+        "Kurzfristige_Verbindlichkeiten": 10000000,
+        "Verbindlichkeiten_LuL": 5500000,
+        "Umlaufvermoegen": 7000000,
+        "Vorraete": 5000000,
+        "Forderungen_LuL": 1800000,
+        "Kassenbestand": 200000,
+        "Immaterielle_Vermoegensgegenstaende": 500000
+      }
+    ]
+  },
+  {
+    "company_id": "DE_AVG_007",
+    "name": "TextilWerke GmbH",
+    "industry": "Textiles",
+    "health_category_expected": "At Risk",
+    "financials": [
+      {
+        "year": 2021,
+        "Bilanzsumme": 3000000,
+        "Eigenkapital": 500000,
+        "Rueckstellungen": 500000,
+        "Verbindlichkeiten": 2000000,
+        "Kurzfristige_Verbindlichkeiten": 1200000,
+        "Verbindlichkeiten_LuL": 800000,
+        "Umlaufvermoegen": 1500000,
+        "Vorraete": 800000,
+        "Forderungen_LuL": 500000,
+        "Kassenbestand": 200000,
+        "Immaterielle_Vermoegensgegenstaende": 50000
+      },
+      {
+        "year": 2022,
+        "Bilanzsumme": 3100000,
+        "Eigenkapital": 300000,
+        "Rueckstellungen": 600000,
+        "Verbindlichkeiten": 2200000,
+        "Kurzfristige_Verbindlichkeiten": 1500000,
+        "Verbindlichkeiten_LuL": 1000000,
+        "Umlaufvermoegen": 1400000,
+        "Vorraete": 900000,
+        "Forderungen_LuL": 400000,
+        "Kassenbestand": 100000,
+        "Immaterielle_Vermoegensgegenstaende": 50000
+      },
+      {
+        "year": 2023,
+        "Bilanzsumme": 3200000,
+        "Eigenkapital": 100000,
+        "Rueckstellungen": 700000,
+        "Verbindlichkeiten": 2400000,
+        "Kurzfristige_Verbindlichkeiten": 1800000,
+        "Verbindlichkeiten_LuL": 1300000,
+        "Umlaufvermoegen": 1300000,
+        "Vorraete": 1000000,
+        "Forderungen_LuL": 250000,
+        "Kassenbestand": 50000,
+        "Immaterielle_Vermoegensgegenstaende": 50000
+      }
+    ]
+  },
+  {
+    "company_id": "DE_BAD_008",
+    "name": "AltMode Retail GmbH",
+    "industry": "Fashion Retail",
+    "health_category_expected": "Acute Crisis",
+    "financials": [
+      {
+        "year": 2021,
+        "Bilanzsumme": 6000000,
+        "Eigenkapital": 500000,
+        "Rueckstellungen": 1000000,
+        "Verbindlichkeiten": 4500000,
+        "Kurzfristige_Verbindlichkeiten": 3000000,
+        "Verbindlichkeiten_LuL": 1500000,
+        "Umlaufvermoegen": 3500000,
+        "Vorraete": 2500000,
+        "Forderungen_LuL": 800000,
+        "Kassenbestand": 200000,
+        "Immaterielle_Vermoegensgegenstaende": 0
+      },
+      {
+        "year": 2022,
+        "Bilanzsumme": 5500000,
+        "Eigenkapital": -200000,
+        "Rueckstellungen": 1200000,
+        "Verbindlichkeiten": 4500000,
+        "Kurzfristige_Verbindlichkeiten": 3500000,
+        "Verbindlichkeiten_LuL": 2000000,
+        "Umlaufvermoegen": 3000000,
+        "Vorraete": 2400000,
+        "Forderungen_LuL": 500000,
+        "Kassenbestand": 100000,
+        "Immaterielle_Vermoegensgegenstaende": 0
+      },
+      {
+        "year": 2023,
+        "Bilanzsumme": 4800000,
+        "Eigenkapital": -1000000,
+        "Rueckstellungen": 1500000,
+        "Verbindlichkeiten": 4300000,
+        "Kurzfristige_Verbindlichkeiten": 4000000,
+        "Verbindlichkeiten_LuL": 2800000,
+        "Umlaufvermoegen": 2500000,
+        "Vorraete": 2200000,
+        "Forderungen_LuL": 250000,
+        "Kassenbestand": 50000,
+        "Immaterielle_Vermoegensgegenstaende": 0
+      }
+    ]
+  },
+  {
+    "company_id": "DE_BAD_009",
+    "name": "KryptoHype AG",
+    "industry": "Crypto",
+    "health_category_expected": "Acute Crisis",
+    "financials": [
+      {
+        "year": 2021,
+        "Bilanzsumme": 4000000,
+        "Eigenkapital": 1000000,
+        "Rueckstellungen": 500000,
+        "Verbindlichkeiten": 2500000,
+        "Kurzfristige_Verbindlichkeiten": 2000000,
+        "Verbindlichkeiten_LuL": 500000,
+        "Umlaufvermoegen": 2500000,
+        "Vorraete": 0,
+        "Forderungen_LuL": 500000,
+        "Kassenbestand": 2000000,
+        "Immaterielle_Vermoegensgegenstaende": 1000000
+      },
+      {
+        "year": 2022,
+        "Bilanzsumme": 2500000,
+        "Eigenkapital": -500000,
+        "Rueckstellungen": 500000,
+        "Verbindlichkeiten": 2500000,
+        "Kurzfristige_Verbindlichkeiten": 2400000,
+        "Verbindlichkeiten_LuL": 800000,
+        "Umlaufvermoegen": 1000000,
+        "Vorraete": 0,
+        "Forderungen_LuL": 800000,
+        "Kassenbestand": 200000,
+        "Immaterielle_Vermoegensgegenstaende": 1000000
+      },
+      {
+        "year": 2023,
+        "Bilanzsumme": 1000000,
+        "Eigenkapital": -2000000,
+        "Rueckstellungen": 500000,
+        "Verbindlichkeiten": 2500000,
+        "Kurzfristige_Verbindlichkeiten": 2500000,
+        "Verbindlichkeiten_LuL": 1000000,
+        "Umlaufvermoegen": 200000,
+        "Vorraete": 0,
+        "Forderungen_LuL": 150000,
+        "Kassenbestand": 50000,
+        "Immaterielle_Vermoegensgegenstaende": 800000
+      }
+    ]
+  },
+  {
+    "company_id": "DE_BAD_010",
+    "name": "RostigesMetall GmbH",
+    "industry": "Heavy Industry",
+    "health_category_expected": "Acute Crisis",
+    "financials": [
+      {
+        "year": 2021,
+        "Bilanzsumme": 25000000,
+        "Eigenkapital": 2000000,
+        "Rueckstellungen": 6000000,
+        "Verbindlichkeiten": 17000000,
+        "Kurzfristige_Verbindlichkeiten": 8000000,
+        "Verbindlichkeiten_LuL": 4000000,
+        "Umlaufvermoegen": 10000000,
+        "Vorraete": 6000000,
+        "Forderungen_LuL": 3000000,
+        "Kassenbestand": 1000000,
+        "Immaterielle_Vermoegensgegenstaende": 2000000
+      },
+      {
+        "year": 2022,
+        "Bilanzsumme": 24000000,
+        "Eigenkapital": 0,
+        "Rueckstellungen": 6500000,
+        "Verbindlichkeiten": 17500000,
+        "Kurzfristige_Verbindlichkeiten": 10000000,
+        "Verbindlichkeiten_LuL": 6000000,
+        "Umlaufvermoegen": 8000000,
+        "Vorraete": 5500000,
+        "Forderungen_LuL": 2000000,
+        "Kassenbestand": 500000,
+        "Immaterielle_Vermoegensgegenstaende": 2000000
+      },
+      {
+        "year": 2023,
+        "Bilanzsumme": 21000000,
+        "Eigenkapital": -2500000,
+        "Rueckstellungen": 6000000,
+        "Verbindlichkeiten": 17500000,
+        "Kurzfristige_Verbindlichkeiten": 13000000,
+        "Verbindlichkeiten_LuL": 9000000,
+        "Umlaufvermoegen": 6000000,
+        "Vorraete": 5000000,
+        "Forderungen_LuL": 900000,
+        "Kassenbestand": 100000,
+        "Immaterielle_Vermoegensgegenstaende": 2000000
+      }
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+# Deal Catcher AI Agent — Cérebro
+# Python 3.11+
+
+# Variáveis de ambiente (.env)
+python-dotenv>=1.0,<2
+
+# Modelagem e validação
+pydantic>=2.0,<3
+
+# LangChain (lógica do agente)
+langchain>=0.3
+langchain-core>=0.3
+langchain-community>=0.3
+langchain-huggingface>=0.1
+
+# Integrações Cloud (Big Tech Fallbacks & Roteamento)
+langchain-google-genai>=1.0.3
+langchain-openai>=0.1.3
+
+# LLM local via Hugging Face (DragonLLM/Llama-Open-Finance-8B)
+transformers>=4.40
+torch>=2.0
+accelerate>=0.30
+safetensors>=0.4
+
+# Opcional: versão quantizada para menos VRAM (use DragonLLM/Llama-Open-Finance-8B-FP8 + bitsandbytes)
+# bitsandbytes>=0.43
