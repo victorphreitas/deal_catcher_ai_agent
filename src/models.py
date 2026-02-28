@@ -27,6 +27,7 @@ class YearlyFinancials(BaseModel):
     Forderungen_LuL: float = Field(default=0, description="Contas a receber / Trade receivables")
     Kassenbestand: Optional[float] = Field(default=None, description="Caixa e equivalentes; nulo = dado não disponível")
     Immaterielle_Vermoegensgegenstaende: float = Field(default=0, description="Ativos intangíveis")
+    net_income: Optional[float] = Field(default=None, description="Jahresergebnis / Net Income (EUR); opcional, preenchido pelo mapper da API")
 
 
 class CompanyRaw(BaseModel):
@@ -36,6 +37,16 @@ class CompanyRaw(BaseModel):
     industry: str
     health_category_expected: str = Field(default="", description="Apenas referência")
     financials: list[YearlyFinancials] = Field(..., min_length=1)
+    net_income_eur: Optional[float] = Field(
+        default=None,
+        description="Jahresergebnis (Net Income) do ano mais recente (t) em EUR; preenchido pelo mapper da API",
+    )
+    # Contato e gestão (preenchidos pelo mapper da API quando disponíveis)
+    address_formatted: str = Field(default="", description="Endereço formatado (address.formatted_value)")
+    management_names: list[str] = Field(default_factory=list, description="Nomes de diretores/proprietários (representation DIRECTOR/OWNER)")
+    email: Optional[str] = Field(default=None, description="E-mail de contato")
+    website: Optional[str] = Field(default=None, description="URL do site")
+    linkedin_url: Optional[str] = Field(default=None, description="URL do LinkedIn (contact.social_media.linkedin)")
 
 
 def load_mock_companies(path: str | Path) -> list[CompanyRaw]:

@@ -4,6 +4,9 @@
 # Variáveis de ambiente (.env)
 python-dotenv>=1.0,<2
 
+# HTTP (API OpenRegister)
+requests>=2.28,<3
+
 # Modelagem e validação
 pydantic>=2.0,<3
 

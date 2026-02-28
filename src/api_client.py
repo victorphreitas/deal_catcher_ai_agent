@@ -1,0 +1,359 @@
+"""
+Cliente OpenRegister via requests (REST) com cache local.
+API Key: OPENREGISTER_API_KEY. Cache: cache_empresas.json (anti-duplicação).
+"""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from typing import Any, Optional
+
+import requests
+
+from .models import CompanyRaw, YearlyFinancials
+
+
+BASE_URL = "https://api.openregister.de/v1"
+DEFAULT_CACHE_PATH = "cache_empresas.json"
+DEFAULT_SEARCH_BATCH_SIZE = 10
+
+# Contador para log de contato apenas nas primeiras N empresas
+_contact_inspect_count = 0
+_contact_inspect_max = 3
+
+
+def _get_search_batch_size() -> int:
+    """Lê SEARCH_BATCH_SIZE do .env (int); padrão 10 se ausente ou inválido."""
+    try:
+        raw = (os.getenv("SEARCH_BATCH_SIZE") or "").strip() or str(DEFAULT_SEARCH_BATCH_SIZE)
+        return max(1, int(raw))
+    except (ValueError, TypeError):
+        return DEFAULT_SEARCH_BATCH_SIZE
+
+
+def _get_target_keywords() -> list[str]:
+    """
+    Lê TARGET_KEYWORDS do .env (string separada por vírgulas).
+    Retorna lista de palavras-chave já trimadas; lista vazia se variável ausente ou vazia.
+    """
+    raw = (os.getenv("TARGET_KEYWORDS") or "").strip()
+    if not raw:
+        return []
+    return [k.strip() for k in raw.split(",") if k.strip()]
+
+
+def _cents_to_eur(value: Optional[int | float]) -> Optional[float]:
+    """Converte valor em centavos (API) para EUR. Retorna None se a entrada for None ou inválida."""
+    if value is None:
+        return None
+    try:
+        return float(value) / 100.0
+    except (TypeError, ValueError):
+        return None
+
+
+def _get(obj: Any, key: str, default: Any = None) -> Any:
+    """Obtém chave de dict ou atributo de objeto."""
+    if obj is None:
+        return default
+    if isinstance(obj, dict):
+        return obj.get(key, default)
+    return getattr(obj, key, default)
+
+
+def _log_contact_sample(company_id: str, data: dict[str, Any]) -> None:
+    """Log de amostra de contato/gestão para inspeção (primeiras N empresas)."""
+    addr = data.get("address") or {}
+    address_val = addr.get("formatted_value") if isinstance(addr, dict) else getattr(addr, "formatted_value", None)
+    contact = data.get("contact") or {}
+    email = contact.get("email") if isinstance(contact, dict) else getattr(contact, "email", None)
+    website = contact.get("website_url") if isinstance(contact, dict) else getattr(contact, "website_url", None)
+    representation = data.get("representation") or []
+    if not isinstance(representation, list):
+        representation = []
+    gestao = [r.get("name") if isinstance(r, dict) else getattr(r, "name", None) for r in representation]
+    social_media = contact.get("social_media") if isinstance(contact, dict) else getattr(contact, "social_media", None)
+    linkedin = social_media.get("linkedin") if isinstance(social_media, dict) else None
+
+    print(f"--- INFO CONTATO [{company_id}] ---")
+    print(f"📍 Endereço: {address_val}")
+    print(f"📧 E-mail: {email}")
+    print(f"🔗 Website: {website}")
+    print(f"👥 Gestão: {gestao}")
+    print(f"🔗 LinkedIn (contact.social_media): {'sim' if linkedin else 'não'}")
+
+
+def _indicators_to_financials(indicators: Any) -> list[YearlyFinancials]:
+    """
+    Mapeia lista bruta da API (chave "indicators", valores em centavos)
+    para list[YearlyFinancials] no formato esperado por src.models.
+    """
+    if not indicators:
+        return []
+    out: list[YearlyFinancials] = []
+    for ind in indicators:
+        raw = ind if isinstance(ind, dict) else {}
+        if hasattr(ind, "__dict__"):
+            raw = {k: getattr(ind, k, None) for k in dir(ind) if not k.startswith("_")}
+        date_val = _get(ind, "date") or raw.get("date")
+        if not date_val:
+            continue
+        year_str = str(date_val)[:4]
+        try:
+            year = int(year_str)
+        except (TypeError, ValueError):
+            continue
+        if year < 2000 or year > 2030:
+            continue
+
+        balance_sheet_total = _get(ind, "balance_sheet_total") or raw.get("balance_sheet_total")
+        equity = _get(ind, "equity") or raw.get("equity")
+        liabilities = _get(ind, "liabilities") or raw.get("liabilities")
+        cash = _get(ind, "cash") or raw.get("cash")
+        pension_provisions = _get(ind, "pension_provisions") or raw.get("pension_provisions")
+        materials = _get(ind, "materials") or raw.get("materials")
+        net_income_cents = _get(ind, "net_income") or raw.get("net_income")
+
+        bilanz = _cents_to_eur(balance_sheet_total) or 0.0
+        eigenkapital = _cents_to_eur(equity) or 0.0
+        verbindlichkeiten = _cents_to_eur(liabilities) or 0.0
+        kassenbestand = _cents_to_eur(cash)
+        rueckstellungen = _cents_to_eur(pension_provisions) or 0.0
+        vorraete = _cents_to_eur(materials) or 0.0
+        net_income_eur = _cents_to_eur(net_income_cents) if (net_income_cents is not None and net_income_cents != 0) else None
+
+        umlauf = max(
+            (kassenbestand or 0.0) + vorraete,
+            bilanz * 0.4 if bilanz else 0.0,
+        )
+        kv = verbindlichkeiten * 0.5 if verbindlichkeiten else 0.0
+
+        try:
+            out.append(
+                YearlyFinancials(
+                    year=year,
+                    Bilanzsumme=max(bilanz, 0.0),
+                    Eigenkapital=eigenkapital,
+                    Rueckstellungen=rueckstellungen,
+                    Verbindlichkeiten=verbindlichkeiten,
+                    Kurzfristige_Verbindlichkeiten=kv,
+                    Verbindlichkeiten_LuL=0.0,
+                    Umlaufvermoegen=umlauf,
+                    Vorraete=vorraete,
+                    Forderungen_LuL=0.0,
+                    Kassenbestand=kassenbestand,
+                    Immaterielle_Vermoegensgegenstaende=0.0,
+                    net_income=net_income_eur,
+                )
+            )
+        except Exception:
+            continue
+    return sorted(out, key=lambda f: f.year)
+
+
+def map_api_response_to_company_raw(company_id: str, api_response: dict[str, Any]) -> Optional[CompanyRaw]:
+    """
+    Mapeia a resposta bruta da API (GET /v1/company/{id}) para o formato
+    exato que src.models espera (mesmo que load_mock_companies retornava).
+    """
+    if not api_response:
+        return None
+    indicators = api_response.get("indicators") or []
+    financials = _indicators_to_financials(indicators)
+    if not financials:
+        return None
+
+    name_obj = api_response.get("name")
+    if isinstance(name_obj, dict):
+        name = (name_obj.get("name") or name_obj.get("value") or "").strip() or company_id
+    else:
+        name = (str(name_obj).strip() if name_obj else "") or company_id
+
+    industry = "Unknown"
+    industry_codes = api_response.get("industry_codes")
+    if industry_codes and isinstance(industry_codes, dict):
+        wz = industry_codes.get("WZ2025") or industry_codes.get("wz2025")
+        if isinstance(wz, list) and wz:
+            first = wz[0]
+            code = first.get("code") if isinstance(first, dict) else getattr(first, "code", None)
+            if code:
+                industry = str(code)
+    purpose_obj = api_response.get("purpose")
+    if industry == "Unknown" and purpose_obj:
+        purpose_str = (
+            purpose_obj.get("purpose") if isinstance(purpose_obj, dict) else str(purpose_obj)
+        )
+        if purpose_str:
+            industry = (purpose_str[:200] + "…") if len(purpose_str) > 200 else purpose_str
+
+    try:
+        last_year_net_income = financials[-1].net_income if financials else None
+        # Contato e gestão
+        addr = api_response.get("address") or {}
+        address_formatted = (addr.get("formatted_value") or "").strip() if isinstance(addr, dict) else ""
+        representation = api_response.get("representation") or []
+        if not isinstance(representation, list):
+            representation = []
+        management_names = []
+        for r in representation:
+            item = r if isinstance(r, dict) else {}
+            role = (item.get("role") or item.get("position") or getattr(r, "role", None) or getattr(r, "position", "") or "").upper()
+            if "DIRECTOR" in role or "OWNER" in role or "GESCHÄFTSFÜHRER" in role.upper():
+                n = (item.get("name") or getattr(r, "name", None) or "").strip()
+                if n and n not in management_names:
+                    management_names.append(n)
+        contact = api_response.get("contact") or {}
+        if not isinstance(contact, dict):
+            contact = {}
+        email = (contact.get("email") or "").strip() or None
+        website = (contact.get("website_url") or "").strip() or None
+        social_media = contact.get("social_media") or {}
+        if not isinstance(social_media, dict):
+            social_media = {}
+        linkedin_url = (social_media.get("linkedin") or "").strip() or None
+        return CompanyRaw(
+            company_id=str(company_id),
+            name=name,
+            industry=industry,
+            health_category_expected="",
+            financials=financials,
+            net_income_eur=last_year_net_income,
+            address_formatted=address_formatted,
+            management_names=management_names,
+            email=email,
+            website=website,
+            linkedin_url=linkedin_url,
+        )
+    except Exception:
+        return None
+
+
+class OpenRegisterClient:
+    """
+    Cliente da API OpenRegister com cache local (cache_empresas.json).
+    Antes de chamar a API em get_company_financials, verifica o cache.
+    """
+
+    def __init__(self, api_key: Optional[str] = None, cache_path: Optional[str | Path] = None):
+        self.api_key = (api_key or os.getenv("OPENREGISTER_API_KEY") or "").strip()
+        if not self.api_key:
+            raise ValueError(
+                "OPENREGISTER_API_KEY não definida. Defina no .env ou passe api_key."
+            )
+        self._session = requests.Session()
+        self._session.headers.update({
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        })
+        self._cache_path = Path(cache_path or DEFAULT_CACHE_PATH)
+
+    def _load_cache(self) -> dict[str, Any]:
+        if not self._cache_path.exists():
+            return {}
+        try:
+            with open(self._cache_path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except (json.JSONDecodeError, OSError):
+            return {}
+
+    def _save_cache(self, data: dict[str, Any]) -> None:
+        with open(self._cache_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+
+    def search_target_companies(
+        self,
+        page: int = 1,
+        per_page: Optional[int] = None,
+    ) -> list[dict]:
+        """
+        POST /v1/search/company com filtros (net_income <= 1M, active=true) e opcionalmente
+        query por TARGET_KEYWORDS (OR: uma chamada por keyword, resultados unificados por company_id).
+        per_page usa SEARCH_BATCH_SIZE do .env se não informado (padrão 10).
+        """
+        if per_page is None:
+            per_page = _get_search_batch_size()
+        keywords = _get_target_keywords()
+        base_filters = [
+            {"field": "net_income", "max": "100000000"},
+            {"field": "active", "value": "true"},
+        ]
+
+        if not keywords:
+            payload = {
+                "filters": base_filters,
+                "pagination": {"page": page, "per_page": per_page},
+            }
+            resp = self._session.post(
+                f"{BASE_URL}/search/company",
+                json=payload,
+                timeout=30,
+            )
+            resp.raise_for_status()
+            data = resp.json()
+            results = data.get("results") or data.get("data") or []
+            if isinstance(results, dict):
+                results = results.get("items") or results.get("results") or []
+            return list(results) if isinstance(results, list) else []
+
+        seen_ids: set[str] = set()
+        merged: list[dict] = []
+        for keyword in keywords:
+            if len(merged) >= per_page:
+                break
+            payload = {
+                "query": {"value": keyword},
+                "filters": base_filters,
+                "pagination": {"page": page, "per_page": per_page},
+            }
+            resp = self._session.post(
+                f"{BASE_URL}/search/company",
+                json=payload,
+                timeout=30,
+            )
+            resp.raise_for_status()
+            data = resp.json()
+            results = data.get("results") or data.get("data") or []
+            if isinstance(results, dict):
+                results = results.get("items") or results.get("results") or []
+            if not isinstance(results, list):
+                continue
+            for item in results:
+                cid = item.get("id") or item.get("company_id") or ""
+                if cid and cid not in seen_ids:
+                    seen_ids.add(cid)
+                    merged.append(item)
+                    if len(merged) >= per_page:
+                        break
+        return merged[:per_page]
+
+    def get_company_financials(self, company_id: str) -> tuple[Optional[dict], bool]:
+        """
+        Obtém dados da empresa (GET /v1/company/{company_id}).
+        Retorna (resposta_bruta, from_cache).
+        Se estiver no cache, retorna (dados, True). Senão, chama a API, salva no cache e retorna (dados, False).
+        """
+        global _contact_inspect_count
+        cache = self._load_cache()
+        if company_id in cache:
+            data = cache[company_id]
+            if data is not None and _contact_inspect_count < _contact_inspect_max:
+                _log_contact_sample(company_id, data)
+                _contact_inspect_count += 1
+            return cache[company_id], True
+
+        resp = self._session.get(
+            f"{BASE_URL}/company/{company_id}",
+            timeout=30,
+        )
+        if resp.status_code == 404:
+            return None, False
+        resp.raise_for_status()
+        data = resp.json()
+        if _contact_inspect_count < _contact_inspect_max:
+            _log_contact_sample(company_id, data)
+            _contact_inspect_count += 1
+        cache[company_id] = data
+        self._save_cache(cache)
+        return data, False

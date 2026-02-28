@@ -154,6 +154,12 @@ class CompanyFinancialSummary:
     ratio_overview: str = ""
     narrative: str = ""
     data_gaps_note: str = ""
+    # Contato e gestão (repasse do CompanyRaw para o e-mail)
+    address_formatted: str = ""
+    management_names: list[str] = field(default_factory=list)
+    email: Optional[str] = None
+    website: Optional[str] = None
+    linkedin_url: Optional[str] = None
 
 
 def compute_summary(company: CompanyRaw) -> CompanyFinancialSummary:
@@ -166,6 +172,11 @@ def compute_summary(company: CompanyRaw) -> CompanyFinancialSummary:
         company_id=company.company_id,
         name=company.name,
         industry=company.industry,
+        address_formatted=getattr(company, "address_formatted", "") or "",
+        management_names=getattr(company, "management_names", None) or [],
+        email=getattr(company, "email", None),
+        website=getattr(company, "website", None),
+        linkedin_url=getattr(company, "linkedin_url", None),
     )
     if not years:
         return summary

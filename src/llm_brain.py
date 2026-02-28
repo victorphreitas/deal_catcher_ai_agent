@@ -65,6 +65,14 @@ class LLMScoreResult:
     ratio_overview: str = ""
     provider: str = ""
     raw_output: str = ""
+    last_year_net_income_eur: Optional[float] = None
+    is_profit_hidden: bool = False
+    # Contato e gestão (para seção Kontakt & Management no e-mail)
+    address_formatted: str = ""
+    management_names: list[str] = field(default_factory=list)
+    email: Optional[str] = None
+    website: Optional[str] = None
+    linkedin_url: Optional[str] = None
 
     @property
     def justification(self) -> str:
@@ -83,7 +91,9 @@ Formato de saída obrigatório:
 - Top 5 Warning Signals: cada item com ratio, valor, tendência e relevância (ex.: "Current Ratio: 0,62 (t); tendência em queda; liquidez crítica")
 - Ratio Overview: use a tabela (t, t-1, t-2) fornecida nos dados
 - Diagnosis em 5 partes: Solvência, Liquidez, Refinancing, Working Capital, Balance Sheet Quality (1–2 frases cada)
-- Data Gaps e Next Review Steps (ex.: verificar notas para vencimentos, subordinação, going concern)"""
+- Data Gaps e Next Review Steps (ex.: verificar notas para vencimentos, subordinação, going concern)
+
+Caso o lucro líquido (Jahresergebnis) não conste nos dados fornecidos (estiver ausente ou "Não informado"), inclua nos "Próximos Passos" (next_review_steps) a recomendação de que o investidor acesse o unternehmensregister.de para obter o balanço completo (Jahresabschluss) e verificar a rentabilidade real."""
 
 REPORT_USER = """Dados fornecidos (Score e Categoria já calculados; métricas, histórico e Ratio Overview):
 
@@ -324,4 +334,10 @@ def analyze_company(
         ratio_overview=summary.ratio_overview,
         provider=provider,
         raw_output="",
+        is_profit_hidden=False,
+        address_formatted=getattr(summary, "address_formatted", "") or "",
+        management_names=getattr(summary, "management_names", None) or [],
+        email=getattr(summary, "email", None),
+        website=getattr(summary, "website", None),
+        linkedin_url=getattr(summary, "linkedin_url", None),
     )
