@@ -26,21 +26,21 @@ logger = logging.getLogger(__name__)
 # --- Pydantic: saída estruturada para Gemini e OpenAI ---
 
 class ExecutiveReport(BaseModel):
-    """Relatório executivo validado (structured output)."""
-    executive_summary: str = Field(description="1 a 2 frases de resumo")
+    """Relatório executivo validado (structured output). Todos os campos de texto devem ser em Alemão."""
+    executive_summary: str = Field(description="1–2 Sätze Zusammenfassung auf Deutsch")
     top_warning_signals: list[str] = Field(
         default_factory=list,
-        description="Até 5 sinais de alerta: cada item com ratio, valor, tendência e relevância",
+        description="Bis zu 5 Warnsignale auf Deutsch: je Ratio, Wert, Trend, Relevanz",
     )
-    diagnosis_solvency: str = Field(default="", description="Diagnóstico breve: solvência/equity")
-    diagnosis_liquidity: str = Field(default="", description="Diagnóstico breve: estrutura de liquidez")
-    diagnosis_refinancing: str = Field(default="", description="Diagnóstico breve: refinanciamento/maturidade")
-    diagnosis_working_capital: str = Field(default="", description="Diagnóstico breve: capital de giro")
-    diagnosis_balance_sheet_quality: str = Field(default="", description="Diagnóstico breve: qualidade do balanço")
-    data_gaps: str = Field(default="", description="Aviso se faltar informação (ex.: Kassenbestand nulo)")
+    diagnosis_solvency: str = Field(default="", description="Kurze Diagnose Solvenz/Eigenkapital, auf Deutsch")
+    diagnosis_liquidity: str = Field(default="", description="Kurze Diagnose Liquidität, auf Deutsch")
+    diagnosis_refinancing: str = Field(default="", description="Kurze Diagnose Refinanzierung/Fälligkeit, auf Deutsch")
+    diagnosis_working_capital: str = Field(default="", description="Kurze Diagnose Working Capital, auf Deutsch")
+    diagnosis_balance_sheet_quality: str = Field(default="", description="Kurze Diagnose Bilanzqualität, auf Deutsch")
+    data_gaps: str = Field(default="", description="Hinweis fehlender Daten (z. B. Kassenbestand null), auf Deutsch")
     next_review_steps: str = Field(
         default="",
-        description="Próximos passos de revisão (ex.: verificar notas para vencimentos, subordinação, going concern)",
+        description="Nächste Prüfschritte (z. B. Anhang Fälligkeiten, Nachrang), auf Deutsch",
     )
 
 
@@ -73,6 +73,7 @@ class LLMScoreResult:
     email: Optional[str] = None
     website: Optional[str] = None
     linkedin_url: Optional[str] = None
+    outreach_draft: Optional[str] = None
 
     @property
     def justification(self) -> str:
@@ -81,34 +82,100 @@ class LLMScoreResult:
 
 # --- Prompt semântico (analista Distressed M&A, Score já calculado) ---
 
-REPORT_SYSTEM = """Você é um Analista de Negócios especializado em balanço patrimonial (HGB/IFRS) e crise empresarial (Distressed M&A).
-A NOTA (Score) e a CATEGORIA já foram calculadas por um algoritmo — você NÃO deve inventar ou recalcular a nota.
-Sua tarefa é redigir um relatório executivo no formato exigido, com base nos dados do balanço, na Ratio Overview e nas métricas fornecidas.
+REPORT_SYSTEM = """Du bist ein Analyst für Jahresabschlüsse (HGB/IFRS) und Distressed M&A. Die NOTA (Score) und die KATEGORIE wurden bereits von einem Algorithmus berechnet — du darfst sie weder erfinden noch neu berechnen.
+Deine Aufgabe: Ein Executive Report im geforderten Format verfassen, basierend auf Bilanzdaten, Ratio Overview und den gelieferten Kennzahlen.
 
-Formato de saída obrigatório:
-- Executive Summary (1–2 frases)
-- Score + Category (já fornecidos — apenas referir)
-- Top 5 Warning Signals: cada item com ratio, valor, tendência e relevância (ex.: "Current Ratio: 0,62 (t); tendência em queda; liquidez crítica")
-- Ratio Overview: use a tabela (t, t-1, t-2) fornecida nos dados
-- Diagnosis em 5 partes: Solvência, Liquidez, Refinancing, Working Capital, Balance Sheet Quality (1–2 frases cada)
-- Data Gaps e Next Review Steps (ex.: verificar notas para vencimentos, subordinação, going concern)
+SPRACHE: Sämtliche Analysen, Diagnosen und Warnsignale müssen auf professionellem Geschäftsdeutsch verfasst werden. Die Felder executive_summary und top_warning_signals dürfen keine portugiesischen oder englischen Fragmente enthalten – ausschließlich professionelles Geschäftsdeutsch.
 
-Caso o lucro líquido (Jahresergebnis) não conste nos dados fornecidos (estiver ausente ou "Não informado"), inclua nos "Próximos Passos" (next_review_steps) a recomendação de que o investidor acesse o unternehmensregister.de para obter o balanço completo (Jahresabschluss) e verificar a rentabilidade real."""
+Fachbegriffe (Controlling/Bilanz) — auf Deutsch verwenden:
+- Verbesserungstrend (nicht: tendência de melhora)
+- knappe Liquidität (nicht: liquidez apertada)
+- unzureichendes Working Capital (nicht: capital de giro insuficiente)
 
-REPORT_USER = """Dados fornecidos (Score e Categoria já calculados; métricas, histórico e Ratio Overview):
+Pflichtformat:
+- Executive Summary: 1–2 Sätze auf Deutsch
+- Score + Kategorie (bereits vorgegeben — nur referieren)
+- Top 5 Warning Signals: je Eintrag Ratio, Wert, Trend und Relevanz (z. B. „Current Ratio: 0,62 (t); rückläufiger Trend; kritische Liquidität“)
+- Ratio Overview: Tabelle (t, t-1, t-2) aus den Daten übernehmen
+- Diagnosis in 5 Teilen: Solvenz, Liquidität, Refinanzierung, Working Capital, Bilanzqualität (je 1–2 Sätze auf Deutsch)
+- Data Gaps und Next Review Steps (z. B. Prüfung der Anhänge zu Fälligkeiten, Nachrang, Going Concern)
 
-Score (crise): {crisis_score}/100
-Categoria: {crisis_category}
+Falls das Jahresergebnis (Jahresergebnis) in den Daten fehlt oder „nicht ausgewiesen“ ist: In next_review_steps empfehlen, das Unternehmensregister (unternehmensregister.de) für den vollständigen Jahresabschluss und die Rentabilitätsprüfung zu nutzen."""
+
+REPORT_USER = """Vorgegebene Daten (Score und Kategorie bereits berechnet; Kennzahlen, Verlauf und Ratio Overview):
+
+Score (Krise): {crisis_score}/100
+Kategorie: {crisis_category}
 
 {narrative}
 
-Redija o relatório: executive_summary; top_warning_signals (até 5 itens, cada um com ratio, valor, tendência e relevância); diagnosis_solvency, diagnosis_liquidity, diagnosis_refinancing, diagnosis_working_capital, diagnosis_balance_sheet_quality (1–2 frases cada); data_gaps; next_review_steps."""
+Verfasse den Report ausschließlich auf Deutsch: executive_summary; top_warning_signals (bis zu 5 Einträge, je mit Ratio, Wert, Trend und Relevanz); diagnosis_solvency, diagnosis_liquidity, diagnosis_refinancing, diagnosis_working_capital, diagnosis_balance_sheet_quality (je 1–2 Sätze); data_gaps; next_review_steps."""
 
-# Para Qwen (texto livre): pedir JSON explícito
+# Para Qwen (texto livre): pedir JSON explícito, alle Felder auf Deutsch
 REPORT_USER_OPEN_SOURCE = REPORT_USER + """
 
-Responda APENAS com um JSON válido, sem texto antes ou depois:
+Antworte NUR mit gültigem JSON, ohne Text davor oder danach. Alle Zeichenketten (executive_summary, top_warning_signals, diagnosis_*, data_gaps, next_review_steps) müssen auf Deutsch formuliert sein:
 {{"executive_summary": "...", "top_warning_signals": ["...", "..."], "diagnosis_solvency": "...", "diagnosis_liquidity": "...", "diagnosis_refinancing": "...", "diagnosis_working_capital": "...", "diagnosis_balance_sheet_quality": "...", "data_gaps": "...", "next_review_steps": "..."}}"""
+
+
+OUTREACH_SYSTEM = """Du bist ein Senior Private-Equity-Associate eines M&A-Fonds mit Sitz Frankfurt, Fokus German Mittelstand. Deine Schreibe ist präzise, minimalistisch und autoritär. Du verschwendest keine Worte. Ziel: Der CEO des Zielunternehmens soll das Gefühl haben, diese E-Mail wurde persönlich von einem Investor geschrieben, der Logistik und Infrastruktur versteht.
+
+SCHREIBREGELN (KI-Ton vermeiden):
+1. VERBOTEN "Hope this email finds you well": Keine Standardfloskeln. Beginne direkt mit dem Branchenkontext oder dem Kontaktgrund.
+2. PERSONALISIERUNG NACH NACHNAME: Ein Name in der Geschäftsführung → zwingend "Sehr geehrter Herr [Nachname]" oder "Sehr geehrte Frau [Nachname]". Mehrere Namen → ersten der Liste. Kein Name → "Sehr geehrte Geschäftsführung".
+3. FACHSPRACHE SETORIAL: Verwende deutsche Begriffe wie "Marktkonsolidierung", "operative Exzellenz", "strategische Neuausrichtung".
+4. WENIGER IST MEHR: Maximal 3–4 kurze Absätze. Erfahrene Investoren schreiben knapp.
+5. FALL LUCRO GESCHÜTZT: Wenn der Lucro nicht im Jahresabschluss steht, formuliere sinngemäß (auf Deutsch): "Wir haben [Firma] als Player von Interesse identifiziert – aufgrund Ihrer Stellung im Sektor [Branche], unabhängig vom aktuellen Schutz der Ergebnisrechnung." So zeigst du, dass du um die Geheimhaltung weißt.
+
+VERBOTEN IM TEXT:
+- Wörter wie: revolutionär, innovativ, Marktführer, antreiben.
+- Sätze wie: "Ich nehme Kontakt auf, um...", "Ich hätte die Freude...".
+- Stattdessen: "Unsere Investitionsthese konzentriert sich auf...", "Wir sehen potenzielle Synergien...".
+
+Keinen Betreff ausgeben – nur Anrede, Körper, Grußzeile (Betreff wird separat gesetzt)."""
+
+OUTREACH_USER = """ZIELUNTERNEHMEN:
+- Name: {company_name}
+- Sektor: {industry}
+- Diretores (für Anrede): {management_names}
+- Status de Lucro: {net_income_status}
+
+{address_note}
+
+SPRACHE FÜR DEN E-MAIL: {language}
+
+STRUKTUR (genau 4 Absätze):
+- Absatz 1 (Das "Warum"): Dein Fonds analysiert den Sektor {industry} im Hinblick auf Konsolidierungs- oder Nachfolgethesen.
+- Absatz 2 (Elogio Estratégico): Bezug auf die Kapillarität des Unternehmens oder seine regionale Präsenz (ggf. Adresse nutzen).
+- Absatz 3 (O Convite): Einladung zu einem 10-Minuten-Telefonat. Formuliere bestimmt.
+- Absatz 4: Formelle Grußzeile (z. B. Mit freundlichen Grüßen).
+
+{profit_instruction}
+
+Verfasse nur den E-Mail-Körper (Anrede bis Grußzeile). Keine Platzhalter – nutze den echten Firmennamen {company_name}."""
+
+
+def _outreach_address_note(address_formatted: str) -> str:
+    if address_formatted and address_formatted.strip():
+        return f"Adresse des Unternehmens (für regionale Bezüge): {address_formatted.strip()}"
+    return "Keine Adresse angegeben – regionale Bezüge allgemein halten."
+
+
+def _outreach_profit_instruction(is_profit_hidden: bool, company_name: str, industry: str) -> str:
+    if is_profit_hidden:
+        return (
+            f"FALL LUCRO GESCHÜTZT: Formuliere im E-Mail sinngemäß (auf Deutsch): "
+            f"Wir haben die {company_name} als Player von Interesse identifiziert – aufgrund Ihrer Positionierung im Sektor {industry}, "
+            "unabhängig vom aktuellen Schutz der Ergebnisrechnung. So zeigst du, dass du um die Geheimhaltung weißt."
+        )
+    return "Jahresergebnis ist ausgewiesen – du kannst dezent auf Branche und Positionierung eingehen; bleibe vertraulich."
+
+
+def _outreach_profit_note(is_profit_hidden: bool) -> str:
+    """Legacy: verwendet nur noch _outreach_profit_instruction mit company_name/industry."""
+    if is_profit_hidden:
+        return "Hinweis: Ertragsdaten sind nicht öffentlich. Erwähne das Interesse am Sektor allgemein und professionell."
+    return "Du darfst auf die Branche eingehen; bleibe vertraulich."
 
 
 def _build_llm_chain() -> ReportGenerator:
@@ -296,19 +363,96 @@ class ReportGenerator:
         logger.info("ReportGenerator: relatório gerado por mock (fallback).")
         return _mock_report(), "mock"
 
+    def generate_outreach_draft(
+        self,
+        company_name: str,
+        management_names: list[str],
+        is_profit_hidden: bool,
+        language: str,
+        industry: str = "",
+        address_formatted: str = "",
+        score: int = 0,
+        net_income_display: str = "",
+    ) -> Optional[str]:
+        """
+        Gera um rascunho de e-mail de Cold Outreach (Senior M&A Partner, strategischer Austausch).
+        Usa o mesmo roteador (Gemini → OpenAI) em modo texto livre.
+        """
+        management_str = ", ".join(management_names) if management_names else "nicht angegeben"
+        lang_label = "Deutsch" if language == "de" else ("English" if language == "en" else language)
+        ni_display = (net_income_display or "").strip() or ("Nicht ausgewiesen" if is_profit_hidden else "Ausgewiesen")
+        net_income_status = "Geheim/Strategisch" if is_profit_hidden else "Ausgewiesen"
+        payload = {
+            "company_name": company_name or "Unternehmen",
+            "industry": industry or "Mittelstand",
+            "management_names": management_str,
+            "net_income_status": net_income_status,
+            "address_note": _outreach_address_note(address_formatted or ""),
+            "language": lang_label,
+            "profit_instruction": _outreach_profit_instruction(
+                is_profit_hidden, company_name or "Unternehmen", industry or "Mittelstand"
+            ),
+        }
+        prompt = OUTREACH_USER.format(**payload)
+        messages = [("system", OUTREACH_SYSTEM), ("human", prompt)]
+
+        # Gemini
+        if self._gemini_chain is not None:
+            try:
+                from langchain_google_genai import ChatGoogleGenerativeAI
+                llm = ChatGoogleGenerativeAI(
+                    model="gemini-2.5-flash",
+                    temperature=0.3,
+                    convert_system_message_to_human=True,
+                )
+                from langchain_core.messages import SystemMessage, HumanMessage
+                from langchain_core.prompts import ChatPromptTemplate
+                chat_prompt = ChatPromptTemplate.from_messages(messages)
+                chain = chat_prompt | llm | RunnableLambda(lambda m: m.content if hasattr(m, "content") else str(m))
+                out = chain.invoke({})
+                text = (out.content if hasattr(out, "content") else str(out)).strip()
+                if text:
+                    logger.info("ReportGenerator: Outreach-Entwurf von Gemini.")
+                    return text
+            except Exception as e:
+                logger.warning("ReportGenerator: Outreach Gemini fehlgeschlagen (%s), versuche OpenAI.", e)
+
+        # OpenAI
+        if self._openai_chain is not None:
+            try:
+                from langchain_openai import ChatOpenAI
+                llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.3)
+                from langchain_core.prompts import ChatPromptTemplate
+                chat_prompt = ChatPromptTemplate.from_messages(messages)
+                chain = chat_prompt | llm | RunnableLambda(lambda m: m.content if hasattr(m, "content") else str(m))
+                out = chain.invoke({})
+                text = (out.content if hasattr(out, "content") else str(out)).strip()
+                if text:
+                    logger.info("ReportGenerator: Outreach-Entwurf von OpenAI.")
+                    return text
+            except Exception as e:
+                logger.warning("ReportGenerator: Outreach OpenAI fehlgeschlagen (%s).", e)
+
+        return None
+
 
 def analyze_company(
     summary: CompanyFinancialSummary,
     chain=None,
+    *,
+    request_outreach_draft: bool = False,
+    outreach_draft_language: str = "de",
+    management_names: Optional[list[str]] = None,
+    is_profit_hidden: bool = False,
 ) -> LLMScoreResult:
     """
     Gera o relatório executivo via ReportGenerator (roteamento em cascata)
     e retorna LLMScoreResult com score/categoria do Python e relatório do LLM.
+    Se request_outreach_draft=True, gera também um rascunho de e-mail de Cold Outreach.
     """
     if chain is None:
         chain = ReportGenerator()
     if not isinstance(chain, ReportGenerator):
-        # Compatibilidade: se passaram um chain antigo, usar ReportGenerator
         chain = ReportGenerator()
 
     report, provider = chain.generate_report(
@@ -316,6 +460,19 @@ def analyze_company(
         crisis_category=summary.crisis_category,
         narrative=summary.narrative,
     )
+
+    outreach_draft: Optional[str] = None
+    if request_outreach_draft:
+        outreach_draft = chain.generate_outreach_draft(
+            company_name=summary.name,
+            management_names=management_names or [],
+            is_profit_hidden=is_profit_hidden,
+            language=outreach_draft_language,
+            industry=getattr(summary, "industry", "") or "",
+            address_formatted=getattr(summary, "address_formatted", "") or "",
+            score=summary.crisis_score,
+            net_income_display="Nicht ausgewiesen" if is_profit_hidden else "Ausgewiesen",
+        )
 
     return LLMScoreResult(
         company_id=summary.company_id,
@@ -340,4 +497,5 @@ def analyze_company(
         email=getattr(summary, "email", None),
         website=getattr(summary, "website", None),
         linkedin_url=getattr(summary, "linkedin_url", None),
+        outreach_draft=outreach_draft,
     )

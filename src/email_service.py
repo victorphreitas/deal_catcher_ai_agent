@@ -8,8 +8,8 @@ import os
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
-from typing import Any, List
-from urllib.parse import quote_plus
+from typing import Any, List, Optional
+from urllib.parse import quote_plus, quote
 
 # Mapeamento categoria EN → DE e cor de fundo (exigido em Alemão)
 CATEGORY_DE = {
@@ -53,6 +53,26 @@ def build_google_contact_search_url(company_name: str, city: str = "", address: 
     return f"https://www.google.com/search?q={encoded}"
 
 
+def build_outreach_mailto_link(
+    draft_body: str,
+    company_name: str,
+    recipient_email: Optional[str] = None,
+) -> str:
+    """
+    Converte o rascunho de outreach em link mailto:.
+    Assunto: "Vertrauliche Anfrage: Strategischer Austausch – [Nome da Empresa]".
+    Usa urllib.parse.quote para subject e body (URL-safe).
+    """
+    subject = f"Vertrauliche Anfrage: Strategischer Austausch – {company_name}"
+    encoded_subject = quote(subject, safe="")
+    body_normalized = (draft_body or "").replace("\r\n", "\n").replace("\n", "\r\n")
+    encoded_body = quote(body_normalized, safe="")
+    addr = (recipient_email or "").strip() or ""
+    if addr:
+        return f"mailto:{quote(addr, safe='')}?subject={encoded_subject}&body={encoded_body}"
+    return f"mailto:?subject={encoded_subject}&body={encoded_body}"
+
+
 def _format_net_income_eur(value: Any) -> str:
     """Formata Net Income em EUR (separador de milhares) ou 'Nicht ausgewiesen'."""
     if value is None:
@@ -79,7 +99,7 @@ def _build_html(results: List[Any]) -> str:
         name = getattr(r, "company_name", "") or "—"
         cid = getattr(r, "company_id", "") or "—"
         score = getattr(r, "score", 0)
-        jahres_str = "GEHEIM / PROTECTED" if getattr(r, "is_profit_hidden", False) else _format_net_income_eur(getattr(r, "last_year_net_income_eur", None))
+        jahres_str = "GEHEIM / GESCHÜTZT" if getattr(r, "is_profit_hidden", False) else _format_net_income_eur(getattr(r, "last_year_net_income_eur", None))
         rows.append(
             f'<tr><td>{_escape(name)}</td><td>{_escape(cid)}</td>'
             f'<td style="background:{bg};color:#fff;font-weight:bold;">{score}</td>'
@@ -95,7 +115,7 @@ def _build_html(results: List[Any]) -> str:
         signals = getattr(r, "top_warning_signals", []) or []
         signals_li = "".join(f"<li>{_escape(s)}</li>" for s in signals)
         is_hidden = getattr(r, "is_profit_hidden", False)
-        jahresergebnis = "GEHEIM / PROTECTED" if is_hidden else _format_net_income_eur(getattr(r, "last_year_net_income_eur", None))
+        jahresergebnis = "GEHEIM / GESCHÜTZT" if is_hidden else _format_net_income_eur(getattr(r, "last_year_net_income_eur", None))
         analyst_note = ""
         if is_hidden:
             analyst_note = """
@@ -137,21 +157,35 @@ def _build_html(results: List[Any]) -> str:
             kontakt_lines.append(f'<p><strong>LinkedIn:</strong> <a href="{_escape(linkedin_val)}" target="_blank" rel="noopener noreferrer" class="kontakt-link">{_escape(linkedin_val)}</a></p>')
         if show_smart_link and smart_url:
             kontakt_lines.append(
-                f'<p class="smart-link-wrap"><a href="{_escape(smart_url)}" target="_blank" rel="noopener noreferrer" class="smart-link">🔍 Investigar Contatos no Google</a></p>'
+                f'<p class="smart-link-wrap"><a href="{_escape(smart_url)}" target="_blank" rel="noopener noreferrer" class="smart-link">🔍 Kontakte bei Google recherchieren</a></p>'
             )
         kontakt_block = "\n".join(kontakt_lines) if kontakt_lines else "<p>—</p>"
+        outreach_draft = getattr(r, "outreach_draft", None)
+        outreach_mailto = ""
+        if outreach_draft and isinstance(outreach_draft, str) and outreach_draft.strip():
+            outreach_mailto = build_outreach_mailto_link(
+                outreach_draft.strip(),
+                getattr(r, "company_name", "") or "",
+                email_val,
+            )
+        outreach_button = ""
+        if outreach_mailto:
+            outreach_button = (
+                f'<p class="outreach-wrap"><a href="{_escape(outreach_mailto)}" class="outreach-button">📧 Outreach-Entwurf öffnen</a></p>'
+            )
         blocks.append(
             f"""
             <div class="block">
                 <h3>{_escape(name)}</h3>
                 <p class="highlight"><strong>Jahresergebnis (letztes Jahr):</strong> {_escape(jahresergebnis)}</p>
                 {analyst_note}
-                <p><strong>Kurzfazit:</strong> {_escape(kurzfazit)}</p>
-                <p><strong>Top Warnsignale:</strong></p>
+                <p><strong>Zusammenfassung:</strong> {_escape(kurzfazit)}</p>
+                <p><strong>Top-Warnsignale:</strong></p>
                 <ul>{signals_li or "<li>—</li>"}</ul>
                 <div class="kontakt-section">
                     <p class="kontakt-title"><strong>📍 Kontakt &amp; Management</strong></p>
                     {kontakt_block}
+                    {outreach_button}
                 </div>
             </div>
             """
@@ -173,9 +207,15 @@ def _build_html(results: List[Any]) -> str:
         .header p {{ margin: 8px 0 0; opacity: .9; font-size: .95rem; }}
         .content {{ padding: 32px; }}
         h2 {{ margin: 0 0 20px; font-size: 1.15rem; color: #1e3a5f; border-bottom: 2px solid #e0e0e0; padding-bottom: 8px; }}
-        table {{ width: 100%; border-collapse: collapse; margin-bottom: 32px; font-size: .9rem; }}
-        th {{ text-align: left; padding: 12px 14px; background: #1e3a5f; color: #fff; font-weight: 600; }}
-        td {{ padding: 12px 14px; border-bottom: 1px solid #eee; }}
+        table {{ width: 100%; border-collapse: collapse; font-size: .9rem; table-layout: fixed; }}
+        .table-wrapper {{ width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: block; margin-bottom: 32px; }}
+        th {{ text-align: left; padding: 12px 14px; background: #1e3a5f; color: #fff; font-weight: 600; word-break: break-word; overflow-wrap: break-word; white-space: normal; }}
+        td {{ padding: 12px 14px; border-bottom: 1px solid #eee; word-break: break-word; overflow-wrap: break-word; white-space: normal; }}
+        @media screen and (max-width: 600px) {{
+            th, td {{ padding: 8px 10px; }}
+            th {{ font-size: 12px; }}
+            .table-wrapper table {{ font-size: .85rem; }}
+        }}
         tr:nth-child(even) {{ background: #fafafa; }}
         .block {{ margin-bottom: 28px; padding: 20px; background: #fafafa; border-radius: 6px; border-left: 4px solid #2d5a87; }}
         .block h3 {{ margin: 0 0 12px; font-size: 1.05rem; color: #1e3a5f; }}
@@ -196,23 +236,28 @@ def _build_html(results: List[Any]) -> str:
         .smart-link-wrap {{ margin: 10px 0 0; }}
         .smart-link {{ display: inline-block; background: #2d5a87; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; }}
         .smart-link:hover {{ background: #1e3a5f; color: #fff; }}
+        .outreach-wrap {{ margin: 14px 0 0; }}
+        .outreach-button {{ display: inline-block; background: #28a745; color: #fff; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; }}
+        .outreach-button:hover {{ background: #218838; color: #fff; }}
         .footer {{ padding: 16px 32px; background: #f0f0f0; font-size: .8rem; color: #666; }}
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>Distressed M&A Alert — Krisenerkennung Report</h1>
+            <h1>M&A Alert: Distressed Assets — Krisenerkennung Report</h1>
             <p>Zusammenfassung und Top-Warnsignale nach Unternehmensanalyse (Bilanz).</p>
         </div>
         <div class="content">
             <h2>Übersicht</h2>
-            <table>
+            <div class="table-wrapper" style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: block;">
+            <table width="100%" style="width: 100%; table-layout: fixed; border-collapse: collapse;">
                 <thead><tr><th>Unternehmen</th><th>ID</th><th>Krisen-Score</th><th>Kategorie</th><th>Jahresergebnis</th></tr></thead>
                 <tbody>
                 {table_rows}
                 </tbody>
             </table>
+            </div>
             <h2>Detailblöcke</h2>
             {detail_blocks}
         </div>
@@ -255,7 +300,7 @@ def send_executive_report(results: list, recipient_email: str) -> None:
     if not to_addr:
         raise ValueError("recipient_email não pode ser vazio")
 
-    subject = "Distressed M&A Alert: Krisenerkennung Report"
+    subject = "M&A Alert: Distressed Assets – Krisenerkennung Report"
     html_body = _build_html(results)
 
     msg = MIMEMultipart("alternative")
