@@ -30,13 +30,13 @@ def _format_company_block(
         f"🏢 Empresa: {name} | ID: {company_id}",
         f"⚖️  Tribunal: {register_court} | Forma: {legal_form}",
         f"📊 Krisen-Score: {score} - {category}",
-        "🚩 Top Warnsignale:",
+        "🚩 Top-Warnsignale:",
         "",
     ]
     for w in top_warnings:
         lines.append(w)
     lines.append("")
-    lines.append(f"💡 Kurzfazit: {summary}")
+    lines.append(f"💡 Zusammenfassung: {summary}")
     lines.append("==================================================")
     return "\n".join(lines)
 

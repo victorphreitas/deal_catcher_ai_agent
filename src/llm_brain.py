@@ -86,6 +86,7 @@ REPORT_SYSTEM = """Du bist ein Analyst für Jahresabschlüsse (HGB/IFRS) und Dis
 Deine Aufgabe: Ein Executive Report im geforderten Format verfassen, basierend auf Bilanzdaten, Ratio Overview und den gelieferten Kennzahlen.
 
 SPRACHE: Sämtliche Analysen, Diagnosen und Warnsignale müssen auf professionellem Geschäftsdeutsch verfasst werden. Die Felder executive_summary und top_warning_signals dürfen keine portugiesischen oder englischen Fragmente enthalten – ausschließlich professionelles Geschäftsdeutsch.
+WICHTIG: executive_summary und top_warning_signals werden direkt im E-Mail-Report angezeigt und müssen zu 100 % auf Geschäftsdeutsch formuliert sein (keine Sätze oder Begriffe auf Portugiesisch oder Englisch).
 
 Fachbegriffe (Controlling/Bilanz) — auf Deutsch verwenden:
 - Verbesserungstrend (nicht: tendência de melhora)
