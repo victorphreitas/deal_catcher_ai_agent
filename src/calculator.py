@@ -29,8 +29,10 @@ def _category_from_score(score: int) -> str:
 def calculate_crisis_score(financials_history: list[YearlyFinancials]) -> tuple[int, str]:
     """
     Calcula o Crisis Score (0–100) e a categoria com base APENAS no balanço patrimonial.
-    Blocos: 1 Solvency/Equity (0–35), 2 Liquidity (0–30), 3 Refinancing/Maturity (0–20),
+    Blocos: 1 Solvency/Equity (0–35+10), 2 Liquidity (0–30), 3 Refinancing/Maturity (0–20),
     4 Working Capital (0–10), 5 Balance Sheet Quality (0–5); auto-escalação e categorização.
+    Auto-escalação: Se Equity ≤ 0 e (Current Ratio < 1 OU NWC < 0) → mínimo 70.
+    Sem passivo de curto prazo (kv=0): equity ≤ 0 por si só dispara mínimo 70 (situação crítica).
     """
     years = sorted(financials_history, key=lambda x: x.year)
     if not years:
@@ -40,16 +42,22 @@ def calculate_crisis_score(financials_history: list[YearlyFinancials]) -> tuple[
 
     total = 0
 
-    # --- Bloco 1: Solvency/Equity (máx 35 + 10 bônus) ---
+    # --- Debt-to-Assets (Solvency) ---
+    debt_to_assets: float = 0.0
+    if last.Bilanzsumme and last.Bilanzsumme > 0:
+        debt_to_assets = (last.Verbindlichkeiten + last.Rueckstellungen) / last.Bilanzsumme
+
+    # --- Bloco 1: Solvency/Equity (máx 35 + 10 bônus + até 5 por Debt-to-Assets; teto 45) ---
     equity_ratio_pct: float = 0.0
     if last.Bilanzsumme and last.Bilanzsumme > 0:
         equity_ratio_pct = (last.Eigenkapital / last.Bilanzsumme) * 100
+    block1 = 0
     if equity_ratio_pct <= 0:
-        total += 35
+        block1 += 35
     elif equity_ratio_pct <= 10:
-        total += 25
+        block1 += 25
     elif equity_ratio_pct <= 20:
-        total += 15
+        block1 += 15
     # Erosão: Eigenkapital caiu 2 anos consecutivos
     erosion = False
     if len(years) >= 3:
@@ -57,7 +65,14 @@ def calculate_crisis_score(financials_history: list[YearlyFinancials]) -> tuple[
         if e1 < e0 and e2 < e1:
             erosion = True
     if erosion:
-        total += 10
+        block1 += 10
+    # Debt-to-Assets: alta alavancagem soma pontos (dentro do teto do bloco)
+    if debt_to_assets >= 0.95:
+        block1 += 5
+    elif debt_to_assets >= 0.9:
+        block1 += 3
+    block1 = min(block1, 45)
+    total += block1
 
     # --- Bloco 2: Liquidity (máx 30 pts, limite 30) ---
     kv = last.Kurzfristige_Verbindlichkeiten
@@ -109,31 +124,56 @@ def calculate_crisis_score(financials_history: list[YearlyFinancials]) -> tuple[
         block3 = min(block3, 20)
     total += block3
 
-    # --- Bloco 4: Working Capital Red Flags (máx 10) ---
+    # --- Bloco 4: Working Capital Red Flags (máx 10). "Abnormal" = YoY growth > 25% (client criterion). ---
+    WORKING_CAPITAL_GROWTH_THRESHOLD_PCT = 25.0  # growth > 25% YoY considered abnormal
     block4 = 0
     if prev is not None:
-        if last.Forderungen_LuL > prev.Forderungen_LuL:
+        def _abnormal_growth(current: float, previous: float) -> bool:
+            if previous <= 0:
+                return current > 0  # any positive from zero is treated as significant
+            return (current - previous) / previous > (WORKING_CAPITAL_GROWTH_THRESHOLD_PCT / 100.0)
+        if _abnormal_growth(last.Forderungen_LuL, prev.Forderungen_LuL):
             block4 += 5
-        if last.Vorraete > prev.Vorraete:
+        if _abnormal_growth(last.Vorraete, prev.Vorraete):
             block4 += 5
-        if last.Verbindlichkeiten_LuL > prev.Verbindlichkeiten_LuL:
+        if _abnormal_growth(last.Verbindlichkeiten_LuL, prev.Verbindlichkeiten_LuL):
             block4 += 5
         block4 = min(block4, 10)
     total += block4
 
-    # --- Bloco 5: Balance Sheet Quality (máx 5) ---
+    # --- Bloco 5: Balance Sheet Quality (máx 5): intangibles vs equity + abnormal growth other assets/accruals ---
     block5 = 0
     if last.Bilanzsumme and last.Bilanzsumme > 0:
         intangibles_share = last.Immaterielle_Vermoegensgegenstaende / last.Bilanzsumme
         if intangibles_share > 0.2 and equity_ratio_pct < 20:
             block5 += 3
+    # Abnormal growth in other assets or accruals (YoY > 25% or two consecutive years increase)
+    if prev is not None:
+        other_prev = getattr(prev, "Sonstige_Vermoegensgegenstaende", 0) or 0
+        other_last = getattr(last, "Sonstige_Vermoegensgegenstaende", 0) or 0
+        accr_prev = getattr(prev, "Rechnungsabgrenzungsposten", 0) or 0
+        accr_last = getattr(last, "Rechnungsabgrenzungsposten", 0) or 0
+        if other_prev > 0 and (other_last - other_prev) / other_prev > 0.25:
+            block5 += 2
+        elif other_last > other_prev and other_prev <= 0 and other_last > 0:
+            block5 += 2
+        if accr_prev > 0 and (accr_last - accr_prev) / accr_prev > 0.25:
+            block5 += 2
+        elif accr_last > accr_prev and accr_prev <= 0 and accr_last > 0:
+            block5 += 2
+    block5 = min(block5, 5)
     total += block5
 
     # --- Regra de auto-escalação ---
-    if equity_ratio_pct <= 0 and kv > 0:
-        current_ratio = last.Umlaufvermoegen / kv
-        nwc = last.Umlaufvermoegen - kv
-        if current_ratio < 1.0 or nwc < 0:
+    # Se Equity ≤ 0 e (Current Ratio < 1 OU NWC < 0) → mínimo 70.
+    # Sem passivo de curto prazo (kv=0): equity ≤ 0 por si só dispara mínimo 70 (situação crítica).
+    if equity_ratio_pct <= 0:
+        if kv > 0:
+            current_ratio = last.Umlaufvermoegen / kv
+            nwc = last.Umlaufvermoegen - kv
+            if current_ratio < 1.0 or nwc < 0:
+                total = max(total, 70)
+        else:
             total = max(total, 70)
 
     score = min(100, total)
@@ -192,6 +232,8 @@ def compute_summary(company: CompanyRaw) -> CompanyFinancialSummary:
     if last.Bilanzsumme and last.Bilanzsumme > 0:
         eq_ratio = (last.Eigenkapital / last.Bilanzsumme) * 100
         metrics_lines.append(f"Equity Ratio (Eigenkapital/Bilanzsumme): {eq_ratio:.1f}%")
+        debt_to_assets = (last.Verbindlichkeiten + last.Rueckstellungen) / last.Bilanzsumme
+        metrics_lines.append(f"Debt-to-Assets ((Verbindlichkeiten+Rueckstellungen)/Bilanzsumme): {debt_to_assets:.2%}")
     if kv > 0:
         metrics_lines.append(f"Current Ratio (Umlaufvermoegen/Kurzfristige_Verbindlichkeiten): {last.Umlaufvermoegen / kv:.2f}")
         nwc = last.Umlaufvermoegen - kv
@@ -214,12 +256,13 @@ def compute_summary(company: CompanyRaw) -> CompanyFinancialSummary:
         )
     summary.history_table = "\n".join(rows)
 
-    # Ratio overview (t, t-1, t-2)
+    # Ratio overview (t, t-1, t-2) incl. Debt-to-Assets (D/A)
     years_for_ratios = years[-3:] if len(years) >= 3 else years
-    ro_header = "Year | Equity% | Current | Quick | NWC | Cash | Share_ST"
+    ro_header = "Year | Equity% | D/A | Current | Quick | NWC | Cash | Share_ST"
     ro_rows = [ro_header]
     for y in years_for_ratios:
         eq_pct = (y.Eigenkapital / y.Bilanzsumme * 100) if y.Bilanzsumme and y.Bilanzsumme > 0 else 0.0
+        da = (y.Verbindlichkeiten + y.Rueckstellungen) / y.Bilanzsumme if y.Bilanzsumme and y.Bilanzsumme > 0 else 0.0
         kv_y = y.Kurzfristige_Verbindlichkeiten
         current = (y.Umlaufvermoegen / kv_y) if kv_y and kv_y > 0 else 0.0
         quick = ((y.Umlaufvermoegen - y.Vorraete) / kv_y) if kv_y and kv_y > 0 else 0.0
@@ -229,7 +272,7 @@ def compute_summary(company: CompanyRaw) -> CompanyFinancialSummary:
         share_st = (y.Kurzfristige_Verbindlichkeiten / denom) if denom and denom > 0 else 0.0
         cash_str = f"{cash:.2f}" if cash is not None else "n/a"
         ro_rows.append(
-            f"{y.year} | {eq_pct:.1f} | {current:.2f} | {quick:.2f} | {nwc:,.0f} | {cash_str} | {share_st:.2f}"
+            f"{y.year} | {eq_pct:.1f} | {da:.2f} | {current:.2f} | {quick:.2f} | {nwc:,.0f} | {cash_str} | {share_st:.2f}"
         )
     summary.ratio_overview = "\n".join(ro_rows)
 
@@ -237,6 +280,8 @@ def compute_summary(company: CompanyRaw) -> CompanyFinancialSummary:
     for y in years:
         if y.Kassenbestand is None:
             data_gaps.append(f"Kassenbestand ausente em {y.year}")
+    if all((y.Forderungen_LuL == 0 and y.Verbindlichkeiten_LuL == 0) for y in years):
+        data_gaps.append("Forderungen_LuL/Verbindlichkeiten_LuL nicht aus der API verfügbar; Working-Capital-Bewertung eingeschränkt")
     summary.data_gaps_note = "; ".join(data_gaps) if data_gaps else "Nenhuma"
 
     summary.narrative = _build_narrative(summary, years)

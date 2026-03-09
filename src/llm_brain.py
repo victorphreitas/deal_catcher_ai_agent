@@ -464,16 +464,21 @@ def analyze_company(
 
     outreach_draft: Optional[str] = None
     if request_outreach_draft:
-        outreach_draft = chain.generate_outreach_draft(
-            company_name=summary.name,
-            management_names=management_names or [],
-            is_profit_hidden=is_profit_hidden,
-            language=outreach_draft_language,
-            industry=getattr(summary, "industry", "") or "",
-            address_formatted=getattr(summary, "address_formatted", "") or "",
-            score=summary.crisis_score,
-            net_income_display="Nicht ausgewiesen" if is_profit_hidden else "Ausgewiesen",
-        )
+        try:
+            outreach_draft = chain.generate_outreach_draft(
+                company_name=summary.name,
+                management_names=management_names or [],
+                is_profit_hidden=is_profit_hidden,
+                language=outreach_draft_language,
+                industry=getattr(summary, "industry", "") or "",
+                address_formatted=getattr(summary, "address_formatted", "") or "",
+                score=summary.crisis_score,
+                net_income_display="Nicht ausgewiesen" if is_profit_hidden else "Ausgewiesen",
+            )
+        except Exception as e:
+            logger.exception("Outreach draft generation failed for %s", summary.name)
+            print(f"ERROR: LLM failed to generate draft for {summary.name}: {e}")
+            outreach_draft = None
 
     return LLMScoreResult(
         company_id=summary.company_id,

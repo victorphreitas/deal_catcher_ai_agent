@@ -114,6 +114,14 @@ def _indicators_to_financials(indicators: Any) -> list[YearlyFinancials]:
         pension_provisions = _get(ind, "pension_provisions") or raw.get("pension_provisions")
         materials = _get(ind, "materials") or raw.get("materials")
         net_income_cents = _get(ind, "net_income") or raw.get("net_income")
+        # Optional API fields (use when present; fallback to estimates when missing)
+        short_term_liabilities = _get(ind, "short_term_liabilities") or raw.get("short_term_liabilities")
+        receivables = _get(ind, "receivables") or raw.get("receivables") or raw.get("trade_receivables")
+        trade_payables = _get(ind, "trade_payables") or raw.get("trade_payables") or raw.get("payables")
+        intangibles = _get(ind, "intangibles") or raw.get("intangibles") or raw.get("intangible_assets")
+        current_assets = _get(ind, "current_assets") or raw.get("current_assets")
+        other_assets = _get(ind, "other_assets") or raw.get("other_assets") or raw.get("sonstige_vermoegensgegenstaende")
+        accruals = _get(ind, "accruals") or raw.get("accruals") or raw.get("rechnungsabgrenzungsposten")
 
         bilanz = _cents_to_eur(balance_sheet_total) or 0.0
         eigenkapital = _cents_to_eur(equity) or 0.0
@@ -123,11 +131,38 @@ def _indicators_to_financials(indicators: Any) -> list[YearlyFinancials]:
         vorraete = _cents_to_eur(materials) or 0.0
         net_income_eur = _cents_to_eur(net_income_cents) if (net_income_cents is not None and net_income_cents != 0) else None
 
-        umlauf = max(
-            (kassenbestand or 0.0) + vorraete,
-            bilanz * 0.4 if bilanz else 0.0,
-        )
-        kv = verbindlichkeiten * 0.5 if verbindlichkeiten else 0.0
+        kv = _cents_to_eur(short_term_liabilities)
+        if kv is None or not (kv > 0):
+            kv = verbindlichkeiten * 0.5 if verbindlichkeiten else 0.0
+
+        verbindlichkeiten_lul = _cents_to_eur(trade_payables)
+        if verbindlichkeiten_lul is None:
+            verbindlichkeiten_lul = 0.0
+
+        forderungen_lul = _cents_to_eur(receivables)
+        if forderungen_lul is None:
+            forderungen_lul = 0.0
+
+        umlauf = _cents_to_eur(current_assets)
+        if umlauf is None or (isinstance(umlauf, (int, float)) and umlauf <= 0):
+            umlauf = max(
+                (kassenbestand or 0.0) + vorraete + forderungen_lul,
+                bilanz * 0.4 if bilanz else 0.0,
+            )
+        else:
+            umlauf = umlauf
+
+        immaterielle = _cents_to_eur(intangibles)
+        if immaterielle is None:
+            immaterielle = 0.0
+
+        sonstige = _cents_to_eur(other_assets)
+        if sonstige is None:
+            sonstige = 0.0
+
+        rechnungsabgrenzung = _cents_to_eur(accruals)
+        if rechnungsabgrenzung is None:
+            rechnungsabgrenzung = 0.0
 
         try:
             out.append(
@@ -138,13 +173,15 @@ def _indicators_to_financials(indicators: Any) -> list[YearlyFinancials]:
                     Rueckstellungen=rueckstellungen,
                     Verbindlichkeiten=verbindlichkeiten,
                     Kurzfristige_Verbindlichkeiten=kv,
-                    Verbindlichkeiten_LuL=0.0,
+                    Verbindlichkeiten_LuL=verbindlichkeiten_lul,
                     Umlaufvermoegen=umlauf,
                     Vorraete=vorraete,
-                    Forderungen_LuL=0.0,
+                    Forderungen_LuL=forderungen_lul,
                     Kassenbestand=kassenbestand,
-                    Immaterielle_Vermoegensgegenstaende=0.0,
+                    Immaterielle_Vermoegensgegenstaende=immaterielle,
                     net_income=net_income_eur,
+                    Sonstige_Vermoegensgegenstaende=sonstige,
+                    Rechnungsabgrenzungsposten=rechnungsabgrenzung,
                 )
             )
         except Exception:

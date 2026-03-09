@@ -61,15 +61,15 @@ def build_outreach_mailto_link(
     """
     Converte o rascunho de outreach em link mailto:.
     Assunto: "Vertrauliche Anfrage: Strategischer Austausch – [Nome da Empresa]".
-    Usa urllib.parse.quote para subject e body (URL-safe).
+    Usa urllib.parse.quote com encoding UTF-8 para subject e body (URL-safe; suporta Umlauts ä, ö, ü).
     """
     subject = f"Vertrauliche Anfrage: Strategischer Austausch – {company_name}"
-    encoded_subject = quote(subject, safe="")
+    encoded_subject = quote(subject, safe="", encoding="utf-8")
     body_normalized = (draft_body or "").replace("\r\n", "\n").replace("\n", "\r\n")
-    encoded_body = quote(body_normalized, safe="")
+    encoded_body = quote(body_normalized, safe="", encoding="utf-8")
     addr = (recipient_email or "").strip() or ""
     if addr:
-        return f"mailto:{quote(addr, safe='')}?subject={encoded_subject}&body={encoded_body}"
+        return f"mailto:{quote(addr, safe='', encoding='utf-8')}?subject={encoded_subject}&body={encoded_body}"
     return f"mailto:?subject={encoded_subject}&body={encoded_body}"
 
 

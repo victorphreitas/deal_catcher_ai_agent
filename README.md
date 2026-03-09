@@ -60,3 +60,16 @@ O script:
 
 - **Nenhuma** chamada HTTP à API Handelsregister; apenas `mock_data.json`.
 - **Nenhuma** integração de e-mail; saída apenas no console.
+
+---
+
+## Conformidade com requisitos do cliente (auditoria)
+
+O motor de cálculo (`src/calculator.py`) e o mapeamento da API (`src/api_client.py`) foram alinhados aos requisitos de análise de risco de crise **apenas com base em balanço patrimonial (HGB/IFRS)**:
+
+- **Debt-to-Assets:** Ratio (Verbindlichkeiten + Rueckstellungen) / Bilanzsumme calculado e incluído no Bloco 1 (Solvência), na tabela **Ratio Overview** (coluna D/A) e nas métricas enviadas ao LLM.
+- **Dados reais da API:** Quando a API OpenRegister fornecer os campos `short_term_liabilities`, `receivables`, `trade_payables`, `intangibles`, `current_assets`, `other_assets` ou `accruals`, eles são mapeados para o modelo. Na ausência deles, usam-se fallbacks (ex.: 50% do passivo total para curto prazo, 0 para recebíveis/fornecedores).
+- **Abnormal growth (Working Capital — Bloco 4):** Apenas crescimento **superior a 25% ano a ano** (ou crescimento a partir de zero) em recebíveis, estoques ou fornecedores gera pontos. Critério explícito no código (`WORKING_CAPITAL_GROWTH_THRESHOLD_PCT`).
+- **Abnormal growth (Balance Sheet Quality — Bloco 5):** Crescimento anormal em **Sonstige Vermögensgegenstände** (other assets) ou **Rechnungsabgrenzungsposten** (accruals), definido como crescimento > 25% YoY ou passagem de zero para positivo, adiciona pontos dentro do teto de 5 do bloco.
+- **Auto-escalação:** Se Equity ≤ 0 e (Current Ratio < 1 ou NWC < 0) → score mínimo 70. **Sem passivo de curto prazo (kv=0):** equity ≤ 0 por si só dispara score mínimo 70 (situação crítica).
+- **Lacunas de dados:** Quando Forderungen_LuL e Verbindlichkeiten_LuL estão ausentes (zerados) em todos os anos, a narrative inclui menção para o LLM indicar que a avaliação de Working Capital está limitada pela falta de dados.

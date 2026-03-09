@@ -154,6 +154,7 @@ def main() -> None:
             and summary.crisis_score >= outreach_min_score
             and outreach_drafts_count < max_outreach_drafts
         )
+        print(f"DEBUG Outreach: {summary.name} | Score: {summary.crisis_score} | Min Required: {outreach_min_score} | Generating: {request_outreach}")
         management_names = list(getattr(company, "management_names", None) or []) if company else []
         result = analyze_company(
             summary,
@@ -173,6 +174,9 @@ def main() -> None:
         result.is_profit_hidden = is_profit_hidden
         if getattr(result, "outreach_draft", None):
             outreach_drafts_count += 1
+            print(f"Outreach Draft successfully attached to {result.company_name}")
+        elif request_outreach:
+            print(f"ERROR: LLM failed to generate draft for {result.company_name} (requested but draft is empty or missing)")
         results.append(result)
 
     # Ordenar: maior score = maior crise (Acute Crisis primeiro)

@@ -28,6 +28,9 @@ class YearlyFinancials(BaseModel):
     Kassenbestand: Optional[float] = Field(default=None, description="Caixa e equivalentes; nulo = dado não disponível")
     Immaterielle_Vermoegensgegenstaende: float = Field(default=0, description="Ativos intangíveis")
     net_income: Optional[float] = Field(default=None, description="Jahresergebnis / Net Income (EUR); opcional, preenchido pelo mapper da API")
+    # Optional balance sheet quality (API may provide; used for abnormal-growth checks in Bloco 5)
+    Sonstige_Vermoegensgegenstaende: float = Field(default=0, description="Sonstige Vermögensgegenstände / Other assets")
+    Rechnungsabgrenzungsposten: float = Field(default=0, description="Rechnungsabgrenzungsposten / Accruals and deferred items")
 
 
 class CompanyRaw(BaseModel):
