@@ -312,8 +312,14 @@ class OpenRegisterClient:
         if per_page is None:
             per_page = _get_search_batch_size()
         keywords = _get_target_keywords()
+        # Dynamic net income threshold (EUR) → API expects cents as string
+        try:
+            max_net_income_eur = int((os.getenv("MAX_NET_INCOME_EUR", "1000000") or "1000000").strip() or "1000000")
+        except (ValueError, TypeError):
+            max_net_income_eur = 1_000_000
+        max_net_income_cents = str(max(0, max_net_income_eur) * 100)
         base_filters = [
-            {"field": "net_income", "max": "100000000"},
+            {"field": "net_income", "max": max_net_income_cents},
             {"field": "active", "value": "true"},
         ]
 

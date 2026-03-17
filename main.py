@@ -226,7 +226,7 @@ def main() -> None:
     recipient = os.getenv("EMAIL_TO", "").strip()
     if recipient and os.getenv("SEND_EMAIL", "").lower() in ("true", "1", "yes"):
         companies_by_id = {c.company_id: c for c in companies}
-        NET_INCOME_MAX_EUR = 1_000_000
+        NET_INCOME_MAX_EUR = int(os.getenv("MAX_NET_INCOME_EUR", "1000000").strip() or "1000000")
         filtered_for_email = [
             r for r in results
             if r.score >= 30

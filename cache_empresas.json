@@ -42100,5 +42100,5213 @@
     ],
     "status": "active",
     "terminated_at": null
+  },
+  "DE-HRB-K1101-54820": {
+    "address": {
+      "city": "Hamburg",
+      "country": "DE",
+      "formatted_value": "Schluisgrove 27, 21107 Hamburg",
+      "postal_code": "21107",
+      "start_date": "2013-01-30",
+      "street": "Schluisgrove 27"
+    },
+    "addresses": [
+      {
+        "city": "Hamburg",
+        "country": "DE",
+        "formatted_value": "Hamburg",
+        "start_date": "2002-04-17"
+      },
+      {
+        "city": "Hamburg",
+        "country": "DE",
+        "formatted_value": "Schluisgrove 27, 21107 Hamburg",
+        "postal_code": "21107",
+        "start_date": "2013-01-30",
+        "street": "Schluisgrove 27"
+      }
+    ],
+    "capital": {
+      "amount": 25565,
+      "currency": "EUR",
+      "start_date": "2020-09-11"
+    },
+    "capitals": [
+      {
+        "amount": 50000,
+        "currency": "DEM",
+        "start_date": "2002-04-17"
+      },
+      {
+        "amount": 25565,
+        "currency": "EUR",
+        "start_date": "2020-09-11"
+      }
+    ],
+    "contact": {
+      "email": "weselmann@twg-hamburg.de",
+      "phone": "+4940751599",
+      "social_media": {},
+      "vat_id": "DE163715174",
+      "website_url": "https://tanklager-wilhelmsburg.de"
+    },
+    "documents": [
+      {
+        "date": "2021-02-03",
+        "id": "37e68367-139b-4d0a-acc3-e5496c4ba96a",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2020-12-30",
+        "id": "a0d9d575-ad54-414c-a127-82713ab9fc59",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2020-10-02",
+        "id": "f5736ef9-01dd-4218-97aa-e9fba9195406",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2025-07-30",
+        "id": "823a6152-3499-41d6-8f96-4d3d9a96a182",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2020-09-21",
+        "id": "5b7a0c35-40cb-4f54-8f5e-60541523a8c2",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2020-12-03",
+        "id": "8c3654f6-7d20-4306-917d-0a87564424e2",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2020-09-07",
+        "id": "b2cc68db-1cd6-4f2b-9569-a236d8ce05a9",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2020-09-02",
+        "id": "0eb12705-cd0b-49b5-b17c-adc5dd3093d1",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2020-09-03",
+        "id": "84758c55-4016-40c9-bd4d-be56ae03d630",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2017-08-22",
+        "id": "4b4f1985-7da1-4a76-b287-60425adafd37",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2017-08-03",
+        "id": "b945799a-c566-4c75-8b2b-269f4b888677",
+        "latest": false,
+        "type": "articles_of_association"
+      }
+    ],
+    "id": "DE-HRB-K1101-54820",
+    "incorporated_at": "1994-02-01",
+    "indicators": [
+      {
+        "balance_sheet_total": 1646920265,
+        "capital_reserves": 565500000,
+        "cash": 324267968,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 650634117,
+        "liabilities": 962096006,
+        "materials": null,
+        "net_income": 72730694,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1116901086,
+        "capital_reserves": 565500000,
+        "cash": 424523466,
+        "date": "2023-12-31",
+        "employees": 11,
+        "equity": 718403288,
+        "liabilities": 392506086,
+        "materials": null,
+        "net_income": 57056379,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 736888763,
+        "capital_reserves": 565500000,
+        "cash": 157792251,
+        "date": "2022-12-31",
+        "employees": 8,
+        "equity": 661346909,
+        "liabilities": 20255865,
+        "materials": null,
+        "net_income": 32202397,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 709121993,
+        "capital_reserves": 565500000,
+        "cash": 118721596,
+        "date": "2021-12-31",
+        "employees": 8,
+        "equity": 629144512,
+        "liabilities": 8149420,
+        "materials": null,
+        "net_income": 40235962,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 756371930,
+        "capital_reserves": 565500000,
+        "cash": 107754004,
+        "date": "2020-12-31",
+        "employees": 8,
+        "equity": 588908550,
+        "liabilities": 108010846,
+        "materials": null,
+        "net_income": -3818973,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 664917328,
+        "capital_reserves": 565500000,
+        "cash": 38286383,
+        "date": "2020-10-01",
+        "employees": null,
+        "equity": 592727523,
+        "liabilities": 41422124,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 28072133,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 664917328,
+        "capital_reserves": 565500000,
+        "cash": 38286383,
+        "date": "2020-09-30",
+        "employees": 8,
+        "equity": 592727523,
+        "liabilities": 41422124,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 655537609,
+        "capital_reserves": 340000000,
+        "cash": 17253790,
+        "date": "2020-01-01",
+        "employees": null,
+        "equity": 367227482,
+        "liabilities": 257378324,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 655537609,
+        "capital_reserves": 340000000,
+        "cash": 17253790,
+        "date": "2019-12-31",
+        "employees": 8,
+        "equity": 367227482,
+        "liabilities": 257378324,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": null,
+        "capital_reserves": null,
+        "cash": null,
+        "date": "2019-09-30",
+        "employees": 8,
+        "equity": null,
+        "liabilities": null,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 736800171,
+        "capital_reserves": 340000000,
+        "cash": 60936385,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 367227482,
+        "liabilities": 343927694,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 797237077,
+        "capital_reserves": 340000000,
+        "cash": 155406669,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 367227482,
+        "liabilities": 409729104,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 487989463,
+        "capital_reserves": 340000000,
+        "cash": 36867011,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 367227482,
+        "liabilities": 110015910,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 507147473,
+        "capital_reserves": 340000000,
+        "cash": 77281644,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": 367227482,
+        "liabilities": 125051250,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "52.10"
+        },
+        {
+          "code": "77.39"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "TWG Tanklager Wilhelmsburg GmbH",
+      "start_date": "2002-04-17"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "TWG Tanklager Wilhelmsburg GmbH",
+        "start_date": "2002-04-17"
+      }
+    ],
+    "purpose": {
+      "purpose": "die Lagerhaltung von Mineralölprodukten sowie sämtliche im Zusammenhang hiermit stehenden Geschäfte einschließlich der Vermietung und Verpachtung der Tankanlagen.",
+      "start_date": "2002-04-17"
+    },
+    "purposes": [
+      {
+        "purpose": "die Lagerhaltung von Mineralölprodukten sowie sämtliche im Zusammenhang hiermit stehenden Geschäfte einschließlich der Vermietung und Verpachtung der Tankanlagen.",
+        "start_date": "2002-04-17"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-K1101-54820",
+      "register_court": "Hamburg",
+      "register_number": "54820",
+      "register_type": "HRB",
+      "start_date": "2002-04-17"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-K1101-54820",
+        "register_court": "Hamburg",
+        "register_number": "54820",
+        "register_type": "HRB",
+        "start_date": "2002-04-17"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2006-02-27",
+        "id": "e25dbe58-d3ad-46a3-8299-a9b84e13e330",
+        "legal_person": null,
+        "name": "Peter Grönwoldt",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1941-01-19",
+          "first_name": "Peter",
+          "last_name": "Grönwoldt"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2002-04-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2017-01-31",
+        "id": "e80a7ffa-f152-4200-aa04-53b0e23f4d27",
+        "legal_person": null,
+        "name": "Hartmut Villeumier",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1950-09-22",
+          "first_name": "Hartmut",
+          "last_name": "Villeumier"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2006-02-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2018-02-05",
+        "id": "b9b745c0-eb30-4ffc-99d9-1e572db599f3",
+        "legal_person": null,
+        "name": "Detlef Schreiber",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1970-01-09",
+          "first_name": "Detlef",
+          "last_name": "Schreiber"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-01-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2018-02-05",
+        "id": "b903e802-879b-4a04-bae0-fadf21ba9e59",
+        "legal_person": null,
+        "name": "Konstantin Dornecker",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1975-05-26",
+          "first_name": "Konstantin",
+          "last_name": "Dornecker"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-01-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2017-08-22",
+        "id": "4e72d2fc-5a23-4afa-b527-1340a8258b40",
+        "legal_person": null,
+        "name": "Lorenz von Wedel",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1966-04-28",
+          "first_name": "Lorenz",
+          "last_name": "von Wedel"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-01-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2018-09-27",
+        "id": "25d46be1-597a-44f9-b62a-24be6745025a",
+        "legal_person": null,
+        "name": "Jens Weselmann",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-07-15",
+          "first_name": "Jens",
+          "last_name": "Weselmann"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2016-11-25",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-11-08",
+        "id": "4e72d2fc-5a23-4afa-b527-1340a8258b40",
+        "legal_person": null,
+        "name": "Lorenz von Wedel",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1966-04-28",
+          "first_name": "Lorenz",
+          "last_name": "von Wedel"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2017-08-22",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-04-30",
+        "id": "3562480c-6d14-4962-96ee-9bb2df337b48",
+        "legal_person": null,
+        "name": "Volker Arndt",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1960-04-08",
+          "first_name": "Volker",
+          "last_name": "Arndt"
+        },
+        "role": "PROKURA",
+        "start_date": "2018-02-05",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2020-10-02",
+        "id": "cb6011b3-1748-44eb-852e-fe37c178df6c",
+        "legal_person": null,
+        "name": "Stefan Ufer",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1966-01-08",
+          "first_name": "Stefan",
+          "last_name": "Ufer"
+        },
+        "role": "PROKURA",
+        "start_date": "2019-04-30",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-11-08",
+        "id": "7d89201c-1deb-414b-a477-627a50b537f6",
+        "legal_person": null,
+        "name": "Bernd Weselmann",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1962-06-03",
+          "first_name": "Bernd",
+          "last_name": "Weselmann"
+        },
+        "role": "PROKURA",
+        "start_date": "2019-08-08",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "7d89201c-1deb-414b-a477-627a50b537f6",
+        "legal_person": null,
+        "name": "Bernd Weselmann",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1962-06-03",
+          "first_name": "Bernd",
+          "last_name": "Weselmann"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2019-11-08",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2021-05-31",
+        "id": "d99883e8-adae-46d2-ac3e-1f650cc1a3b5",
+        "legal_person": null,
+        "name": "María Creixell de Villalonga",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1991-04-18",
+          "first_name": "María",
+          "last_name": "Creixell de Villalonga"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2020-12-21",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "83f0a43f-8963-403e-a03f-12c0bf3a6fd6",
+        "legal_person": null,
+        "name": "Oscar Creixell de Villalonga",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1987-06-25",
+          "first_name": "Oscar",
+          "last_name": "Creixell de Villalonga"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2020-12-21",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2021-05-31",
+        "id": "459540af-ddea-4e3e-b72b-dea931cec933",
+        "legal_person": null,
+        "name": "Victor Creixell de Villalonga",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1982-11-30",
+          "first_name": "Victor",
+          "last_name": "Creixell de Villalonga"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2020-12-21",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "d99883e8-adae-46d2-ac3e-1f650cc1a3b5",
+        "legal_person": null,
+        "name": "María Creixell de Villalonga",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1991-04-18",
+          "first_name": "María",
+          "last_name": "Creixell de Villalonga"
+        },
+        "role": "PROKURA",
+        "start_date": "2021-05-31",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "459540af-ddea-4e3e-b72b-dea931cec933",
+        "legal_person": null,
+        "name": "Victor Creixell de Villalonga",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1982-11-30",
+          "first_name": "Victor",
+          "last_name": "Creixell de Villalonga"
+        },
+        "role": "PROKURA",
+        "start_date": "2021-05-31",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "b725b2e8-128b-4ea1-994e-a425e318609a",
+        "legal_person": null,
+        "name": "Volker Sernau",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-08-29",
+          "first_name": "Volker",
+          "last_name": "Sernau"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2023-09-28",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-K1101-54820/1771147185.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091939Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=6df7485e7f6d8a1e74153d74322fbd35c598a3002b71695a3afaf3b6d063dad7"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-R1504-5695": {
+    "address": {
+      "city": "Mönchengladbach",
+      "country": "DE",
+      "formatted_value": "Flughafenstraße 31, 41066 Mönchengladbach",
+      "postal_code": "41066",
+      "start_date": "2008-12-17",
+      "street": "Flughafenstraße 31"
+    },
+    "addresses": [
+      {
+        "city": "Mönchengladbach",
+        "country": "DE",
+        "formatted_value": "Mönchengladbach",
+        "start_date": "2003-05-27"
+      },
+      {
+        "city": "Mönchengladbach",
+        "country": "DE",
+        "formatted_value": "Flughafenstraße 31, 41066 Mönchengladbach",
+        "postal_code": "41066",
+        "start_date": "2008-12-17",
+        "street": "Flughafenstraße 31"
+      }
+    ],
+    "capital": {
+      "amount": 100000,
+      "currency": "DEM",
+      "start_date": "2003-05-27"
+    },
+    "capitals": [
+      {
+        "amount": 100000,
+        "currency": "DEM",
+        "start_date": "2003-05-27"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2008-12-02",
+        "id": "2391b6d4-79e2-47b7-b103-b36c88ea021c",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "1997-10-09",
+        "id": "050823a1-2142-4882-b85a-55ffbb0636a1",
+        "latest": true,
+        "type": "shareholder_list"
+      }
+    ],
+    "id": "DE-HRB-R1504-5695",
+    "incorporated_at": "2003-05-27",
+    "indicators": [
+      {
+        "balance_sheet_total": 209398177,
+        "capital_reserves": null,
+        "cash": 48609990,
+        "date": "2023-12-31",
+        "employees": null,
+        "equity": 86204276,
+        "liabilities": 52450943,
+        "materials": null,
+        "net_income": 20394789,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 136108763,
+        "capital_reserves": null,
+        "cash": 23396841,
+        "date": "2022-12-31",
+        "employees": null,
+        "equity": 65809487,
+        "liabilities": 3708288,
+        "materials": null,
+        "net_income": 36061821,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 115045738,
+        "capital_reserves": null,
+        "cash": 2831776,
+        "date": "2021-12-31",
+        "employees": null,
+        "equity": 29747666,
+        "liabilities": 30230072,
+        "materials": null,
+        "net_income": 28580010,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 115451594,
+        "capital_reserves": null,
+        "cash": 1083145,
+        "date": "2020-12-31",
+        "employees": 5,
+        "equity": 1167656,
+        "liabilities": 65003938,
+        "materials": null,
+        "net_income": -33662263,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 124533028,
+        "capital_reserves": null,
+        "cash": 5111853,
+        "date": "2019-12-31",
+        "employees": 5,
+        "equity": 35329719,
+        "liabilities": 43122909,
+        "materials": null,
+        "net_income": 1923420,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 114010541,
+        "capital_reserves": null,
+        "cash": 5877142,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 32906499,
+        "liabilities": 35915566,
+        "materials": null,
+        "net_income": 13459235,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 70207250,
+        "capital_reserves": null,
+        "cash": 2996555,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 19447264,
+        "liabilities": 13708710,
+        "materials": null,
+        "net_income": 22337220,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 44848039,
+        "capital_reserves": null,
+        "cash": 2855025,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 0,
+        "liabilities": 15228039,
+        "materials": null,
+        "net_income": 21398383,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 66016038,
+        "capital_reserves": null,
+        "cash": 7120799,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": 0,
+        "liabilities": 39396038,
+        "materials": null,
+        "net_income": -11074145,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "52.10"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "TLR Tanklager Rheinland GmbH",
+      "start_date": "2008-12-17"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "Sino Swearingen Deutschland Vertriebsgesellschaft mbH",
+        "start_date": "2003-05-27"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "TLR Tanklager Rheinland GmbH",
+        "start_date": "2008-12-17"
+      }
+    ],
+    "purpose": {
+      "purpose": "die Errichtung und der Betrieb eines Tanklagers für Flugturbinentreib- und -schmierstoffe.",
+      "start_date": "2008-12-17"
+    },
+    "purposes": [
+      {
+        "purpose": "der Vertrieb von Luftfahrzeugen des Herstellers Sino Swearingen Aircraft Corporation in Deutschland und in den Niederlanden.",
+        "start_date": "2003-05-27"
+      },
+      {
+        "purpose": "die Errichtung und der Betrieb eines Tanklagers für Flugturbinentreib- und -schmierstoffe.",
+        "start_date": "2008-12-17"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-R1504-5695",
+      "register_court": "Mönchengladbach",
+      "register_number": "5695",
+      "register_type": "HRB",
+      "start_date": "2003-05-27"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-R1504-5695",
+        "register_court": "Mönchengladbach",
+        "register_number": "5695",
+        "register_type": "HRB",
+        "start_date": "2003-05-27"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": null,
+        "id": null,
+        "legal_person": null,
+        "name": "Johannes Graf von Schaesberg",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": null,
+          "first_name": "Johannes",
+          "last_name": "Graf von Schaesberg"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2003-05-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2022-05-23",
+        "id": "5e0cdc66-df87-4274-913f-696ce2d369dd",
+        "legal_person": null,
+        "name": "Walter Lange",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1957-07-05",
+          "first_name": "Walter",
+          "last_name": "Lange"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2009-12-28",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2023-04-25",
+        "id": "a54e8bfa-b0ac-4b29-b1fe-255417725eb1",
+        "legal_person": null,
+        "name": "Oberstaufen Hubertus",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1986-02-18",
+          "first_name": "Oberstaufen",
+          "last_name": "Hubertus"
+        },
+        "role": "PROKURA",
+        "start_date": "2019-12-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2025-03-06",
+        "id": "29dbf110-70f6-4cd6-a872-8a5c2e34e4e7",
+        "legal_person": null,
+        "name": "Michael Karl Martin Bitzer",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1964-12-16",
+          "first_name": "Michael Karl Martin",
+          "last_name": "Bitzer"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2021-12-14",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "60777ea6-d429-4bc3-a47d-c7b785c2ce9b",
+        "legal_person": null,
+        "name": "Constantin Graf Droste zu Vischering",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1974-05-21",
+          "first_name": "Constantin",
+          "last_name": "Graf Droste zu Vischering"
+        },
+        "role": "PROKURA",
+        "start_date": "2023-04-25",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "6e206af7-f245-464b-b181-1aba9e58b381",
+        "legal_person": null,
+        "name": "Stephanie Kietzmann",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1974-11-11",
+          "first_name": "Stephanie",
+          "last_name": "Kietzmann"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2025-03-06",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-R1504-5695/1770849161.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091940Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=3ac72c5e4dd24b4e1491d8e1339806d4ff7f59e795b82a068351a2790013a644"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-B2609-13822": {
+    "address": {
+      "city": "Stuttgart",
+      "country": "DE",
+      "formatted_value": "Zum Oelhafen 49, 70327 Stuttgart",
+      "postal_code": "70327",
+      "start_date": "2011-10-27",
+      "street": "Zum Oelhafen 49"
+    },
+    "addresses": [
+      {
+        "city": "Stuttgart",
+        "country": "DE",
+        "formatted_value": "Stuttgart",
+        "start_date": "2005-11-03"
+      },
+      {
+        "city": "Stuttgart",
+        "country": "DE",
+        "formatted_value": "Zum Oelhafen 49, 70327 Stuttgart",
+        "postal_code": "70327",
+        "start_date": "2011-10-27",
+        "street": "Zum Oelhafen 49"
+      }
+    ],
+    "capital": {
+      "amount": 100000,
+      "currency": "DEM",
+      "start_date": "2005-11-03"
+    },
+    "capitals": [
+      {
+        "amount": 100000,
+        "currency": "DEM",
+        "start_date": "2005-11-03"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2021-08-05",
+        "id": "1ee89bd9-3fd3-4c13-92da-4d04d61bc15f",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2021-09-02",
+        "id": "b16b3030-b5e4-48d4-8bd6-7186d6efe859",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2016-04-08",
+        "id": "0f31790b-77b4-4a86-b534-8552facc6572",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2021-05-03",
+        "id": "7e06a1d7-4ac4-47b8-b95c-a3d1cc4a0adf",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2011-10-27",
+        "id": "32568148-10ac-4129-8f4b-c28a8091ddc7",
+        "latest": false,
+        "type": "shareholder_list"
+      }
+    ],
+    "id": "DE-HRB-B2609-13822",
+    "incorporated_at": "1990-02-22",
+    "indicators": [
+      {
+        "balance_sheet_total": 1389267731,
+        "capital_reserves": null,
+        "cash": 33709034,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 637021,
+        "liabilities": 1280772426,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1524148913,
+        "capital_reserves": null,
+        "cash": 56925745,
+        "date": "2023-12-31",
+        "employees": 12,
+        "equity": 637021,
+        "liabilities": 1447292926,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1527732368,
+        "capital_reserves": null,
+        "cash": 18251670,
+        "date": "2022-12-31",
+        "employees": 13,
+        "equity": 637021,
+        "liabilities": 1482266104,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1389907688,
+        "capital_reserves": null,
+        "cash": 66099191,
+        "date": "2021-12-31",
+        "employees": 12,
+        "equity": 637021,
+        "liabilities": 1361253046,
+        "materials": null,
+        "net_income": -7970390,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 833876375,
+        "capital_reserves": null,
+        "cash": 53958695,
+        "date": "2020-12-31",
+        "employees": 13,
+        "equity": null,
+        "liabilities": 803035749,
+        "materials": null,
+        "net_income": 3494492,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 668547523,
+        "capital_reserves": null,
+        "cash": 175439447,
+        "date": "2019-12-31",
+        "employees": 13,
+        "equity": null,
+        "liabilities": 644357107,
+        "materials": null,
+        "net_income": 3318767,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 213405997,
+        "capital_reserves": null,
+        "cash": 79709,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 8334565,
+        "liabilities": 187648787,
+        "materials": null,
+        "net_income": 3221646,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 200409932,
+        "capital_reserves": null,
+        "cash": 91956,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": null,
+        "liabilities": 149606609,
+        "materials": null,
+        "net_income": 3480769,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 205557038,
+        "capital_reserves": null,
+        "cash": 120485,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": null,
+        "liabilities": 159965471,
+        "materials": null,
+        "net_income": 3328148,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 242530671,
+        "capital_reserves": null,
+        "cash": 42454,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": null,
+        "liabilities": 218259702,
+        "materials": null,
+        "net_income": 3210040,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "52.21"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "TLS Tanklager Stuttgart GmbH",
+      "start_date": "2005-11-03"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "TLS Tanklager Stuttgart GmbH",
+        "start_date": "2005-11-03"
+      }
+    ],
+    "purpose": {
+      "purpose": "Lagerung und Umschlag von Mineralölprodukten sowie alle damit im Zusammenhang stehenden Geschäfte.",
+      "start_date": "2005-11-03"
+    },
+    "purposes": [
+      {
+        "purpose": "Lagerung und Umschlag von Mineralölprodukten sowie alle damit im Zusammenhang stehenden Geschäfte.",
+        "start_date": "2005-11-03"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-B2609-13822",
+      "register_court": "Stuttgart",
+      "register_number": "13822",
+      "register_type": "HRB",
+      "start_date": "2005-11-03"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-B2609-13822",
+        "register_court": "Stuttgart",
+        "register_number": "13822",
+        "register_type": "HRB",
+        "start_date": "2005-11-03"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2008-04-03",
+        "id": "391cb900-198a-4c68-a196-efc11fabae64",
+        "legal_person": null,
+        "name": "Horstgünter Schulz",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1947-06-12",
+          "first_name": "Horstgünter",
+          "last_name": "Schulz"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2005-11-03",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2022-09-08",
+        "id": "77902b50-081f-436d-83d8-f5ef95b8b321",
+        "legal_person": null,
+        "name": "Peter Meyer",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1961-12-10",
+          "first_name": "Peter",
+          "last_name": "Meyer"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2005-11-03",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2007-10-30",
+        "id": "0992b249-7b62-4b57-9189-c8a3c5ea9d9a",
+        "legal_person": null,
+        "name": "Stefan Pfeifer",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-04-01",
+          "first_name": "Stefan",
+          "last_name": "Pfeifer"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2005-11-03",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2011-10-27",
+        "id": "7553d37d-2373-4378-b4b9-792c415f0dfd",
+        "legal_person": null,
+        "name": "Ralf Kasper",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1963-03-21",
+          "first_name": "Ralf",
+          "last_name": "Kasper"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2007-10-30",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2014-07-28",
+        "id": "cb3ebfab-e08a-4d07-8a03-0c2f5d903035",
+        "legal_person": null,
+        "name": "Volker Wiemers",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1959-06-29",
+          "first_name": "Volker",
+          "last_name": "Wiemers"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2011-10-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2016-04-08",
+        "id": "6f251151-a9b0-47a4-818a-201a64cc0e71",
+        "legal_person": null,
+        "name": "David Sieber",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1983-12-22",
+          "first_name": "David",
+          "last_name": "Sieber"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2014-07-28",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2016-11-18",
+        "id": "90896a17-3fe1-497b-a796-d5db72dced50",
+        "legal_person": null,
+        "name": "Georg Kriwet",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1958-01-31",
+          "first_name": "Georg",
+          "last_name": "Kriwet"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2016-04-08",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2021-09-24",
+        "id": "f09dd592-4f96-4419-a47d-b58eae819c7f",
+        "legal_person": null,
+        "name": "Boris Vincetic",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1978-09-15",
+          "first_name": "Boris",
+          "last_name": "Vincetic"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2017-05-23",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "44d28f82-0033-4911-badb-1658e6fe88d5",
+        "legal_person": null,
+        "name": "Jan Peter Vogel",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1970-03-22",
+          "first_name": "Jan Peter",
+          "last_name": "Vogel"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2021-09-24",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2022-09-08",
+        "id": "7c4eac52-9118-454a-99a8-98de4ef07a0f",
+        "legal_person": null,
+        "name": "Michael Herold",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1959-08-22",
+          "first_name": "Michael",
+          "last_name": "Herold"
+        },
+        "role": "PROKURA",
+        "start_date": "2021-10-11",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "0aa9b7c6-3df0-4db1-b6ec-95f62b873eb6",
+        "legal_person": null,
+        "name": "Dörte Ehling",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1967-06-11",
+          "first_name": "Dörte",
+          "last_name": "Ehling"
+        },
+        "role": "PROKURA",
+        "start_date": "2021-10-11",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2024-04-26",
+        "id": "46a47b0e-11ca-4df1-8eab-35dbae8caa50",
+        "legal_person": null,
+        "name": "Dennis Bischoff",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1981-09-25",
+          "first_name": "Dennis",
+          "last_name": "Bischoff"
+        },
+        "role": "PROKURA",
+        "start_date": "2022-08-03",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2024-04-26",
+        "id": "7c4eac52-9118-454a-99a8-98de4ef07a0f",
+        "legal_person": null,
+        "name": "Michael Herold",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1959-08-22",
+          "first_name": "Michael",
+          "last_name": "Herold"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2022-09-08",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "7353e026-8dec-4eac-8d84-4b20199a2399",
+        "legal_person": null,
+        "name": "Rainer Minkwitz",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-07-16",
+          "first_name": "Rainer",
+          "last_name": "Minkwitz"
+        },
+        "role": "PROKURA",
+        "start_date": "2024-04-26",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "fd127595-9037-441a-9659-9513cc70cd13",
+        "legal_person": null,
+        "name": "Clemens Barkow",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1989-11-01",
+          "first_name": "Clemens",
+          "last_name": "Barkow"
+        },
+        "role": "PROKURA",
+        "start_date": "2024-04-26",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "46a47b0e-11ca-4df1-8eab-35dbae8caa50",
+        "legal_person": null,
+        "name": "Dennis Tobias Bischoff",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1981-09-25",
+          "first_name": "Dennis Tobias",
+          "last_name": "Bischoff"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2024-04-26",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-B2609-13822/1771540270.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091941Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=aa23acd7a4176a59187113ff437f6183e22fd7bbdcb913ce667a40e27340520a"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-V1109-43570": {
+    "address": {
+      "city": "Illingen",
+      "country": "DE",
+      "formatted_value": "Zeppelinstraße 14 b, 66557 Illingen",
+      "postal_code": "66557",
+      "start_date": "2018-01-04",
+      "street": "Zeppelinstraße 14 b"
+    },
+    "addresses": [
+      {
+        "city": "Illingen",
+        "country": "DE",
+        "formatted_value": "Illingen",
+        "start_date": "2003-11-20"
+      },
+      {
+        "city": "Illingen",
+        "country": "DE",
+        "formatted_value": "Zeppelinstraße 14 b, 66557 Illingen",
+        "postal_code": "66557",
+        "start_date": "2018-01-04",
+        "street": "Zeppelinstraße 14 b"
+      }
+    ],
+    "capital": {
+      "amount": 50000,
+      "currency": "DEM",
+      "start_date": "2003-11-20"
+    },
+    "capitals": [
+      {
+        "amount": 50000,
+        "currency": "DEM",
+        "start_date": "2003-11-20"
+      }
+    ],
+    "contact": {
+      "email": "info@illinger-tanklager.de",
+      "phone": "+496825952072",
+      "social_media": {},
+      "website_url": "https://illinger-tanklager.de"
+    },
+    "documents": [],
+    "id": "DE-HRB-V1109-43570",
+    "incorporated_at": "1988-12-06",
+    "indicators": [
+      {
+        "balance_sheet_total": 202731124,
+        "capital_reserves": null,
+        "cash": 34864882,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 104799616,
+        "liabilities": 82874108,
+        "materials": null,
+        "net_income": 25630311,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 188867471,
+        "capital_reserves": null,
+        "cash": 12380758,
+        "date": "2023-12-31",
+        "employees": 24,
+        "equity": 87669305,
+        "liabilities": 81443166,
+        "materials": null,
+        "net_income": -9834880,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 161374386,
+        "capital_reserves": null,
+        "cash": 44584307,
+        "date": "2022-12-31",
+        "employees": 20,
+        "equity": 97504185,
+        "liabilities": 41883401,
+        "materials": null,
+        "net_income": 24084919,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 152004649,
+        "capital_reserves": null,
+        "cash": 15237958,
+        "date": "2021-12-31",
+        "employees": 20,
+        "equity": 73419266,
+        "liabilities": 50259651,
+        "materials": null,
+        "net_income": -21411487,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 139291741,
+        "capital_reserves": null,
+        "cash": 40802720,
+        "date": "2020-12-31",
+        "employees": 19,
+        "equity": 94830753,
+        "liabilities": 19142262,
+        "materials": null,
+        "net_income": 5256583,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 138251636,
+        "capital_reserves": null,
+        "cash": 34601670,
+        "date": "2019-12-31",
+        "employees": null,
+        "equity": 89574170,
+        "liabilities": 23498497,
+        "materials": null,
+        "net_income": -8491402,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 128650430,
+        "capital_reserves": null,
+        "cash": 24910510,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 98065572,
+        "liabilities": 10478729,
+        "materials": null,
+        "net_income": -3166820,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 167423425,
+        "capital_reserves": null,
+        "cash": 61288470,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 121232392,
+        "liabilities": 20866614,
+        "materials": null,
+        "net_income": 14949604,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 158094963,
+        "capital_reserves": null,
+        "cash": 77013737,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 106282788,
+        "liabilities": 31531240,
+        "materials": null,
+        "net_income": 11286402,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 152442134,
+        "capital_reserves": null,
+        "cash": 69239700,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": 94996386,
+        "liabilities": 42792438,
+        "materials": null,
+        "net_income": 8656122,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "52.10"
+        },
+        {
+          "code": "49.41"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "Illinger Tanklager GmbH",
+      "start_date": "2003-11-20"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "Illinger Tanklager GmbH",
+        "start_date": "2003-11-20"
+      }
+    ],
+    "purpose": {
+      "purpose": "Der Betrieb eines Tanklagers, sowie die Durchführung von Güternahverkehrstransporten. Die Gesellschaft ist berechtigt, Zweigniederlassungen zu errichten und sich an anderen Unternehmen, insbesondere als persönlich haftende Gesellschafterin, zu beteiligen.",
+      "start_date": "2003-11-20"
+    },
+    "purposes": [
+      {
+        "purpose": "Der Betrieb eines Tanklagers, sowie die Durchführung von Güternahverkehrstransporten. Die Gesellschaft ist berechtigt, Zweigniederlassungen zu errichten und sich an anderen Unternehmen, insbesondere als persönlich haftende Gesellschafterin, zu beteiligen.",
+        "start_date": "2003-11-20"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-V1109-43570",
+      "register_court": "Saarbrücken",
+      "register_number": "43570",
+      "register_type": "HRB",
+      "start_date": "2003-11-20"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-V1109-43570",
+        "register_court": "Saarbrücken",
+        "register_number": "43570",
+        "register_type": "HRB",
+        "start_date": "2003-11-20"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2018-01-04",
+        "id": null,
+        "legal_person": null,
+        "name": "Silke Dick",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": null,
+          "first_name": "Silke",
+          "last_name": "Dick"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2003-11-20",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "3ca2c7cb-2e3f-42a9-87f5-171862a23580",
+        "legal_person": null,
+        "name": "Katja Peter",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1973-08-03",
+          "first_name": "Katja",
+          "last_name": "Peter"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2018-01-04",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-V1109-43570/1771497140.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091941Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=6afa3fe011f772d0f5133b6179991f2968cc038b624b2063dd6eee3cd105eeb4"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-B1601-700031": {
+    "address": {
+      "city": "Mannheim",
+      "country": "DE",
+      "formatted_value": "Holländer Str. 18, 68219 Mannheim",
+      "postal_code": "68219",
+      "start_date": "2010-02-18",
+      "street": "Holländer Str. 18"
+    },
+    "addresses": [
+      {
+        "city": "Mannheim",
+        "country": "DE",
+        "formatted_value": "Mannheim",
+        "start_date": "2005-10-19"
+      },
+      {
+        "city": "Mannheim",
+        "country": "DE",
+        "formatted_value": "Holländer Str. 18, 68219 Mannheim",
+        "postal_code": "68219",
+        "start_date": "2010-02-18",
+        "street": "Holländer Str. 18"
+      }
+    ],
+    "capital": {
+      "amount": 25000,
+      "currency": "EUR",
+      "start_date": "2005-10-19"
+    },
+    "capitals": [
+      {
+        "amount": 25000,
+        "currency": "EUR",
+        "start_date": "2005-10-19"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2019-03-18",
+        "id": "3288a76c-4ade-4d63-a343-f14629e7f7e8",
+        "latest": true,
+        "type": "shareholder_list"
+      }
+    ],
+    "id": "DE-HRB-B1601-700031",
+    "incorporated_at": "2005-10-19",
+    "indicators": [
+      {
+        "balance_sheet_total": 64584212,
+        "capital_reserves": null,
+        "cash": 39485613,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 63127746,
+        "liabilities": 942121,
+        "materials": null,
+        "net_income": 12189286,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 51820766,
+        "capital_reserves": null,
+        "cash": 25629840,
+        "date": "2023-12-31",
+        "employees": null,
+        "equity": 50938460,
+        "liabilities": 427293,
+        "materials": null,
+        "net_income": 11830162,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 49010258,
+        "capital_reserves": null,
+        "cash": 19574795,
+        "date": "2021-12-31",
+        "employees": null,
+        "equity": 47057904,
+        "liabilities": 930591,
+        "materials": null,
+        "net_income": 11606729,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 47279550,
+        "capital_reserves": null,
+        "cash": 17650047,
+        "date": "2020-12-31",
+        "employees": null,
+        "equity": 45451175,
+        "liabilities": 985406,
+        "materials": null,
+        "net_income": 11801543,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "52.10"
+        },
+        {
+          "code": "68.20"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "TWG Tanklager Waldkirch GmbH",
+      "start_date": "2005-10-19"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "TWG Tanklager Waldkirch GmbH",
+        "start_date": "2005-10-19"
+      }
+    ],
+    "purpose": {
+      "purpose": "Der Betrieb eines Tanklagers in Waldkirch sowie die Vermietung von Gewerbeflächen und Tankraum.",
+      "start_date": "2005-10-19"
+    },
+    "purposes": [
+      {
+        "purpose": "Der Betrieb eines Tanklagers in Waldkirch sowie die Vermietung von Gewerbeflächen und Tankraum.",
+        "start_date": "2005-10-19"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-B1601-700031",
+      "register_court": "Mannheim",
+      "register_number": "700031",
+      "register_type": "HRB",
+      "start_date": "2005-10-19"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-B1601-700031",
+        "register_court": "Mannheim",
+        "register_number": "700031",
+        "register_type": "HRB",
+        "start_date": "2005-10-19"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2019-03-29",
+        "id": "a377cd7c-d297-4699-9323-2d3eef7485aa",
+        "legal_person": null,
+        "name": "Dietmar Herbert Glaß",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1953-03-19",
+          "first_name": "Dietmar Herbert",
+          "last_name": "Glaß"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2005-10-19",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "4b97fdd4-01ff-4fde-a5ff-ac41de2d28c4",
+        "legal_person": null,
+        "name": "Mathias Glass",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1981-01-21",
+          "first_name": "Mathias",
+          "last_name": "Glass"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2015-04-02",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "1538c7ff-d209-4ab5-a88a-41cffb6ec6d7",
+        "legal_person": null,
+        "name": "Monika Glass",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1954-12-12",
+          "first_name": "Monika",
+          "last_name": "Glass"
+        },
+        "role": "PROKURA",
+        "start_date": "2019-03-29",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-B1601-700031/1771188912.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091942Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=bc1c27293dd53a3b7d2a9548a1539c1c160b80a3b586d9c2af13407f437779bd"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-F1103-77152": {
+    "address": {
+      "city": "Berlin",
+      "country": "DE",
+      "formatted_value": "Stubenrauchstraße 37, 12357 Berlin",
+      "postal_code": "12357",
+      "start_date": "2012-12-14",
+      "street": "Stubenrauchstraße 37"
+    },
+    "addresses": [
+      {
+        "city": "Berlin",
+        "country": "DE",
+        "formatted_value": "Berlin",
+        "start_date": "2004-08-19"
+      },
+      {
+        "city": "Berlin",
+        "country": "DE",
+        "formatted_value": "Stubenrauchstraße 37, 12357 Berlin",
+        "postal_code": "12357",
+        "start_date": "2012-12-14",
+        "street": "Stubenrauchstraße 37"
+      }
+    ],
+    "capital": {
+      "amount": 520000,
+      "currency": "EUR",
+      "start_date": "2007-07-11"
+    },
+    "capitals": [
+      {
+        "amount": 1000000,
+        "currency": "DEM",
+        "start_date": "2004-08-19"
+      },
+      {
+        "amount": 520000,
+        "currency": "EUR",
+        "start_date": "2007-07-11"
+      }
+    ],
+    "contact": {
+      "email": "tbg.allgemein@tbg-sbg.at",
+      "phone": "+43662872204",
+      "social_media": {},
+      "vat_id": "ATU39601409",
+      "website_url": "https://tbg-tanklagerbetriebsgmbh.at"
+    },
+    "documents": [
+      {
+        "date": "2019-09-18",
+        "id": "4fdf19a0-5aff-4094-821d-5cf7f39d6e50",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2019-09-12",
+        "id": "92955760-817a-4113-b48b-905d3ba486d8",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2008-03-14",
+        "id": "a38207ed-e465-4cfc-8f30-fae8609dc936",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2007-07-16",
+        "id": "df57396d-1c42-4180-80b4-03f7f7de208b",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2007-06-05",
+        "id": "074c7657-0087-4731-b025-a6b4f4d8d6a6",
+        "latest": false,
+        "type": "articles_of_association"
+      }
+    ],
+    "id": "DE-HRB-F1103-77152",
+    "incorporated_at": "2004-08-19",
+    "indicators": [
+      {
+        "balance_sheet_total": 1484575445,
+        "capital_reserves": 73939316,
+        "cash": 124994104,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 1008167708,
+        "liabilities": 381507399,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1424032825,
+        "capital_reserves": 73939316,
+        "cash": 90241282,
+        "date": "2023-12-31",
+        "employees": 11,
+        "equity": 1008167708,
+        "liabilities": 353254317,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1206789388,
+        "capital_reserves": 73939316,
+        "cash": 40239524,
+        "date": "2022-12-31",
+        "employees": 11,
+        "equity": 1008167708,
+        "liabilities": 144772020,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1333592391,
+        "capital_reserves": 73939316,
+        "cash": 128078342,
+        "date": "2021-12-31",
+        "employees": 11,
+        "equity": 1008167708,
+        "liabilities": 285534483,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1164568261,
+        "capital_reserves": 73939316,
+        "cash": 340155874,
+        "date": "2020-12-31",
+        "employees": 13,
+        "equity": 1008167708,
+        "liabilities": 123370553,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1245205691,
+        "capital_reserves": 73939316,
+        "cash": 125017121,
+        "date": "2019-12-31",
+        "employees": 13,
+        "equity": 1008167708,
+        "liabilities": 201002883,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1128793061,
+        "capital_reserves": 73939316,
+        "cash": 518728565,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 1008167708,
+        "liabilities": 16419435,
+        "materials": null,
+        "net_income": 158081983,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1024127430,
+        "capital_reserves": 73939316,
+        "cash": 556602018,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 850085725,
+        "liabilities": 19232005,
+        "materials": null,
+        "net_income": 27455629,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1202301511,
+        "capital_reserves": 73939316,
+        "cash": 566956983,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 1022630096,
+        "liabilities": 22408315,
+        "materials": null,
+        "net_income": 93139416,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1128130620,
+        "capital_reserves": 73939316,
+        "cash": 140556431,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": 929490680,
+        "liabilities": 28361850,
+        "materials": null,
+        "net_income": 122146118,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "52.10"
+        },
+        {
+          "code": "52.24"
+        },
+        {
+          "code": "42.99"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "TBG Tanklager Beteiligungsgesellschaft mbH",
+      "start_date": "2004-08-19"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "TBG Tanklager Beteiligungsgesellschaft mbH",
+        "start_date": "2004-08-19"
+      }
+    ],
+    "purpose": {
+      "purpose": "Der Bau von Tanklagern, die Lagerung sowie der Umschlag von Mineralölprodukten sowie der Erwerb von Beteiligungen an Unternehmen, die diesen oder einen ähnlichen Geschäftszweck zum Gegenstand haben.",
+      "start_date": "2004-08-19"
+    },
+    "purposes": [
+      {
+        "purpose": "Der Bau von Tanklagern, die Lagerung sowie der Umschlag von Mineralölprodukten sowie der Erwerb von Beteiligungen an Unternehmen, die diesen oder einen ähnlichen Geschäftszweck zum Gegenstand haben.",
+        "start_date": "2004-08-19"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-F1103-77152",
+      "register_court": "Berlin (Charlottenburg)",
+      "register_number": "77152",
+      "register_type": "HRB",
+      "start_date": "2004-08-19"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-F1103-77152",
+        "register_court": "Berlin (Charlottenburg)",
+        "register_number": "77152",
+        "register_type": "HRB",
+        "start_date": "2004-08-19"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2019-05-23",
+        "id": "b060a149-670c-40ed-93e3-0395edbe7c9f",
+        "legal_person": null,
+        "name": "Jan Westedt",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-01-22",
+          "first_name": "Jan",
+          "last_name": "Westedt"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2004-08-19",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2008-03-14",
+        "id": "16995c62-2aaa-48fc-b511-a9a69697dd1a",
+        "legal_person": null,
+        "name": "Friedrich Foltas",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1955-03-14",
+          "first_name": "Friedrich",
+          "last_name": "Foltas"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2005-03-24",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2016-08-16",
+        "id": "42b4cb6a-57a7-4953-8a87-208de6974072",
+        "legal_person": null,
+        "name": "Michael Lange",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1961-09-14",
+          "first_name": "Michael",
+          "last_name": "Lange"
+        },
+        "role": "PROKURA",
+        "start_date": "2005-09-01",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2008-01-10",
+        "id": "a33d5b97-25df-4de9-9abb-bf977ec5649c",
+        "legal_person": null,
+        "name": "Axel Mickeleit",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1962-03-23",
+          "first_name": "Axel",
+          "last_name": "Mickeleit"
+        },
+        "role": "PROKURA",
+        "start_date": "2005-09-01",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2021-01-06",
+        "id": "2fc8a0a5-a3f7-4d8d-97b9-9f8cb529c744",
+        "legal_person": null,
+        "name": "Peter Stephanus Schömann",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1957-08-04",
+          "first_name": "Peter Stephanus",
+          "last_name": "Schömann"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2016-08-16",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-05-23",
+        "id": "42b4cb6a-57a7-4953-8a87-208de6974072",
+        "legal_person": null,
+        "name": "Michael Lange",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1961-09-14",
+          "first_name": "Michael",
+          "last_name": "Lange"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2016-08-16",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-05-23",
+        "id": "7c4eac52-9118-454a-99a8-98de4ef07a0f",
+        "legal_person": null,
+        "name": "Michael Herold",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1959-08-22",
+          "first_name": "Michael",
+          "last_name": "Herold"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-08-16",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-05-23",
+        "id": "0c79ae6c-58bc-48eb-a0a6-197bd8130cca",
+        "legal_person": null,
+        "name": "Malte Lindner",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1976-07-30",
+          "first_name": "Malte",
+          "last_name": "Lindner"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-08-16",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-05-23",
+        "id": "7353e026-8dec-4eac-8d84-4b20199a2399",
+        "legal_person": null,
+        "name": "Rainer Minkwitz",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-07-16",
+          "first_name": "Rainer",
+          "last_name": "Minkwitz"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-08-16",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2024-04-16",
+        "id": "7c4eac52-9118-454a-99a8-98de4ef07a0f",
+        "legal_person": null,
+        "name": "Michael Herold",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1959-08-22",
+          "first_name": "Michael",
+          "last_name": "Herold"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2019-05-23",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "44d28f82-0033-4911-badb-1658e6fe88d5",
+        "legal_person": null,
+        "name": "Jan Peter Vogel",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1970-03-22",
+          "first_name": "Jan Peter",
+          "last_name": "Vogel"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2020-08-06",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2024-03-19",
+        "id": "46a47b0e-11ca-4df1-8eab-35dbae8caa50",
+        "legal_person": null,
+        "name": "Dennis Bischoff",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1981-09-25",
+          "first_name": "Dennis",
+          "last_name": "Bischoff"
+        },
+        "role": "PROKURA",
+        "start_date": "2022-08-03",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "46a47b0e-11ca-4df1-8eab-35dbae8caa50",
+        "legal_person": null,
+        "name": "Dennis Tobias Bischoff",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1981-09-25",
+          "first_name": "Dennis Tobias",
+          "last_name": "Bischoff"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2024-03-19",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "7353e026-8dec-4eac-8d84-4b20199a2399",
+        "legal_person": null,
+        "name": "Rainer Minkwitz",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-07-16",
+          "first_name": "Rainer",
+          "last_name": "Minkwitz"
+        },
+        "role": "PROKURA",
+        "start_date": "2024-04-16",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-F1103-77152/1771529526.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091942Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=a584157bc5a05dd130ff45b79f3eded559277cd7eceddf5b49fd8f347e5a6a50"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-K1101-93229": {
+    "address": {
+      "city": "Hamburg",
+      "country": "DE",
+      "formatted_value": "Steckelhörn 9, 20457 Hamburg",
+      "postal_code": "20457",
+      "start_date": "2019-12-04",
+      "street": "Steckelhörn 9"
+    },
+    "addresses": [
+      {
+        "city": "Hamburg",
+        "country": "DE",
+        "formatted_value": "Hamburg",
+        "start_date": "2005-03-18"
+      },
+      {
+        "city": "Hamburg",
+        "country": "DE",
+        "formatted_value": "Am Sandtorkai 66, 20457 Hamburg",
+        "postal_code": "20457",
+        "start_date": "2013-01-03",
+        "street": "Am Sandtorkai 66"
+      },
+      {
+        "city": "Hamburg",
+        "country": "DE",
+        "formatted_value": "Steckelhörn 9, 20457 Hamburg",
+        "postal_code": "20457",
+        "start_date": "2019-12-04",
+        "street": "Steckelhörn 9"
+      }
+    ],
+    "capital": {
+      "amount": 1000000,
+      "currency": "EUR",
+      "start_date": "2005-12-19"
+    },
+    "capitals": [
+      {
+        "amount": 25000,
+        "currency": "EUR",
+        "start_date": "2005-03-18"
+      },
+      {
+        "amount": 1000000,
+        "currency": "EUR",
+        "start_date": "2005-12-19"
+      }
+    ],
+    "contact": null,
+    "documents": [],
+    "id": "DE-HRB-K1101-93229",
+    "incorporated_at": "2005-03-18",
+    "indicators": [
+      {
+        "balance_sheet_total": 3622091041,
+        "capital_reserves": 170000000,
+        "cash": 150873427,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 906912053,
+        "liabilities": 2578880785,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 3718466762,
+        "capital_reserves": 170000000,
+        "cash": 83418009,
+        "date": "2023-12-31",
+        "employees": 14,
+        "equity": 906912053,
+        "liabilities": 2680447296,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 3813668875,
+        "capital_reserves": 170000000,
+        "cash": 141980601,
+        "date": "2022-12-31",
+        "employees": 14,
+        "equity": 906912053,
+        "liabilities": 2802918647,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 3716289692,
+        "capital_reserves": 170000000,
+        "cash": 49400891,
+        "date": "2021-12-31",
+        "employees": 13,
+        "equity": 906912053,
+        "liabilities": 2716293114,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 3023861112,
+        "capital_reserves": 170000000,
+        "cash": 334026459,
+        "date": "2020-12-31",
+        "employees": 13,
+        "equity": 906912053,
+        "liabilities": 2031639964,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1889409368,
+        "capital_reserves": 170000000,
+        "cash": 92946095,
+        "date": "2019-12-31",
+        "employees": 13,
+        "equity": 906912053,
+        "liabilities": 902110940,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1939342048,
+        "capital_reserves": 170000000,
+        "cash": 10382185,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 906912053,
+        "liabilities": 920063980,
+        "materials": null,
+        "net_income": 110826287,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 2038184491,
+        "capital_reserves": 170000000,
+        "cash": 31192807,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 796085766,
+        "liabilities": 1121689786,
+        "materials": null,
+        "net_income": 134394447,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 2113622800,
+        "capital_reserves": 170000000,
+        "cash": 11075540,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 661691319,
+        "liabilities": 1350113361,
+        "materials": null,
+        "net_income": 107532570,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 2485581069,
+        "capital_reserves": 170000000,
+        "cash": 395270563,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": 554158749,
+        "liabilities": 1839132980,
+        "materials": null,
+        "net_income": -41461001,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "52.10"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "TLR Tanklager Raunheim GmbH",
+      "start_date": "2005-12-19"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "Baumwall '7' Zweihundertachtundzwanzigste Verwaltungsgesellschaft mbH",
+        "start_date": "2005-03-18"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "TLR Tanklager Raunheim GmbH",
+        "start_date": "2005-12-19"
+      }
+    ],
+    "purpose": {
+      "purpose": "Betrieb von Tanklägern, insbesondere in Raunheim, die Durchführung von Lagerei- und Umschlagsgeschäften mit Mineralöl sowie aller damit in Zusammenhang stehender Geschäfte.",
+      "start_date": "2005-12-19"
+    },
+    "purposes": [
+      {
+        "purpose": "Verwaltung eigenen Vermögens.",
+        "start_date": "2005-03-18"
+      },
+      {
+        "purpose": "Betrieb von Tanklägern, insbesondere in Raunheim, die Durchführung von Lagerei- und Umschlagsgeschäften mit Mineralöl sowie aller damit in Zusammenhang stehender Geschäfte.",
+        "start_date": "2005-12-19"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-K1101-93229",
+      "register_court": "Hamburg",
+      "register_number": "93229",
+      "register_type": "HRB",
+      "start_date": "2005-03-18"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-K1101-93229",
+        "register_court": "Hamburg",
+        "register_number": "93229",
+        "register_type": "HRB",
+        "start_date": "2005-03-18"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2005-12-19",
+        "id": "f75a544d-536e-44e6-b1e0-26091e2014d9",
+        "legal_person": null,
+        "name": "Beatrix Heyder-Last",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1955-03-17",
+          "first_name": "Beatrix",
+          "last_name": "Heyder-Last"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2005-03-18",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-05-20",
+        "id": "b060a149-670c-40ed-93e3-0395edbe7c9f",
+        "legal_person": null,
+        "name": "Jan Westedt",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-01-22",
+          "first_name": "Jan",
+          "last_name": "Westedt"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2005-12-19",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-05-20",
+        "id": "42b4cb6a-57a7-4953-8a87-208de6974072",
+        "legal_person": null,
+        "name": "Michael Lange",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1961-09-14",
+          "first_name": "Michael",
+          "last_name": "Lange"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2005-12-19",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-05-20",
+        "id": "7c4eac52-9118-454a-99a8-98de4ef07a0f",
+        "legal_person": null,
+        "name": "Michael Herold",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1959-08-22",
+          "first_name": "Michael",
+          "last_name": "Herold"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-08-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2021-01-06",
+        "id": "2fc8a0a5-a3f7-4d8d-97b9-9f8cb529c744",
+        "legal_person": null,
+        "name": "Peter Stephanus Schömann",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1957-08-04",
+          "first_name": "Peter Stephanus",
+          "last_name": "Schömann"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2016-08-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-05-20",
+        "id": "0c79ae6c-58bc-48eb-a0a6-197bd8130cca",
+        "legal_person": null,
+        "name": "Malte Lindner",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1976-07-30",
+          "first_name": "Malte",
+          "last_name": "Lindner"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-08-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-05-20",
+        "id": "7353e026-8dec-4eac-8d84-4b20199a2399",
+        "legal_person": null,
+        "name": "Rainer Minkwitz",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-07-16",
+          "first_name": "Rainer",
+          "last_name": "Minkwitz"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-08-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2024-04-11",
+        "id": "7c4eac52-9118-454a-99a8-98de4ef07a0f",
+        "legal_person": null,
+        "name": "Michael Herold",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1959-08-22",
+          "first_name": "Michael",
+          "last_name": "Herold"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2019-05-20",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2019-10-17",
+        "id": "0aa9b7c6-3df0-4db1-b6ec-95f62b873eb6",
+        "legal_person": null,
+        "name": "Dörte Ehling",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1967-06-11",
+          "first_name": "Dörte",
+          "last_name": "Ehling"
+        },
+        "role": "PROKURA",
+        "start_date": "2019-05-20",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "0aa9b7c6-3df0-4db1-b6ec-95f62b873eb6",
+        "legal_person": null,
+        "name": "Dörte Ehling",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1967-06-11",
+          "first_name": "Dörte",
+          "last_name": "Ehling"
+        },
+        "role": "PROKURA",
+        "start_date": "2019-10-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "44d28f82-0033-4911-badb-1658e6fe88d5",
+        "legal_person": null,
+        "name": "Jan Peter Vogel",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1970-03-22",
+          "first_name": "Jan Peter",
+          "last_name": "Vogel"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2020-07-28",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2024-03-18",
+        "id": "46a47b0e-11ca-4df1-8eab-35dbae8caa50",
+        "legal_person": null,
+        "name": "Dennis Tobias Bischoff",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1981-09-25",
+          "first_name": "Dennis Tobias",
+          "last_name": "Bischoff"
+        },
+        "role": "PROKURA",
+        "start_date": "2022-08-03",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "46a47b0e-11ca-4df1-8eab-35dbae8caa50",
+        "legal_person": null,
+        "name": "Dennis Tobias Bischoff",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1981-09-25",
+          "first_name": "Dennis Tobias",
+          "last_name": "Bischoff"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2024-03-18",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "fd127595-9037-441a-9659-9513cc70cd13",
+        "legal_person": null,
+        "name": "Clemens Barkow",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1989-11-01",
+          "first_name": "Clemens",
+          "last_name": "Barkow"
+        },
+        "role": "PROKURA",
+        "start_date": "2024-03-18",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "7353e026-8dec-4eac-8d84-4b20199a2399",
+        "legal_person": null,
+        "name": "Rainer Minkwitz",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-07-16",
+          "first_name": "Rainer",
+          "last_name": "Minkwitz"
+        },
+        "role": "PROKURA",
+        "start_date": "2024-04-18",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-K1101-93229/1771033001.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091943Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=7a2d79e1d2ffbd314e8cad65999669062c36f45a82ade42e27ec10d691c148a6"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-P2716-100171": {
+    "address": {
+      "city": "Lemförde",
+      "country": "DE",
+      "formatted_value": "Bahnhofstraße 82, 49448 Lemförde",
+      "postal_code": "49448",
+      "start_date": "2014-09-29",
+      "street": "Bahnhofstraße 82"
+    },
+    "addresses": [
+      {
+        "city": "Lemförde",
+        "country": "DE",
+        "formatted_value": "Lemförde",
+        "start_date": "2006-07-26"
+      },
+      {
+        "city": "Lemförde",
+        "country": "DE",
+        "formatted_value": "Bahnhofstraße 82, 49448 Lemförde",
+        "postal_code": "49448",
+        "start_date": "2014-09-29",
+        "street": "Bahnhofstraße 82"
+      }
+    ],
+    "capital": {
+      "amount": 26000,
+      "currency": "EUR",
+      "start_date": "2014-09-29"
+    },
+    "capitals": [
+      {
+        "amount": 50000,
+        "currency": "DEM",
+        "start_date": "2006-07-26"
+      },
+      {
+        "amount": 26000,
+        "currency": "EUR",
+        "start_date": "2014-09-29"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2024-09-23",
+        "id": "2a8c67fc-8533-4459-99c4-715fcd9cf077",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2014-09-29",
+        "id": "a7e1aba2-6697-42c1-b1b0-4c77301c338b",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2014-08-26",
+        "id": "d431c0a8-9a6b-40a1-bf4c-51ecc5c64ab3",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2013-10-10",
+        "id": "1ee263a5-69ac-4122-8edb-74492c9bb9c4",
+        "latest": false,
+        "type": "shareholder_list"
+      }
+    ],
+    "id": "DE-HRB-P2716-100171",
+    "incorporated_at": "1992-05-11",
+    "indicators": [
+      {
+        "balance_sheet_total": 526660140,
+        "capital_reserves": null,
+        "cash": 48482269,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 185354434,
+        "liabilities": 289176441,
+        "materials": null,
+        "net_income": 23046029,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 531375826,
+        "capital_reserves": null,
+        "cash": 32584012,
+        "date": "2023-12-31",
+        "employees": null,
+        "equity": 162308405,
+        "liabilities": 327954866,
+        "materials": null,
+        "net_income": 20483923,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 536071840,
+        "capital_reserves": null,
+        "cash": 125666048,
+        "date": "2022-12-31",
+        "employees": null,
+        "equity": 141824482,
+        "liabilities": 362816180,
+        "materials": null,
+        "net_income": 20211753,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 471635091,
+        "capital_reserves": null,
+        "cash": 34928685,
+        "date": "2021-12-31",
+        "employees": null,
+        "equity": 121612729,
+        "liabilities": 322372521,
+        "materials": null,
+        "net_income": 18919760,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 469499822,
+        "capital_reserves": null,
+        "cash": 17649912,
+        "date": "2020-12-31",
+        "employees": null,
+        "equity": 102692969,
+        "liabilities": 352825961,
+        "materials": null,
+        "net_income": 14325090,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "68.11"
+        },
+        {
+          "code": "68.20"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "Fip Gewerbe Immobilien & Grundstücks-GmbH",
+      "start_date": "2014-09-29"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "Fip Tanklager GmbH",
+        "start_date": "2006-07-26"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "Fip Gewerbe Immobilien & Grundstücks-GmbH",
+        "start_date": "2014-09-29"
+      }
+    ],
+    "purpose": {
+      "purpose": "ist der Erwerb und die Veräußerung von Gewerbe-Immobilien und Grundstücken, grudstücksgleichen Rechten, deren Verwaltung und Verpachtung und die Ausführung aller damit zusammenhängenden Geschäften.",
+      "start_date": "2014-09-29"
+    },
+    "purposes": [
+      {
+        "purpose": "Gegenstand des Unternehmens ist die Unterhaltung eines Tanklagers und die Ausführung aller damit zusammenhängenden Geschäfte. Die Gesellschaft kann gleichartige, ähnliche oder andere Unternehmen erwerben, sich an solchen beteiligen, deren Geschäftsführung und Vertretung übernehmen und Zweigniederlassungen errichten. Innerhalb der Grenzen des Gesellschaftszweckes ist die Gesellschaft zu allen Geschäften und Maßnahmen berechtigt, die zur Erreichung dieses Zwecks notwendig und nützlich erscheinen.",
+        "start_date": "2006-07-26"
+      },
+      {
+        "purpose": "ist der Erwerb und die Veräußerung von Gewerbe-Immobilien und Grundstücken, grudstücksgleichen Rechten, deren Verwaltung und Verpachtung und die Ausführung aller damit zusammenhängenden Geschäften.",
+        "start_date": "2014-09-29"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-P2716-100171",
+      "register_court": "Walsrode",
+      "register_number": "100171",
+      "register_type": "HRB",
+      "start_date": "2006-07-26"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-P2716-100171",
+        "register_court": "Walsrode",
+        "register_number": "100171",
+        "register_type": "HRB",
+        "start_date": "2006-07-26"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": null,
+        "id": null,
+        "legal_person": null,
+        "name": "Jannpeter Fip",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": null,
+          "first_name": "Jannpeter",
+          "last_name": "Fip"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2006-07-26",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-P2716-100171/1771633481.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091944Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=097cc7f5a0a0f5f04e7f0cae566a48c7f3b05a4941c53647372de73caa204ed2"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-B1601-223": {
+    "address": {
+      "city": "Mannheim",
+      "country": "DE",
+      "formatted_value": "Essener Str. 64, 68219 Mannheim",
+      "postal_code": "68219",
+      "start_date": "2009-08-13",
+      "street": "Essener Str. 64"
+    },
+    "addresses": [
+      {
+        "city": "Mannheim",
+        "country": "DE",
+        "formatted_value": "Mannheim",
+        "start_date": "2005-11-17"
+      },
+      {
+        "city": "Mannheim",
+        "country": "DE",
+        "formatted_value": "Essener Str. 64, 68219 Mannheim",
+        "postal_code": "68219",
+        "start_date": "2009-08-13",
+        "street": "Essener Str. 64"
+      }
+    ],
+    "capital": {
+      "amount": 1100000,
+      "currency": "EUR",
+      "start_date": "2005-11-17"
+    },
+    "capitals": [
+      {
+        "amount": 1100000,
+        "currency": "EUR",
+        "start_date": "2005-11-17"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2021-02-08",
+        "id": "af77751f-ffbd-4fe1-9c76-4b42c8c6fc90",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2021-02-15",
+        "id": "dfb53dc9-5598-4077-a367-e9776d9598b6",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2014-12-11",
+        "id": "f0389793-351b-4339-b202-fd4d4b016f9e",
+        "latest": false,
+        "type": "articles_of_association"
+      }
+    ],
+    "id": "DE-HRB-B1601-223",
+    "incorporated_at": "1959-12-18",
+    "indicators": [
+      {
+        "balance_sheet_total": 2202006456,
+        "capital_reserves": 602500000,
+        "cash": 345959655,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 712500000,
+        "liabilities": 178633640,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 29905702,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 424794303,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 2107867358,
+        "capital_reserves": 602500000,
+        "cash": 269321709,
+        "date": "2023-12-31",
+        "employees": 67,
+        "equity": 712500000,
+        "liabilities": 112720083,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 30435233,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 406675543,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 2086410228,
+        "capital_reserves": 602500000,
+        "cash": 211294438,
+        "date": "2022-12-31",
+        "employees": 65,
+        "equity": 712500000,
+        "liabilities": 240235406,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 30458603,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 391291574,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1902716218,
+        "capital_reserves": 602500000,
+        "cash": 159093600,
+        "date": "2021-12-31",
+        "employees": 65,
+        "equity": 712500000,
+        "liabilities": 51983992,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 22174136,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 375469624,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 2033820271,
+        "capital_reserves": 602500000,
+        "cash": 306884745,
+        "date": "2020-12-31",
+        "employees": 69,
+        "equity": 712500000,
+        "liabilities": 220692674,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 26015736,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 377528733,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1972599368,
+        "capital_reserves": 602500000,
+        "cash": 125368585,
+        "date": "2019-12-31",
+        "employees": 70,
+        "equity": 712500000,
+        "liabilities": 49364904,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 29331420,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 395848359,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1973913728,
+        "capital_reserves": 602500000,
+        "cash": 146574057,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 712500000,
+        "liabilities": 108730089,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 29698422,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 352386235,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 2076301552,
+        "capital_reserves": 602500000,
+        "cash": 217032148,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 712500000,
+        "liabilities": 264381850,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 27719171,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 335496858,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1883385757,
+        "capital_reserves": 2500000,
+        "cash": 129088111,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 112500000,
+        "liabilities": 763521287,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 23878662,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 306205422,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 1817738729,
+        "capital_reserves": 2500000,
+        "cash": 253960071,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": 112500000,
+        "liabilities": 749846695,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 14827243,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": 308021935,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "52.10"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "Exolum Mannheim GmbH",
+      "start_date": "2021-02-15"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "Tanklager-Gesellschaft Hoyer mbH",
+        "start_date": "2005-11-17"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "Simon Tanklager-Gesellschaft mbH",
+        "start_date": "2006-03-27"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "Inter Terminals Mannheim GmbH",
+        "start_date": "2015-01-14"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "Exolum Mannheim GmbH",
+        "start_date": "2021-02-15"
+      }
+    ],
+    "purpose": {
+      "purpose": "Die Erbringung von Lagergeschäften aller Art. Insbesondere befaßt sich das Unternehmen mit der Errichtung und dem Betrieb eines Tanklagers für Flüssigkeit aller Art, insbesondere chemische und brennbare, sowie mit der Behandlung und Bearbeitung von Produkten durch Zumischen und/oder Homogenisieren von entsprechenden Komponenten.",
+      "start_date": "2005-11-17"
+    },
+    "purposes": [
+      {
+        "purpose": "Die Erbringung von Lagergeschäften aller Art. Insbesondere befaßt sich das Unternehmen mit der Errichtung und dem Betrieb eines Tanklagers für Flüssigkeit aller Art, insbesondere chemische und brennbare, sowie mit der Behandlung und Bearbeitung von Produkten durch Zumischen und/oder Homogenisieren von entsprechenden Komponenten.",
+        "start_date": "2005-11-17"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-B1601-223",
+      "register_court": "Mannheim",
+      "register_number": "223",
+      "register_type": "HRB",
+      "start_date": "2005-11-17"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-B1601-223",
+        "register_court": "Mannheim",
+        "register_number": "223",
+        "register_type": "HRB",
+        "start_date": "2005-11-17"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2006-03-27",
+        "id": "9e70cffb-cdbe-4184-8193-918af78d0b58",
+        "legal_person": null,
+        "name": "Frank Schulze",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1966-04-09",
+          "first_name": "Frank",
+          "last_name": "Schulze"
+        },
+        "role": "PROKURA",
+        "start_date": "2005-11-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2006-03-27",
+        "id": "2be32fbd-a053-48c9-b6cb-3752a4850869",
+        "legal_person": null,
+        "name": "Helmut Phillipp Gölz",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1957-05-12",
+          "first_name": "Helmut Phillipp",
+          "last_name": "Gölz"
+        },
+        "role": "PROKURA",
+        "start_date": "2005-11-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2006-03-27",
+        "id": "429bbdb2-4f18-4422-8f69-51188266a6aa",
+        "legal_person": null,
+        "name": "Ullrich Dieter Joachim Neumann",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1961-06-24",
+          "first_name": "Ullrich Dieter Joachim",
+          "last_name": "Neumann"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2005-11-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2007-07-05",
+        "id": "3f9d8c71-a54a-4e19-b46c-4dcb00fb1d38",
+        "legal_person": null,
+        "name": "Richard Douglas Sammons",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1956-06-18",
+          "first_name": "Richard Douglas",
+          "last_name": "Sammons"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2006-03-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2021-03-02",
+        "id": "9a217e0b-c9a9-4946-9817-2a09b189aa28",
+        "legal_person": null,
+        "name": "Nicholas Charles Coldrey",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1966-04-23",
+          "first_name": "Nicholas Charles",
+          "last_name": "Coldrey"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2006-03-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2023-03-20",
+        "id": "2be32fbd-a053-48c9-b6cb-3752a4850869",
+        "legal_person": null,
+        "name": "Helmut Phillipp Gölz",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1957-05-12",
+          "first_name": "Helmut Phillipp",
+          "last_name": "Gölz"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2006-03-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2020-12-29",
+        "id": "26e2e291-b465-46cb-ae5b-5ae795b24730",
+        "legal_person": null,
+        "name": "Martyn Joseph Augustine Lyons",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1962-04-28",
+          "first_name": "Martyn Joseph Augustine",
+          "last_name": "Lyons"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2006-03-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "9e70cffb-cdbe-4184-8193-918af78d0b58",
+        "legal_person": null,
+        "name": "Frank Christian Schulze",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1966-04-09",
+          "first_name": "Frank Christian",
+          "last_name": "Schulze"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2006-03-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2011-07-14",
+        "id": "de9d5d46-fa93-4183-924d-b15277d09aaa",
+        "legal_person": null,
+        "name": "James Parsons",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1972-10-01",
+          "first_name": "James",
+          "last_name": "Parsons"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2007-07-05",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "4413982b-5b41-4b64-a481-546dac8c53d3",
+        "legal_person": null,
+        "name": "Sascha Prochnau",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1972-06-03",
+          "first_name": "Sascha",
+          "last_name": "Prochnau"
+        },
+        "role": "PROKURA",
+        "start_date": "2009-08-13",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2023-03-20",
+        "id": "6849e5ca-758e-4119-8e9f-a648bf619022",
+        "legal_person": null,
+        "name": "Ignacio Jose Casajús Lopez",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1976-12-10",
+          "first_name": "Ignacio Jose Casajús",
+          "last_name": "Lopez"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2021-03-02",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2025-01-27",
+        "id": "7b5bcf3c-5d3d-4cac-981f-87c20a38b1ae",
+        "legal_person": null,
+        "name": "Stephen Land",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1969-09-13",
+          "first_name": "Stephen",
+          "last_name": "Land"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2021-03-02",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "c12f743a-7cb6-4daa-89de-82c4ee4e58a0",
+        "legal_person": null,
+        "name": "Thorsten Sven Müller",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1973-07-23",
+          "first_name": "Thorsten Sven",
+          "last_name": "Müller"
+        },
+        "role": "PROKURA",
+        "start_date": "2023-03-20",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "01b22c4e-8c3e-4d7c-b469-a0eb30173758",
+        "legal_person": null,
+        "name": "Mark Ernest O'Neill",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1966-02-27",
+          "first_name": "Mark Ernest",
+          "last_name": "O'Neill"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2025-01-27",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-B1601-223/1770795849.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091944Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=2d7a8a6523773f9f9da94153968af5edb641b06fc41e294021d66f7be6059118"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-R1202-19982": {
+    "address": {
+      "city": "Duisburg",
+      "country": "DE",
+      "formatted_value": "Schifferstraße 210, 47059 Duisburg",
+      "postal_code": "47059",
+      "start_date": "2011-06-28",
+      "street": "Schifferstraße 210"
+    },
+    "addresses": [
+      {
+        "city": "Bonn",
+        "country": "DE",
+        "formatted_value": "Bonn",
+        "start_date": "2007-03-29"
+      },
+      {
+        "city": "Duisburg",
+        "country": "DE",
+        "formatted_value": "Duisburg",
+        "start_date": "2008-02-15"
+      },
+      {
+        "city": "Duisburg",
+        "country": "DE",
+        "formatted_value": "Duisburg",
+        "start_date": "2008-02-11"
+      },
+      {
+        "city": "Duisburg",
+        "country": "DE",
+        "formatted_value": "Schifferstraße 210, 47059 Duisburg",
+        "postal_code": "47059",
+        "start_date": "2011-06-28",
+        "street": "Schifferstraße 210"
+      }
+    ],
+    "capital": {
+      "amount": 27000,
+      "currency": "EUR",
+      "start_date": "2007-09-03"
+    },
+    "capitals": [
+      {
+        "amount": 26000,
+        "currency": "EUR",
+        "start_date": "2007-03-29"
+      },
+      {
+        "amount": 27000,
+        "currency": "EUR",
+        "start_date": "2007-09-03"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2007-08-17",
+        "id": "0d609b7b-73a2-466e-907d-afd546fd8b23",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2007-03-05",
+        "id": "aeb548cb-878e-41da-b09a-86e9e60c99f4",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2012-09-20",
+        "id": "f556572c-992f-4fad-bf95-ee3a54325e09",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2007-08-24",
+        "id": "a5e1b2a5-35b9-4707-958c-6dddceed7e0e",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2007-07-18",
+        "id": "731b57c3-fb20-4f4f-9050-b45ef026a121",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2007-11-29",
+        "id": "93d87bb6-34b8-4a67-8154-ec56a6cecdab",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2007-02-22",
+        "id": "b7d3f26a-829a-444a-a8b4-dd7064259cca",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2007-11-29",
+        "id": "ecdc1471-e10b-4ed6-8c78-b5067f56f963",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2007-02-08",
+        "id": "2b3b0e25-5938-4870-95f4-5ca125c1c1cd",
+        "latest": false,
+        "type": "articles_of_association"
+      }
+    ],
+    "id": "DE-HRB-R1202-19982",
+    "incorporated_at": "2007-03-29",
+    "indicators": [
+      {
+        "balance_sheet_total": 192120306,
+        "capital_reserves": 17596778,
+        "cash": null,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 191668666,
+        "liabilities": null,
+        "materials": null,
+        "net_income": 2909393,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 189221273,
+        "capital_reserves": 17596778,
+        "cash": null,
+        "date": "2023-12-31",
+        "employees": 0,
+        "equity": 188759273,
+        "liabilities": null,
+        "materials": null,
+        "net_income": 2917882,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 186315591,
+        "capital_reserves": 17596778,
+        "cash": null,
+        "date": "2022-12-31",
+        "employees": 0,
+        "equity": 185841391,
+        "liabilities": null,
+        "materials": null,
+        "net_income": 3015935,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 183431456,
+        "capital_reserves": 17596778,
+        "cash": null,
+        "date": "2021-12-31",
+        "employees": 0,
+        "equity": 182825456,
+        "liabilities": null,
+        "materials": null,
+        "net_income": 2892590,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 180547866,
+        "capital_reserves": 17596778,
+        "cash": null,
+        "date": "2020-12-31",
+        "employees": 0,
+        "equity": 179932866,
+        "liabilities": null,
+        "materials": null,
+        "net_income": 86596793,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 262608474,
+        "capital_reserves": 17596778,
+        "cash": null,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 136192198,
+        "liabilities": 262276,
+        "materials": null,
+        "net_income": -1770139,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": 0
+      },
+      {
+        "balance_sheet_total": 258595937,
+        "capital_reserves": 17596778,
+        "cash": null,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 137962337,
+        "liabilities": 0,
+        "materials": null,
+        "net_income": -1539009,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": 168694
+      },
+      {
+        "balance_sheet_total": 254700713,
+        "capital_reserves": 17596778,
+        "cash": null,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 139501346,
+        "liabilities": 200567,
+        "materials": null,
+        "net_income": -1935435,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": -27683
+      },
+      {
+        "balance_sheet_total": 261950238,
+        "capital_reserves": 17596778,
+        "cash": 171839,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": 141436781,
+        "liabilities": 583658,
+        "materials": null,
+        "net_income": -80357779,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "68.20"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "TanQuid Betriebsführungsgesellschaft mbH",
+      "start_date": "2008-02-11"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "IVG Tanklager-Betriebsführungsgesellschaft mbH",
+        "start_date": "2007-03-29"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "TanQuid Betriebsführungsgesellschaft mbH",
+        "start_date": "2008-02-11"
+      }
+    ],
+    "purpose": {
+      "purpose": "Gegenstand des Unternehmens ist der gewerbliche Betrieb, die Miete und Vermietung von Treibstofflägem und anderen Flüssiglägem, insbesondere von Tanklägern des Bundes. Die Bewirtschaftung umfasst sämtliche Handlungen, die mit der Unterhaltung und Nutzung der Tankläger zusammenhängen, einschließlich des Abschlusses von Verträgen mit Kunden, Lieferanten und anderen.",
+      "start_date": "2008-02-11"
+    },
+    "purposes": [
+      {
+        "purpose": "die Bewirtschaftung von Tanklagern, insbesondere von Tanklagern des Bundes. Die Bewirtschaftung umfasst sämtliche Handlungen, die mit der Unterhaltung und Nutzung der Tanklager zusammenhängen, einschließlich des Abschlusses von Verträgen mit Kunden, Lieferanten und anderen.",
+        "start_date": "2007-03-29"
+      },
+      {
+        "purpose": "Gegenstand des Unternehmens ist der gewerbliche Betrieb, die Miete und Vermietung von Treibstofflägem und anderen Flüssiglägem, insbesondere von Tanklägern des Bundes. Die Bewirtschaftung umfasst sämtliche Handlungen, die mit der Unterhaltung und Nutzung der Tankläger zusammenhängen, einschließlich des Abschlusses von Verträgen mit Kunden, Lieferanten und anderen.",
+        "start_date": "2008-02-11"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-R1202-19982",
+      "register_court": "Duisburg",
+      "register_number": "19982",
+      "register_type": "HRB",
+      "start_date": "2008-02-11"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-R3201-15291",
+        "register_court": "Bonn",
+        "register_number": "15291",
+        "register_type": "HRB",
+        "start_date": "2007-03-29"
+      },
+      {
+        "company_id": "DE-HRB-R1202-19982",
+        "register_court": "Duisburg",
+        "register_number": "19982",
+        "register_type": "HRB",
+        "start_date": "2008-02-11"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2008-02-11",
+        "id": "16995c62-2aaa-48fc-b511-a9a69697dd1a",
+        "legal_person": null,
+        "name": "Friedrich Foltas",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1955-03-14",
+          "first_name": "Friedrich",
+          "last_name": "Foltas"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2007-03-29",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2007-09-03",
+        "id": "a33d5b97-25df-4de9-9abb-bf977ec5649c",
+        "legal_person": null,
+        "name": "Axel Mickeleit",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1962-03-23",
+          "first_name": "Axel",
+          "last_name": "Mickeleit"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2007-03-29",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2008-02-11",
+        "id": "33537e37-9e94-41e0-8e9b-2f4e57284c62",
+        "legal_person": null,
+        "name": "Volker Hahn",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1960-12-21",
+          "first_name": "Volker",
+          "last_name": "Hahn"
+        },
+        "role": "PROKURA",
+        "start_date": "2007-03-29",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2008-02-11",
+        "id": "7722dcd3-d708-4215-962c-b4aeeb5b28ac",
+        "legal_person": null,
+        "name": "Jürgen Wolff",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1972-12-05",
+          "first_name": "Jürgen",
+          "last_name": "Wolff"
+        },
+        "role": "PROKURA",
+        "start_date": "2007-03-29",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2008-02-11",
+        "id": "33537e37-9e94-41e0-8e9b-2f4e57284c62",
+        "legal_person": null,
+        "name": "Volker Hahn",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1960-12-21",
+          "first_name": "Volker",
+          "last_name": "Hahn"
+        },
+        "role": "PROKURA",
+        "start_date": "2008-02-11",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2012-09-04",
+        "id": "866abfc8-8930-4b5e-84a9-9f64b6b61342",
+        "legal_person": null,
+        "name": "Lutz Szibor",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1953-05-04",
+          "first_name": "Lutz",
+          "last_name": "Szibor"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2008-02-11",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2008-02-11",
+        "id": "16109a26-4716-49dd-8398-b7175ca04db1",
+        "legal_person": null,
+        "name": "Jürgen Wolff",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1900-01-01",
+          "first_name": "Jürgen",
+          "last_name": "Wolff"
+        },
+        "role": "PROKURA",
+        "start_date": "2008-02-11",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2008-02-11",
+        "id": "6a42633b-9e10-46d1-9794-5620c6573577",
+        "legal_person": null,
+        "name": "Friedrich Foltas",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1900-01-01",
+          "first_name": "Friedrich",
+          "last_name": "Foltas"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2008-02-11",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2015-01-20",
+        "id": "32ea493c-fe26-475d-8962-6c16d4980439",
+        "legal_person": null,
+        "name": "Ingo Petersen",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1958-08-19",
+          "first_name": "Ingo",
+          "last_name": "Petersen"
+        },
+        "role": "PROKURA",
+        "start_date": "2008-02-11",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2011-06-28",
+        "id": "bfb179c2-9155-4dc8-89a6-c5f6ed13c346",
+        "legal_person": null,
+        "name": "Ansgar Maurer",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1960-04-29",
+          "first_name": "Ansgar",
+          "last_name": "Maurer"
+        },
+        "role": "PROKURA",
+        "start_date": "2008-02-11",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2011-06-28",
+        "id": "740557f7-9170-4c3f-8241-e1b5986ef1e3",
+        "legal_person": null,
+        "name": "Thorsten Rupprecht",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1962-08-14",
+          "first_name": "Thorsten",
+          "last_name": "Rupprecht"
+        },
+        "role": "PROKURA",
+        "start_date": "2008-02-11",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2013-06-28",
+        "id": "7c4eac52-9118-454a-99a8-98de4ef07a0f",
+        "legal_person": null,
+        "name": "Michael Herold",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1959-08-22",
+          "first_name": "Michael",
+          "last_name": "Herold"
+        },
+        "role": "PROKURA",
+        "start_date": "2011-06-28",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2016-08-04",
+        "id": "65220954-8fd3-477c-81a6-e14cd30eb2c3",
+        "legal_person": null,
+        "name": "Jens Moir",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1966-02-22",
+          "first_name": "Jens",
+          "last_name": "Moir"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2011-06-28",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2014-12-18",
+        "id": "bfb179c2-9155-4dc8-89a6-c5f6ed13c346",
+        "legal_person": null,
+        "name": "Ansgar Maurer",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1960-04-29",
+          "first_name": "Ansgar",
+          "last_name": "Maurer"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2011-06-28",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2015-02-13",
+        "id": "cdb286a3-931d-4f15-a62b-4ff5f3d6ef79",
+        "legal_person": null,
+        "name": "Cord von Lewinski",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1976-04-12",
+          "first_name": "Cord",
+          "last_name": "von Lewinski"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2014-12-18",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2016-04-05",
+        "id": "8cd26fef-fe19-4d19-902d-9176dee0ba51",
+        "legal_person": null,
+        "name": "Urs Beckmann",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1968-01-19",
+          "first_name": "Urs",
+          "last_name": "Beckmann"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2015-02-13",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "1b52bc56-a8bd-46fe-8fe6-f2f26f4bbb99",
+        "legal_person": null,
+        "name": "Sebastian van der Ploeg",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1976-02-15",
+          "first_name": "Sebastian",
+          "last_name": "van der Ploeg"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2016-04-05",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2017-05-17",
+        "id": "c7122891-9dec-4f47-965e-6174c2370c3b",
+        "legal_person": null,
+        "name": "Thomas Schröder",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-07-26",
+          "first_name": "Thomas",
+          "last_name": "Schröder"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2016-04-05",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "42ace4be-2c5e-4759-a640-c59162a8db09",
+        "legal_person": null,
+        "name": "Christof Dalhoff",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1975-10-15",
+          "first_name": "Christof",
+          "last_name": "Dalhoff"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2017-05-03",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2023-11-22",
+        "id": "7e858ce5-b594-44a0-94fc-df193946cd3d",
+        "legal_person": null,
+        "name": "Markus Tudyka",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1975-07-23",
+          "first_name": "Markus",
+          "last_name": "Tudyka"
+        },
+        "role": "PROKURA",
+        "start_date": "2018-09-11",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "ff3a4c7f-3770-4c44-844d-b35b0af125bb",
+        "legal_person": null,
+        "name": "Fabian Palenta",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1985-07-30",
+          "first_name": "Fabian",
+          "last_name": "Palenta"
+        },
+        "role": "PROKURA",
+        "start_date": "2024-09-13",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-R1202-19982/1771555749.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091945Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=905a9390c357eb044409ad019e7ba78b2530d2b8151ffd5f9489c69f895c2fe0"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-R1202-31891": {
+    "address": {
+      "city": "Duisburg",
+      "country": "DE",
+      "formatted_value": "Rheindeichstr. 131, 47199 Duisburg",
+      "postal_code": "47199",
+      "start_date": "2019-06-13",
+      "street": "Rheindeichstr. 131"
+    },
+    "addresses": [
+      {
+        "city": "Kleve",
+        "country": "DE",
+        "formatted_value": "Riswickerstraße 85-87, 47533 Kleve",
+        "postal_code": "47533",
+        "start_date": "2012-12-06",
+        "street": "Riswickerstraße 85-87"
+      },
+      {
+        "city": "Hamburg",
+        "country": "DE",
+        "formatted_value": "Am Sandtorkai 77, 20457 Hamburg",
+        "postal_code": "20457",
+        "start_date": "2015-10-30",
+        "street": "Am Sandtorkai 77"
+      },
+      {
+        "city": "Duisburg",
+        "country": "DE",
+        "formatted_value": "Duisburg",
+        "start_date": "2019-06-20"
+      },
+      {
+        "city": "Duisburg",
+        "country": "DE",
+        "formatted_value": "Rheindeichstr. 131, 47199 Duisburg",
+        "postal_code": "47199",
+        "start_date": "2019-06-13",
+        "street": "Rheindeichstr. 131"
+      }
+    ],
+    "capital": {
+      "amount": 1500000,
+      "currency": "EUR",
+      "start_date": "2015-10-30"
+    },
+    "capitals": [
+      {
+        "amount": 25000,
+        "currency": "EUR",
+        "start_date": "2012-12-06"
+      },
+      {
+        "amount": 1500000,
+        "currency": "EUR",
+        "start_date": "2015-10-30"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2017-10-04",
+        "id": "c1315398-eeaf-40dd-87cf-200886948096",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2021-09-01",
+        "id": "25febb76-cb41-4985-94b0-64e8f7e78fa9",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2016-10-19",
+        "id": "ff7a078f-abb8-4423-a865-8a8582e5eb82",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2017-09-13",
+        "id": "9b732ed5-0039-4cb1-b7c8-41846f7f7a26",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2017-09-13",
+        "id": "297955a6-4480-422d-8435-2fe73765e4e5",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2016-03-07",
+        "id": "45fed4cd-8cb1-48ce-be61-22098938d523",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2015-10-07",
+        "id": "332deb56-6c5a-4d7d-bc87-1558fac93354",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2019-06-03",
+        "id": "2fad2453-0f38-47e1-8a91-04b04204e044",
+        "latest": false,
+        "type": "articles_of_association"
+      }
+    ],
+    "id": "DE-HRB-R1202-31891",
+    "incorporated_at": "2012-12-06",
+    "indicators": [
+      {
+        "balance_sheet_total": 5997225683,
+        "capital_reserves": 269668210,
+        "cash": 650440,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 419668210,
+        "liabilities": 1892180335,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 992520059,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 2967679163,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 7963937864,
+        "capital_reserves": 269668210,
+        "cash": 676183,
+        "date": "2023-12-31",
+        "employees": 104,
+        "equity": 419668210,
+        "liabilities": 3734899098,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 985256700,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 2886972897,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 6123323945,
+        "capital_reserves": 269668210,
+        "cash": 410591,
+        "date": "2022-12-31",
+        "employees": 101,
+        "equity": 419668210,
+        "liabilities": 1855022564,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 1012903292,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 3789553363,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 5616367501,
+        "capital_reserves": 269668210,
+        "cash": 3981302,
+        "date": "2021-12-31",
+        "employees": 103,
+        "equity": 419668210,
+        "liabilities": 1210132403,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 1032542774,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 2741333571,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 12110910785,
+        "capital_reserves": 269668210,
+        "cash": 795416,
+        "date": "2020-12-31",
+        "employees": 108,
+        "equity": 419668210,
+        "liabilities": 8814427958,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 1054411726,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 3068745968,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 14856492913,
+        "capital_reserves": 269668210,
+        "cash": 931913,
+        "date": "2019-12-31",
+        "employees": 115,
+        "equity": 419668210,
+        "liabilities": 11389677087,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 1113008270,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 2835265580,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 6309504823,
+        "capital_reserves": null,
+        "cash": 1924042,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": null,
+        "liabilities": null,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 1129529034,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 2831244461,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 4268800462,
+        "capital_reserves": 0,
+        "cash": 75251579,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 150000000,
+        "liabilities": 1758708414,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 1190438988,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 2815937084,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 4002567540,
+        "capital_reserves": null,
+        "cash": 138426812,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 150000000,
+        "liabilities": 1815909499,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 1174988604,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 2769080140,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 4244266235,
+        "capital_reserves": null,
+        "cash": 431191121,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": 150000000,
+        "liabilities": 2296943750,
+        "materials": null,
+        "net_income": 0,
+        "pension_provisions": null,
+        "real_estate": 1208107150,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 2891505412,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "52.10"
+        },
+        {
+          "code": "49.41"
+        },
+        {
+          "code": "20.16"
+        },
+        {
+          "code": "46.86"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "Varo Energy Tankstorage GmbH",
+      "start_date": "2016-11-01"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "Argos Storage GmbH",
+        "start_date": "2012-12-06"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "Petrotank Neutrale Tanklagergesellschaft mbH",
+        "start_date": "2015-10-30"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "Varo Energy Tankstorage GmbH",
+        "start_date": "2016-11-01"
+      }
+    ],
+    "purpose": {
+      "purpose": "Lagerung, Transport und Handel mit mineralvegetabilen Ölen, Chemieprodukten sowie anderen flüssigen Umschlagsgütern für eigene oder fremde Rechnung, der Bau und Betrieb von Tanklägern gegen Entgelt, die Herstellung von und der Handel mit Bitumen und Bindemitteln aus Bitumen und anderen Ölprodukten aus dem Energiesektor sowie alle damit zusammenhängenden oder sich ergebenden Geschäfte und Tätigkeiten.",
+      "start_date": "2021-09-30"
+    },
+    "purposes": [
+      {
+        "purpose": "Das Betreiben von einer oder mehreren Anlagen zur Lagerung von Erdöl und Erdölprodukten sowie die Kooperation mit, die Leitung und Beratung von, und das Anbieten sonstiger Dienstleistungen gegenüber anderen Unternehmen. Darüber hinaus ist die Gesellschaft berechtigt, Immaterialgüterrecht zu erwerben, zu nutzen und zu veräußern",
+        "start_date": "2012-12-06"
+      },
+      {
+        "purpose": "Lagerung, Umschlag, Transport und Handel mit mineralvegetabilen Ölen, Chemieprodukten sowie anderen flüssigen Umschlagsgütern für eigene oder fremde Rechnung, der Bau und Betrieb von Tanklägern gegen Entgelt sowie alle damit zusammenhängenden oder sich ergebenden Geschäfte und Tätigkeiten.",
+        "start_date": "2015-10-30"
+      },
+      {
+        "purpose": "Lagerung, Transport und Handel mit mineralvegetabilen Ölen, Chemieprodukten sowie anderen flüssigen Umschlagsgütern für eigene oder fremde Rechnung, der Bau und Betrieb von Tanklägern gegen Entgelt, die Herstellung von und der Handel mit Bitumen und Bindemitteln aus Bitumen und anderen Ölprodukten aus dem Energiesektor sowie alle damit zusammenhängenden oder sich ergebenden Geschäfte und Tätigkeiten.",
+        "start_date": "2021-09-30"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-R1202-31891",
+      "register_court": "Duisburg",
+      "register_number": "31891",
+      "register_type": "HRB",
+      "start_date": "2019-06-13"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-R1304-11866",
+        "register_court": "Kleve",
+        "register_number": "11866",
+        "register_type": "HRB",
+        "start_date": "2012-12-06"
+      },
+      {
+        "company_id": "DE-HRB-K1101-138781",
+        "register_court": "Hamburg",
+        "register_number": "138781",
+        "register_type": "HRB",
+        "start_date": "2015-10-30"
+      },
+      {
+        "company_id": "DE-HRB-R1202-31891",
+        "register_court": "Duisburg",
+        "register_number": "31891",
+        "register_type": "HRB",
+        "start_date": "2019-06-13"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2015-04-08",
+        "id": "94737793-5f52-4e21-a671-d2cedd10cf64",
+        "legal_person": null,
+        "name": "Ludger van Ackeren",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1959-09-21",
+          "first_name": "Ludger",
+          "last_name": "van Ackeren"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2012-12-06",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2013-11-18",
+        "id": "2c811bf2-845b-4972-bec6-2896acfe1357",
+        "legal_person": null,
+        "name": "Adrianus Johan Ronald Scheepers",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1966-07-03",
+          "first_name": "Adrianus Johan Ronald",
+          "last_name": "Scheepers"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2012-12-06",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2014-04-10",
+        "id": "919b2c9e-1409-4f10-8411-438eda268374",
+        "legal_person": null,
+        "name": "Jacob van der Kamp",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1968-02-23",
+          "first_name": "Jacob",
+          "last_name": "van der Kamp"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2013-11-18",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2015-08-04",
+        "id": "c464062c-bf8d-4a3a-8519-b63c16e91984",
+        "legal_person": null,
+        "name": "Giuliano Franzi",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1954-03-29",
+          "first_name": "Giuliano",
+          "last_name": "Franzi"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2014-04-10",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2015-10-30",
+        "id": "b5c38c13-cc3b-422f-9233-7139495ca4cc",
+        "legal_person": null,
+        "name": "Theodorus Cornelus Adrianus Maria Pannekeet",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1974-12-19",
+          "first_name": "Theodorus Cornelus Adrianus Maria",
+          "last_name": "Pannekeet"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2015-04-08",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2015-10-30",
+        "id": "f677af90-f135-44e3-a4d6-7b5796894069",
+        "legal_person": null,
+        "name": "Anne Sophie Rutjes",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1981-08-31",
+          "first_name": "Anne Sophie",
+          "last_name": "Rutjes"
+        },
+        "role": "PROKURA",
+        "start_date": "2015-04-08",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2015-10-30",
+        "id": "e74bfd4e-361e-4ad7-8a22-fc896aa25562",
+        "legal_person": null,
+        "name": "Ullrich Fritz Erwin",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1967-11-29",
+          "first_name": "Ullrich",
+          "last_name": "Fritz Erwin"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2015-08-04",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2015-10-30",
+        "id": "b4ef12a7-e411-4d44-886a-a977ba5fbd47",
+        "legal_person": null,
+        "name": "Wilfried van Brackel",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1960-04-21",
+          "first_name": "Wilfried",
+          "last_name": "van Brackel"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-02-10",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "639764c2-27e4-48e4-a514-a86f289c0403",
+        "legal_person": null,
+        "name": "Onno Handels",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1962-03-23",
+          "first_name": "Onno",
+          "last_name": "Handels"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2015-10-30",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2016-03-30",
+        "id": "af90504a-af4b-41ad-8632-d04e2e5dcef5",
+        "legal_person": null,
+        "name": "Hans-Josef Krämer",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-03-18",
+          "first_name": "Hans-Josef",
+          "last_name": "Krämer"
+        },
+        "role": "PROKURA",
+        "start_date": "2015-10-30",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2016-03-30",
+        "id": "0433908d-f476-4ba6-b2fa-b03ccca3e2f1",
+        "legal_person": null,
+        "name": "Jan Mansfeld",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1983-01-28",
+          "first_name": "Jan",
+          "last_name": "Mansfeld"
+        },
+        "role": "PROKURA",
+        "start_date": "2015-10-30",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "af90504a-af4b-41ad-8632-d04e2e5dcef5",
+        "legal_person": null,
+        "name": "Hans-Josef Krämer",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1965-03-18",
+          "first_name": "Hans-Josef",
+          "last_name": "Krämer"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-03-30",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2022-07-19",
+        "id": "0433908d-f476-4ba6-b2fa-b03ccca3e2f1",
+        "legal_person": null,
+        "name": "Jan Mansfeld",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1983-01-28",
+          "first_name": "Jan",
+          "last_name": "Mansfeld"
+        },
+        "role": "PROKURA",
+        "start_date": "2016-03-30",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2018-07-03",
+        "id": "8c596dad-2747-41db-9dd8-c753bc6db076",
+        "legal_person": null,
+        "name": "Gilles Lucien Pierre Vollin",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1966-03-18",
+          "first_name": "Gilles Lucien Pierre",
+          "last_name": "Vollin"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2016-03-30",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2021-07-05",
+        "id": "f19173fb-946d-4ec3-91c3-3bf683e58901",
+        "legal_person": null,
+        "name": "Norbert Walter Josef Kamp",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1970-03-05",
+          "first_name": "Norbert Walter Josef",
+          "last_name": "Kamp"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2017-08-31",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2022-10-21",
+        "id": "607da1d3-b6b0-42db-977f-175d75355c6f",
+        "legal_person": null,
+        "name": "Christopher Charles Platt",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1962-12-26",
+          "first_name": "Christopher Charles",
+          "last_name": "Platt"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2018-04-18",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "8ae31423-bceb-4c59-99c3-6371a3cffd73",
+        "legal_person": null,
+        "name": "Michael Maarten Liekens",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1979-10-04",
+          "first_name": "Michael Maarten",
+          "last_name": "Liekens"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2021-07-05",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "1297da85-80fa-4d12-9266-eb449b83b0d0",
+        "legal_person": null,
+        "name": "Claudia Eva Lederer",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1977-10-04",
+          "first_name": "Claudia Eva",
+          "last_name": "Lederer"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2021-11-10",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-R1202-31891/1770994016.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTYYABA47F%2F20260317%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260317T091946Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEB0aDGV1LWNlbnRyYWwtMSJHMEUCIBPgtowWF9CT5xDQy0UrhHhi1SWf3hcvP9ovIU%2BWxjYkAiEAr7YNrq7XjguO48kKtntJ%2FsS8owvrcGiGPNOFaoCLqxQq%2BQMI5v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwzMzM5MTY3NzA1MzUiDE0HqHiNtSqlmmYbIyrNA4nRi4whzAQDID4hkEL1WE8GNRkmZ73Got9afFYKjykt1UwgmVuHoI8gS%2BrhnQVcC1pp%2BMo9KALOFj1DYqhjoz2j%2BjMbTq2IRJPAvuTtgLRUHs7J0M1FIRH1MTjLQtLGsT2Rz%2BkePGuqkvznP2n4UUP7Se5TOM11bFSy5uETUEugklpiIxQwSqS8T5T3OeEaV%2FVZgXKZSlRu5Dtm9LXnT6aNnk9uXJ3v%2FYRf05I6%2BWe1QdZQy4OmB430UBuPtNbx9Op3xqpf%2BpeGYsBxgvwX2hSOI0dQc9Hl60vOz%2FgkTcDSOPdzdZbArgvzlcnc0JVT7Pkh8gcyQkAYzM%2BiyxM50cbipZJG3Ch2VvNSqpDl1WZFnsqEyV6bu83dSyWVf3XB%2Bb7bcE%2FKniLmGXQ1cTonl3Thc%2BRnkiRNwsL%2BHMrtYRWC1Y8R33Tw1sCJH%2F2DsI4oQ5FvePnWDNWt%2BNjCVOiGBx8AOCYCNYQt30bv0pNF06PXaq%2BdeaIHq%2FfgqnF%2BPPQ4uW3%2BjabvExxUeeMaJ4D2Dj%2FsdCHo%2B%2BtSYxWUU2Nqh%2FjpHwyTHnVQbDI%2F3SLjgipjttbF1zJdficq4CqWalmSW6L%2FCBxumK%2FpdLROlal2MP%2FA480GOqUBY3kKCy8JXMsRU6pO1NlX8aQ4a2po2%2FkWSgPKwlhsU470rzCaTVIB3rNra25Ipr6a%2BMWJpcfykzQ8lbkLHqnwmOMG50X%2FOYSYqpVLtjNrnjxsXohsrTs6YR20OjmkGkjPkeJQ5bM2uQsQDhMhxOzYpFjh5wDzHP7PQGUSby5qBzB%2F14m16kCWXMBHz47h9XC%2FXZr0njUr%2FJLF9sSr%2BD0%2FcOeEm%2BfY&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=1ecd53244ce0d1a69eb645c61bd656180ab9b79a942c395497ab78cc9b4757fa"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
   }
 }
