@@ -2,7 +2,9 @@ import streamlit as st
 import os
 import subprocess
 import re
+import time
 from dotenv import load_dotenv, set_key
+from roi_dashboard import render_roi_dashboard
 
 # ── MUST be the very first Streamlit call ──
 st.set_page_config(
@@ -592,6 +594,7 @@ if st.button(T["run_button"], use_container_width=True, type="primary"):
     st.success(T["settings_saved"])
 
     # 2. Launch main.py and stream output
+    _scan_start = time.monotonic()
     with st.spinner(T["spinner"]):
         try:
             process = subprocess.Popen(
@@ -663,6 +666,7 @@ if st.button(T["run_button"], use_container_width=True, type="primary"):
                             pass
 
             process.wait()
+            _scan_elapsed = time.monotonic() - _scan_start
 
             if process.returncode == 0:
                 status.update(state="complete", label=T["status_complete"])
@@ -683,6 +687,14 @@ if st.button(T["run_button"], use_container_width=True, type="primary"):
                     st.warning(T["summary_no_report"])
                 else:
                     st.success(T["summary_success"])
+
+                # ── ROI & Value Dashboard ──
+                if companies_found > 0:
+                    st.divider()
+                    render_roi_dashboard(
+                        num_companies=companies_found,
+                        ai_execution_time_seconds=_scan_elapsed,
+                    )
 
                 with st.expander(T["raw_logs_expander"]):
                     st.code(logs, language="text")

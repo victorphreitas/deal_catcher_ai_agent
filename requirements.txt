@@ -4,6 +4,9 @@
 # Variáveis de ambiente (.env)
 python-dotenv>=1.0,<2
 
+# ── Visualisation ─────────────────────────────────────────────────────────
+plotly>=5.18,<6
+
 # ── Auth Layer (v1.1) ──────────────────────────────────────────────────────
 # Database (SQLite via SQLAlchemy Core — no server required)
 sqlalchemy>=2.0,<3

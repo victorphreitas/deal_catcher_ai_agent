@@ -47308,5 +47308,241 @@
     ],
     "status": "active",
     "terminated_at": null
+  },
+  "DE-HRB-H1101-37240-H1101": {
+    "address": {
+      "city": "Bremen",
+      "country": "DE",
+      "formatted_value": "Cuxhavener Straße 42/44, 28217 Bremen",
+      "postal_code": "28217",
+      "start_date": "2021-09-23",
+      "street": "Cuxhavener Straße 42/44"
+    },
+    "addresses": [
+      {
+        "city": "Bremen",
+        "country": "DE",
+        "formatted_value": "Cuxhavener Straße 42/44, 28217 Bremen",
+        "postal_code": "28217",
+        "start_date": "2021-09-23",
+        "street": "Cuxhavener Straße 42/44"
+      }
+    ],
+    "capital": {
+      "amount": 100000,
+      "currency": "EUR",
+      "start_date": "2022-12-07"
+    },
+    "capitals": [
+      {
+        "amount": 10000,
+        "currency": "EUR",
+        "start_date": "2021-09-23"
+      },
+      {
+        "amount": 100000,
+        "currency": "EUR",
+        "start_date": "2022-12-07"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2022-11-24",
+        "id": "b969895a-4e2c-433c-9016-c325519dc6be",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2023-01-30",
+        "id": "395de4dc-9316-41d5-ac1c-6005d546b555",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2022-10-10",
+        "id": "2a567537-6581-4ee9-af95-daf127f266ec",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2021-09-13",
+        "id": "ac5f7b91-0c3c-419f-bc59-43b1d26f7936",
+        "latest": true,
+        "type": "sample_protocol"
+      },
+      {
+        "date": "2022-12-07",
+        "id": "f786ce6f-c8f6-44ec-ab77-1b4d442afb4e",
+        "latest": false,
+        "type": "shareholder_list"
+      }
+    ],
+    "id": "DE-HRB-H1101-37240-H1101",
+    "incorporated_at": "2021-09-23",
+    "indicators": [
+      {
+        "balance_sheet_total": 3252513085,
+        "capital_reserves": 591000000,
+        "cash": 94540955,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 1409256697,
+        "liabilities": 1827824988,
+        "materials": null,
+        "net_income": 156663905,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 3423100825,
+        "capital_reserves": 591000000,
+        "cash": 26434036,
+        "date": "2023-12-31",
+        "employees": null,
+        "equity": 1252592792,
+        "liabilities": 2049799033,
+        "materials": null,
+        "net_income": 253259474,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 3353425829,
+        "capital_reserves": 591000000,
+        "cash": 6642211,
+        "date": "2022-12-31",
+        "employees": null,
+        "equity": 999333318,
+        "liabilities": 2259085711,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 3312021989,
+        "capital_reserves": 550000000,
+        "cash": 2090479,
+        "date": "2021-12-31",
+        "employees": null,
+        "equity": 798319658,
+        "liabilities": 2513267331,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "52.21"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "DS Tanklager GmbH",
+      "start_date": "2022-12-07"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "DS Energie-Holding UG (haftungsbeschränkt)",
+        "start_date": "2021-09-23"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "DS Tanklager GmbH",
+        "start_date": "2022-12-07"
+      }
+    ],
+    "purpose": {
+      "purpose": "Der Umschlag, die Einlagerung, Lagerung, Auslagerung, Mischung, Be- und Verarbeitung von Mineralölen, sonstigen Flüssigkeiten, Gasen und anderen Produkten der Energiewirtschaft und alle damit im Zusammenhang stehenden Tätigkeiten.",
+      "start_date": "2022-12-07"
+    },
+    "purposes": [
+      {
+        "purpose": "Das Halten und Verwalten von Beteiligungen und alle damit im Zusammenhang stehenden Geschäfte.",
+        "start_date": "2021-09-23"
+      },
+      {
+        "purpose": "Der Umschlag, die Einlagerung, Lagerung, Auslagerung, Mischung, Be- und Verarbeitung von Mineralölen, sonstigen Flüssigkeiten, Gasen und anderen Produkten der Energiewirtschaft und alle damit im Zusammenhang stehenden Tätigkeiten.",
+        "start_date": "2022-12-07"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-H1101-37240-H1101",
+      "register_court": "Bremen",
+      "register_number": "37240",
+      "register_type": "HRB",
+      "start_date": "2021-09-23"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-H1101-37240-H1101",
+        "register_court": "Bremen",
+        "register_number": "37240",
+        "register_type": "HRB",
+        "start_date": "2021-09-23"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2023-03-10",
+        "id": "a3f305e0-19f0-418f-9cfd-0da6db06140f",
+        "legal_person": null,
+        "name": "Norbert Mikulla",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1958-08-07",
+          "first_name": "Norbert",
+          "last_name": "Mikulla"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2021-09-23",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "70852f1c-1f05-4dd8-8a83-29c61b95c4e8",
+        "legal_person": null,
+        "name": "Ian Petri",
+        "natural_person": {
+          "city": null,
+          "date_of_birth": "1974-01-12",
+          "first_name": "Ian",
+          "last_name": "Petri"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2022-12-19",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-H1101-37240-H1101/1771570162.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTWHZZZ4CB%2F20260320%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260320T214821Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEHUaDGV1LWNlbnRyYWwtMSJHMEUCICQwWXtXFtcxK2irOIco1N9jT%2BYFcY23988QNMxTpSo9AiEAqPBPq5zLBpFFUIf5lBTpYYeMz0ptri980eBWm3gSVywq8AMIPhABGgwzMzM5MTY3NzA1MzUiDE%2FG%2B943iwfgjlwnZSrNA6hNEux%2BLN%2FJ%2BsJokFa7p31IKu8ffN1VmQl2cm4NTXw1rUO2ny00JIzPtFwjwIImjmOwqC0W0Y9bTPD%2FqHpi%2FRcpgKDrpWBpYTR6dGOLIzV44t60tiZfwX%2FhAYLD8BXLnmci6MEBW85tYUH3iyx%2FqbYvrRBLysNTbXZMcT0nOmEZWCbfGTQNHnY70mhcVwymstV1QZPYKh%2Fiq%2FAMxj%2BrtnfdfTHjIH31IYE6RtDbpgiRa6XMy9JFUgWWgH8k0UmkP4O%2BwPL5EtBkJanKVseEXEmK3dmVDuG7r02IF8Dub6nnlRSbDpG%2BZGBtpV3B8cCAtgNxQUYQvE1LlVdFXbeMi%2Bu%2BM3bNpHKrwQ%2BrEgpWdqG1MSwK%2BRXICVInkT%2FnWX1tTRngOKNLaUPI6P95wNiLD2%2BQ6jcPs6ln%2FSKvaqe145XDO5y%2FZBJn7r8sbGqardcj9bFll7LL5NPAxlUiYapBq8XoC9XTsD8hm3MANBMi3DUOkhmOFp8uSrsmvC8V3%2F3TNak6yJSt1XIbATZF61H2BcOQy1DRGqXlOkUm%2FW%2BM5%2F%2BbcGjH3rDCbbNYgLcViyKyoB1ipLTWLo5rs9j5XMNrcvJrH3amEN1l%2B%2FoyC4ooMJne9s0GOqUB2myUNm0Kzlf%2FimQLnWPLM7KIR1MElqnPKdayZF1F03zQIokDGdqxMpVZWR7C0MvsY5T6pqxeTdOEmx%2F%2F95wECathOSFaO6vV8cKbkX274OUBEfCjs4smuh8yZ3FwhU%2BQNtkt8LBXU7vWjIzdHYwDY5C%2BN0sd5CD5TiWGGZanGfIEHbaKLrma%2FTr58rQrmGlcAsrThi8ySxjuCYdurn6DvgPl%2BPLK&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22chronological_printout.pdf%22&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=843662775918945e395e076ff04d7f3b176722028003c7dedf8ad526ddd57e60"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
   }
 }
