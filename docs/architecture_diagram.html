@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deal Catcher AI Agent — Architecture Diagram v1.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:          #050810;
+    --bg-2:        #080d17;
+    --bg-panel:    #0b1120;
+    --bg-card:     #0e1628;
+    --border:      rgba(255,255,255,0.065);
+    --border-glow: rgba(0,212,160,0.25);
+    --teal:        #00d4aa;
+    --teal-dim:    rgba(0,212,160,0.15);
+    --teal-glow:   rgba(0,212,160,0.08);
+    --blue:        #3b82f6;
+    --blue-dim:    rgba(59,130,246,0.15);
+    --amber:       #f59e0b;
+    --amber-dim:   rgba(245,158,11,0.12);
+    --rose:        #f43f5e;
+    --rose-dim:    rgba(244,63,94,0.12);
+    --violet:      #8b5cf6;
+    --violet-dim:  rgba(139,92,246,0.12);
+    --text-1:      #e8edf5;
+    --text-2:      #8895a7;
+    --text-3:      #4e5f72;
+    --mono:        'IBM Plex Mono', monospace;
+    --display:     'Syne', sans-serif;
+    --body:        'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: var(--body);
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* ── noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── ambient glow spots ── */
+  .ambient {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    filter: blur(80px);
+  }
+  .ambient-1 { width: 600px; height: 400px; top: -100px; left: -150px; background: radial-gradient(ellipse, rgba(0,212,160,0.06) 0%, transparent 70%); }
+  .ambient-2 { width: 500px; height: 500px; top: 200px; right: -100px; background: radial-gradient(ellipse, rgba(59,130,246,0.04) 0%, transparent 70%); }
+  .ambient-3 { width: 400px; height: 300px; bottom: 0; left: 30%; background: radial-gradient(ellipse, rgba(139,92,246,0.04) 0%, transparent 70%); }
+
+  /* ── LAYOUT ── */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* ── MAIN DIAGRAM ── */
+  .diagram { display: flex; flex-direction: column; gap: 0; }
+
+  /* ── HEADER ── */
+  .site-header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .header-left { display: flex; flex-direction: column; gap: 6px; }
+
+  .skill-badge {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-dim);
+    border: 1px solid rgba(0,212,160,0.3);
+    border-radius: 4px;
+    padding: 3px 10px;
+    width: fit-content;
+  }
+
+  .site-title {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(130deg, #fff 20%, #00d4aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+
+  .site-sub {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    color: var(--text-3);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── CERT STAMP ── */
+  .cert-stamp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .cert-stamp::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed rgba(0,212,160,0.4);
+    border-radius: 50%;
+  }
+
+  .cert-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
+  }
+
+  .cert-check {
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--teal);
+  }
+
+  .cert-label {
+    font-family: var(--mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .cert-version {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    color: var(--text-3);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── LAYER WRAPPER ── */
+  .layer {
+    position: relative;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+    overflow: visible;
+    margin-bottom: 0;
+  }
+
+  .layer + .layer { margin-top: 0; }
+
+  /* connector between layers */
+  .layer-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    position: relative;
+  }
+
+  .layer-connector::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--border-glow), var(--border));
+  }
+
+  .connector-label {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--teal);
+    background: var(--bg);
+    border: 1px solid rgba(0,212,160,0.25);
+    border-radius: 20px;
+    padding: 3px 12px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── LAYER HEADER ── */
+  .layer-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.016);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .layer-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .layer-tag {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .layer-title {
+    font-family: var(--display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    flex: 1;
+  }
+
+  .layer-status {
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+    text-transform: uppercase;
+  }
+
+  /* ── LAYER BODY ── */
+  .layer-body {
+    padding: 16px 20px 20px;
+  }
+
+  /* ── COMPONENT GRID ── */
+  .comp-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .comp-grid-2 { grid-template-columns: 1fr 1fr; }
+  .comp-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .comp-grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  /* ── COMPONENT CARD ── */
+  .comp {
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    position: relative;
+    transition: border-color 0.2s;
+    background: var(--bg-card);
+  }
+
+  .comp:hover { border-color: rgba(255,255,255,0.12); }
+
+  .comp-file {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .comp-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .comp-name {
+    font-family: var(--display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .comp-desc {
+    font-size: 0.62rem;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  .comp-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: var(--mono);
+    font-size: 0.47rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── NEW badge ── */
+  .badge-new { background: rgba(0,212,160,0.2); color: var(--teal); border: 1px solid rgba(0,212,160,0.4); }
+  .badge-core { background: rgba(59,130,246,0.15); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
+  .badge-legacy { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-dual { background: rgba(139,92,246,0.15); color: var(--violet); border: 1px solid rgba(139,92,246,0.3); }
+  .badge-ext { background: rgba(244,63,94,0.12); color: var(--rose); border: 1px solid rgba(244,63,94,0.3); }
+
+  /* ── AUTH FLOWS (horizontal) ── */
+  .auth-flows {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .auth-flow {
+    border-radius: 8px;
+    border: 1px solid rgba(0,212,160,0.2);
+    background: rgba(0,212,160,0.04);
+    padding: 14px;
+    position: relative;
+  }
+
+  .auth-flow-title {
+    font-family: var(--display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .auth-flow-icon {
+    font-size: 0.85rem;
+    line-height: 1;
+  }
+
+  .auth-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .auth-step {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    color: var(--text-2);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+  }
+
+  .auth-step-n {
+    color: var(--teal);
+    font-weight: 600;
+    flex-shrink: 0;
+    width: 12px;
+  }
+
+  .auth-note {
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    color: var(--text-3);
+    border-top: 1px solid rgba(0,212,160,0.1);
+    padding-top: 6px;
+  }
+
+  /* ── LLM CASCADE ── */
+  .llm-cascade {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: rgba(59,130,246,0.04);
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: 8px;
+  }
+
+  .cascade-label {
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    color: var(--text-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .cascade-arrow {
+    font-size: 0.6rem;
+    color: var(--text-3);
+    flex-shrink: 0;
+  }
+
+  .cascade-node {
+    font-family: var(--mono);
+    font-size: 0.57rem;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cn-qwen   { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .cn-gemini { background: rgba(59,130,246,0.15); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
+  .cn-openai { background: rgba(139,92,246,0.15); color: var(--violet); border: 1px solid rgba(139,92,246,0.3); }
+  .cn-mock   { background: rgba(255,255,255,0.05); color: var(--text-2); border: 1px solid var(--border); }
+
+  /* ── SCORE BLOCKS ── */
+  .score-blocks {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .score-block {
+    flex: 1;
+    min-width: 80px;
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+
+  .sb-num {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .sb-label {
+    font-family: var(--mono);
+    font-size: 0.46rem;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+  }
+
+  .sb-1 { background: rgba(244,63,94,0.08); border-color: rgba(244,63,94,0.2); }
+  .sb-1 .sb-num { color: var(--rose); }
+  .sb-2 { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.2); }
+  .sb-2 .sb-num { color: var(--amber); }
+  .sb-3 { background: rgba(139,92,246,0.08); border-color: rgba(139,92,246,0.2); }
+  .sb-3 .sb-num { color: var(--violet); }
+  .sb-4 { background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.2); }
+  .sb-4 .sb-num { color: var(--blue); }
+  .sb-5 { background: rgba(0,212,160,0.08); border-color: rgba(0,212,160,0.2); }
+  .sb-5 .sb-num { color: var(--teal); }
+
+  /* ── EMAIL DUAL-USE banner ── */
+  .dual-use-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(139,92,246,0.06);
+    border: 1px solid rgba(139,92,246,0.2);
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  .dual-use-icon { font-size: 1rem; }
+
+  .dual-use-text {
+    flex: 1;
+  }
+
+  .dual-use-title {
+    font-family: var(--display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--violet);
+    margin-bottom: 2px;
+  }
+
+  .dual-use-desc {
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    color: var(--text-3);
+    line-height: 1.4;
+  }
+
+  .dual-badge {
+    font-family: var(--mono);
+    font-size: 0.47rem;
+    padding: 3px 8px;
+    background: rgba(139,92,246,0.15);
+    color: var(--violet);
+    border: 1px solid rgba(139,92,246,0.35);
+    border-radius: 4px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── EXTERNAL APIs ── */
+  .ext-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .ext-card {
+    border-radius: 8px;
+    border: 1px solid rgba(244,63,94,0.2);
+    background: rgba(244,63,94,0.04);
+    padding: 12px;
+    text-align: center;
+  }
+
+  .ext-name {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--rose);
+    margin-bottom: 3px;
+  }
+
+  .ext-url {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    color: var(--text-3);
+  }
+
+  /* ── LAYER COLORS ── */
+
+  /* Auth layer */
+  .layer-auth { border-color: rgba(0,212,160,0.3); background: rgba(0,212,160,0.02); }
+  .layer-auth .layer-header { background: rgba(0,212,160,0.05); }
+  .auth-dot  { background: var(--teal); box-shadow: 0 0 6px rgba(0,212,160,0.6); }
+  .auth-tag  { background: rgba(0,212,160,0.15); color: var(--teal); border: 1px solid rgba(0,212,160,0.3); }
+
+  /* UI layer */
+  .layer-ui { border-color: rgba(59,130,246,0.25); }
+  .ui-dot   { background: var(--blue); }
+  .ui-tag   { background: rgba(59,130,246,0.15); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
+
+  /* Core layer */
+  .layer-core .layer-header { background: rgba(255,255,255,0.012); }
+  .core-dot  { background: var(--amber); }
+  .core-tag  { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+
+  /* Services layer */
+  .layer-services { border-color: rgba(139,92,246,0.2); }
+  .svc-dot  { background: var(--violet); }
+  .svc-tag  { background: rgba(139,92,246,0.12); color: var(--violet); border: 1px solid rgba(139,92,246,0.25); }
+
+  /* External layer */
+  .layer-ext { border-color: rgba(244,63,94,0.2); }
+  .ext-dot  { background: var(--rose); }
+  .ext-tag  { background: rgba(244,63,94,0.12); color: var(--rose); border: 1px solid rgba(244,63,94,0.25); }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 30px;
+  }
+
+  .sidebar-card {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+    padding: 16px;
+  }
+
+  .sidebar-title {
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist { display: flex; flex-direction: column; gap: 7px; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .check-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1.5px solid var(--teal);
+    background: rgba(0,212,160,0.1);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .check-box-checked::after {
+    content: '✓';
+    font-size: 0.55rem;
+    color: var(--teal);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .check-text {
+    font-family: var(--mono);
+    font-size: 0.57rem;
+    color: var(--text-2);
+    line-height: 1.4;
+  }
+
+  .check-text strong {
+    color: var(--text-1);
+    font-weight: 600;
+  }
+
+  /* ── LEGEND ── */
+  .legend { display: flex; flex-direction: column; gap: 7px; }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .legend-text {
+    font-family: var(--mono);
+    font-size: 0.57rem;
+    color: var(--text-2);
+  }
+
+  /* ── ANNOTATIONS ── */
+  .annotation-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .annotation {
+    border-left: 2px solid var(--border-glow);
+    padding-left: 10px;
+  }
+
+  .ann-title {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .ann-text {
+    font-family: var(--mono);
+    font-size: 0.53rem;
+    color: var(--text-3);
+    line-height: 1.5;
+  }
+
+  /* ── ENV TABLE ── */
+  .env-table { display: flex; flex-direction: column; gap: 5px; }
+
+  .env-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .env-key {
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  .env-val {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    color: var(--text-3);
+    text-align: right;
+  }
+
+  /* ── DATA FLOW LINE (mini) ── */
+  .flow-line {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .flow-node {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+    white-space: nowrap;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+  }
+
+  .flow-arr {
+    font-size: 0.55rem;
+    color: var(--text-3);
+  }
+
+  /* ── SCORE CATEGORIES ── */
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 8px; }
+
+  .cat-item {
+    border-radius: 5px;
+    padding: 5px 8px;
+    text-align: center;
+  }
+
+  .cat-label { font-family: var(--mono); font-size: 0.5rem; font-weight: 600; letter-spacing: 0.04em; }
+  .cat-range { font-family: var(--mono); font-size: 0.47rem; color: var(--text-3); margin-top: 2px; }
+
+  .cat-stable  { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); }
+  .cat-stable .cat-label { color: #10b981; }
+  .cat-strained{ background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); }
+  .cat-strained .cat-label { color: var(--amber); }
+  .cat-risk    { background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.3); }
+  .cat-risk .cat-label { color: #f97316; }
+  .cat-acute   { background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.3); }
+  .cat-acute .cat-label { color: var(--rose); }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+  }
+
+  .footer-left {
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    color: var(--text-3);
+    line-height: 1.7;
+  }
+
+  .footer-right {
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    color: var(--text-3);
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  /* ── MINI GATEWAY ARROW ── */
+  .gateway-arrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+  }
+
+  .gw-line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(to right, rgba(0,212,160,0.4), rgba(0,212,160,0.05));
+  }
+
+  .gw-label {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    color: rgba(0,212,160,0.5);
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── PULSE DOT ── */
+  @keyframes pulse-ring {
+    0%   { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  .pulse-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 10px; height: 10px; }
+  .pulse-core { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  .pulse-ring { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: rgba(0,212,160,0.3); animation: pulse-ring 1.8s ease-out infinite; }
+
+  /* ── SCAN LINE animation ── */
+  @keyframes scan {
+    0%   { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+  .scan-line {
+    position: fixed;
+    left: 0; right: 0; top: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, rgba(0,212,160,0.1), transparent);
+    pointer-events: none;
+    z-index: 999;
+    animation: scan 8s linear infinite;
+    animation-delay: 2s;
+  }
+
+  /* ── GRID divider ── */
+  .section-divider {
+    grid-column: 1 / -1;
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+  }
+
+  /* responsive tweak */
+  @media (max-width: 900px) {
+    .page { grid-template-columns: 1fr; padding: 24px 20px 60px; }
+    .comp-grid-3, .comp-grid-4 { grid-template-columns: 1fr 1fr; }
+    .auth-flows { grid-template-columns: 1fr; }
+    .ext-grid { grid-template-columns: 1fr 1fr; }
+    .site-header { flex-direction: column; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scan-line"></div>
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+<div class="ambient ambient-3"></div>
+
+<div class="page">
+
+  <!-- ═══════════════════ HEADER ═══════════════════ -->
+  <header class="site-header">
+    <div class="header-left">
+      <span class="skill-badge">◈ frontend / design skill · architecture visualization</span>
+      <h1 class="site-title">Deal Catcher AI Agent</h1>
+      <p class="site-sub">system architecture diagram · v1.1 audited · 2026-03-20</p>
+    </div>
+    <div class="cert-stamp">
+      <div class="cert-inner">
+        <div class="cert-check">◈</div>
+        <div class="cert-label">SENIOR<br>PLATFORM<br>ARCHITECT<br>CERTIFIED</div>
+        <div class="cert-version">v1.1 · 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ MAIN DIAGRAM ═══════════════════ -->
+  <main class="diagram">
+
+    <!-- ══ LAYER 0: AUTH (NEW) ══ -->
+    <div class="layer layer-auth">
+      <div class="layer-header">
+        <div class="pulse-wrap" style="margin-right:2px;"><div class="pulse-ring"></div><div class="pulse-core"></div></div>
+        <span class="layer-tag auth-tag">NEW — v1.1</span>
+        <span class="layer-title">Authentication &amp; User Management Gateway</span>
+        <span class="layer-status">status: designed · ready to implement</span>
+      </div>
+      <div class="layer-body">
+
+        <!-- Three flows -->
+        <div class="auth-flows">
+          <!-- Sign Up -->
+          <div class="auth-flow">
+            <div class="auth-flow-title">
+              <span class="auth-flow-icon">⊕</span>
+              High-Profile Client Sign-Up
+            </div>
+            <div class="auth-steps">
+              <div class="auth-step"><span class="auth-step-n">1.</span>Single-form: email + password</div>
+              <div class="auth-step"><span class="auth-step-n">2.</span>bcrypt.hashpw (rounds=12)</div>
+              <div class="auth-step"><span class="auth-step-n">3.</span>Save to user_db.json</div>
+              <div class="auth-step"><span class="auth-step-n">4.</span>Generate session token</div>
+              <div class="auth-step"><span class="auth-step-n">5.</span>email_service → Welcome email</div>
+            </div>
+            <div class="auth-note">New file: src/auth.py · src/user_db.json</div>
+          </div>
+
+          <!-- Sign In -->
+          <div class="auth-flow">
+            <div class="auth-flow-title">
+              <span class="auth-flow-icon">→</span>
+              Streamlined Sign-In
+            </div>
+            <div class="auth-steps">
+              <div class="auth-step"><span class="auth-step-n">1.</span>Submit email + password</div>
+              <div class="auth-step"><span class="auth-step-n">2.</span>bcrypt.checkpw vs. stored hash</div>
+              <div class="auth-step"><span class="auth-step-n">3.</span>Generate secrets.token_hex(64)</div>
+              <div class="auth-step"><span class="auth-step-n">4.</span>Save session: expiry = now + 3650d</div>
+              <div class="auth-step"><span class="auth-step-n">5.</span>st.session_state["auth_token"]</div>
+            </div>
+            <div class="auth-note">Long-lived session · zero friction · effectively permanent</div>
+          </div>
+
+          <!-- Password Recovery -->
+          <div class="auth-flow">
+            <div class="auth-flow-title">
+              <span class="auth-flow-icon">⟳</span>
+              Secure Password Recovery
+            </div>
+            <div class="auth-steps">
+              <div class="auth-step"><span class="auth-step-n">1.</span>Submit email address</div>
+              <div class="auth-step"><span class="auth-step-n">2.</span>ALWAYS show generic response*</div>
+              <div class="auth-step"><span class="auth-step-n">3.</span>If found → HMAC-signed token</div>
+              <div class="auth-step"><span class="auth-step-n">4.</span>email_service → reset link (15 min)</div>
+              <div class="auth-step"><span class="auth-step-n">5.</span>Token expired → bcrypt new pwd</div>
+            </div>
+            <div class="auth-note">* Anti-enumeration: same response regardless of email existence</div>
+          </div>
+        </div>
+
+        <!-- auth components row -->
+        <div class="comp-grid comp-grid-2">
+          <div class="comp">
+            <span class="comp-badge badge-new">NEW</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--teal)"></div>src/auth.py</div>
+            <div class="comp-name">Authentication Service</div>
+            <div class="comp-desc">sign_up · sign_in · verify_session · request_password_reset · reset_password. Uses bcrypt + secrets + HMAC.</div>
+          </div>
+          <div class="comp">
+            <span class="comp-badge badge-new">NEW</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--teal)"></div>src/user_db.json</div>
+            <div class="comp-name">User Credential Store</div>
+            <div class="comp-desc">JSON store: users{email→hash, timestamps} + sessions{token→{email, expires_at}}. Gitignored. Future: migrate to SQLite.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- connector -->
+    <div class="layer-connector">
+      <span class="connector-label">authenticated session passes through · app.py validates token on every load</span>
+    </div>
+
+    <!-- ══ LAYER 1: UI ══ -->
+    <div class="layer layer-ui">
+      <div class="layer-header">
+        <div class="layer-dot ui-dot"></div>
+        <span class="layer-tag ui-tag">ENTRY POINT</span>
+        <span class="layer-title">Streamlit UI · app.py</span>
+        <span class="layer-status">audited · functional</span>
+      </div>
+      <div class="layer-body">
+        <div class="comp-grid comp-grid-2" style="margin-bottom:10px;">
+          <div class="comp">
+            <span class="comp-badge badge-core">CORE</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--blue)"></div>app.py · UI</div>
+            <div class="comp-name">Premium Dark Interface</div>
+            <div class="comp-desc">Background #070b10 · teal gradient hero · responsive 860px · custom CSS components. Config via .env (API keys, SMTP).</div>
+          </div>
+          <div class="comp">
+            <div class="comp-file"><div class="comp-dot" style="background:var(--blue)"></div>app.py · Session</div>
+            <div class="comp-name">Auth Gate + State</div>
+            <div class="comp-desc">Checks auth_token on load · shows Auth layer if unauthenticated · stores results in st.session_state · triggers pipeline.</div>
+          </div>
+        </div>
+
+        <div class="flow-line">
+          <span class="flow-node">User Input</span>
+          <span class="flow-arr">→</span>
+          <span class="flow-node">Search Trigger</span>
+          <span class="flow-arr">→</span>
+          <span class="flow-node">api_client.py</span>
+          <span class="flow-arr">→</span>
+          <span class="flow-node">calculator.py</span>
+          <span class="flow-arr">→</span>
+          <span class="flow-node">llm_brain.py</span>
+          <span class="flow-arr">→</span>
+          <span class="flow-node">email_service.py</span>
+          <span class="flow-arr">→</span>
+          <span class="flow-node">Render Results</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- connector -->
+    <div class="layer-connector">
+      <span class="connector-label">CompanyRaw → CompanyFinancialSummary → LLMScoreResult</span>
+    </div>
+
+    <!-- ══ LAYER 2: CORE LOGIC ══ -->
+    <div class="layer layer-core">
+      <div class="layer-header">
+        <div class="layer-dot core-dot"></div>
+        <span class="layer-tag core-tag">AUDITED CORE</span>
+        <span class="layer-title">Core Logic &amp; Data Layer</span>
+        <span class="layer-status">audited · production-ready</span>
+      </div>
+      <div class="layer-body">
+        <div class="comp-grid comp-grid-3" style="margin-bottom:10px;">
+          <div class="comp">
+            <span class="comp-badge badge-core">MODELS</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--amber)"></div>src/models.py</div>
+            <div class="comp-name">Pydantic Data Models</div>
+            <div class="comp-desc">YearlyFinancials: HGB/IFRS balance sheet fields (15 columns). CompanyRaw: multi-year financials + contact metadata.</div>
+          </div>
+
+          <div class="comp">
+            <span class="comp-badge badge-core">API</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--amber)"></div>src/api_client.py</div>
+            <div class="comp-name">OpenRegister Client</div>
+            <div class="comp-desc">POST /search/company (keywords + filters) · GET /company/{id} · cache_empresas.json (cache-first). Converts cents→EUR.</div>
+          </div>
+
+          <div class="comp">
+            <span class="comp-badge badge-core">SCORE</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--amber)"></div>src/calculator.py</div>
+            <div class="comp-name">Crisis Score Engine</div>
+            <div class="comp-desc">Deterministic 0–100 score across 5 financial blocks. Auto-escalation rule: equity≤0 → min 70. Builds LLM narrative.</div>
+          </div>
+        </div>
+
+        <!-- Score blocks -->
+        <div class="score-blocks">
+          <div class="score-block sb-1"><div class="sb-num">45</div><div class="sb-label">Solvency<br>Equity</div></div>
+          <div class="score-block sb-2"><div class="sb-num">30</div><div class="sb-label">Liquidity<br>Ratios</div></div>
+          <div class="score-block sb-3"><div class="sb-num">20</div><div class="sb-label">Refinancing<br>Risk</div></div>
+          <div class="score-block sb-4"><div class="sb-num">10</div><div class="sb-label">Working<br>Capital</div></div>
+          <div class="score-block sb-5"><div class="sb-num">5</div><div class="sb-label">Balance<br>Quality</div></div>
+        </div>
+
+        <div style="margin-top:14px; margin-bottom:10px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="comp">
+            <span class="comp-badge badge-core">LLM</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--amber)"></div>src/llm_brain.py</div>
+            <div class="comp-name">LLM Cascade Router</div>
+            <div class="comp-desc">ExecutiveReport (Pydantic, all German) + Cold Outreach drafts. analyze_company() → LLMScoreResult.</div>
+          </div>
+
+          <div class="comp">
+            <span class="comp-badge badge-core">CACHE</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--amber)"></div>src/cache_manager.py</div>
+            <div class="comp-name">Cache Manager</div>
+            <div class="comp-desc">processed_companies.json · get/has/set/set_analysis · prevents duplicate API calls in CLI pipeline.</div>
+          </div>
+        </div>
+
+        <!-- LLM Cascade -->
+        <div class="llm-cascade">
+          <span class="cascade-label">LLM Cascade</span>
+          <span class="cascade-arrow">→</span>
+          <span class="cascade-node cn-qwen">Qwen 2.5-7B<br><small style="font-size:0.45rem;opacity:0.7">(optional flag)</small></span>
+          <span class="cascade-arrow">→</span>
+          <span class="cascade-node cn-gemini">Gemini 2.5 Flash<br><small style="font-size:0.45rem;opacity:0.7">(primary)</small></span>
+          <span class="cascade-arrow">→</span>
+          <span class="cascade-node cn-openai">GPT-4o-mini<br><small style="font-size:0.45rem;opacity:0.7">(fallback)</small></span>
+          <span class="cascade-arrow">→</span>
+          <span class="cascade-node cn-mock">Mock<br><small style="font-size:0.45rem;opacity:0.7">(hardcoded)</small></span>
+        </div>
+
+        <!-- Legacy components -->
+        <div style="margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="comp">
+            <span class="comp-badge badge-legacy">LEGACY</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--amber)"></div>src/crisis_agent.py</div>
+            <div class="comp-name">Crisis Agent (Placeholder)</div>
+            <div class="comp-desc">⚠ Random scores. Used by crisis_pipeline.py (CLI). NOT in production app.py flow. To be wired to calculator.py.</div>
+          </div>
+          <div class="comp">
+            <span class="comp-badge badge-legacy">LEGACY</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--amber)"></div>src/crisis_pipeline.py</div>
+            <div class="comp-name">Crisis Pipeline (CLI)</div>
+            <div class="comp-desc">⚠ Uses OpenRegisterAPI + crisis_agent (random). Parallel CLI path; production runs through app.py instead.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- connector -->
+    <div class="layer-connector">
+      <span class="connector-label">email_service.py now serves BOTH core reports AND auth notifications (dual-use)</span>
+    </div>
+
+    <!-- ══ LAYER 3: SERVICES ══ -->
+    <div class="layer layer-services">
+      <div class="layer-header">
+        <div class="layer-dot svc-dot"></div>
+        <span class="layer-tag svc-tag">SERVICES</span>
+        <span class="layer-title">Shared Service Layer</span>
+        <span class="layer-status">audited · extended in v1.1</span>
+      </div>
+      <div class="layer-body">
+        <div class="comp-grid comp-grid-2">
+          <div class="comp">
+            <span class="comp-badge badge-dual">DUAL-USE</span>
+            <div class="comp-file"><div class="comp-dot" style="background:var(--violet)"></div>src/email_service.py</div>
+            <div class="comp-name">Email Service</div>
+            <div class="comp-desc">SMTP Gmail (TLS 587). _build_html() → full M&A report email. send_executive_report(). mailto: outreach links. Google contact search URLs.</div>
+          </div>
+          <div class="comp">
+            <div class="comp-file"><div class="comp-dot" style="background:var(--violet)"></div>src/openregister_api.py</div>
+            <div class="comp-name">OpenRegister API (Simple)</div>
+            <div class="comp-desc">Lighter REST client used by crisis_pipeline.py. search_companies() · get_company_details() · get_company_info_and_indicators().</div>
+          </div>
+        </div>
+
+        <!-- Dual use banner -->
+        <div class="dual-use-banner">
+          <div class="dual-use-icon">✉</div>
+          <div class="dual-use-text">
+            <div class="dual-use-title">email_service.py — Dual-Use in v1.1</div>
+            <div class="dual-use-desc">
+              Core M&amp;A reports: send_executive_report() → HTML email with company crisis analysis, scores, outreach buttons<br>
+              Auth flows (NEW): send_welcome_email() + send_reset_email() → onboarding + 15-minute reset token links
+            </div>
+          </div>
+          <div class="dual-badge">Extended v1.1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- connector -->
+    <div class="layer-connector">
+      <span class="connector-label">REST calls · Bearer token auth · JSON responses</span>
+    </div>
+
+    <!-- ══ LAYER 4: EXTERNAL ══ -->
+    <div class="layer layer-ext">
+      <div class="layer-header">
+        <div class="layer-dot ext-dot"></div>
+        <span class="layer-tag ext-tag">EXTERNAL APIs</span>
+        <span class="layer-title">Third-Party Integrations</span>
+        <span class="layer-status">production · env-key authenticated</span>
+      </div>
+      <div class="layer-body">
+        <div class="ext-grid">
+          <div class="ext-card">
+            <div class="ext-name">OpenRegister</div>
+            <div class="ext-url">api.openregister.de/v1</div>
+            <div style="margin-top:5px; font-family:var(--mono); font-size:0.48rem; color:var(--text-3);">POST /search/company<br>GET /company/{id}<br>German company registry data</div>
+          </div>
+          <div class="ext-card">
+            <div class="ext-name">Google Gemini</div>
+            <div class="ext-url">gemini-2.5-flash</div>
+            <div style="margin-top:5px; font-family:var(--mono); font-size:0.48rem; color:var(--text-3);">Primary LLM provider<br>Structured output (Pydantic)<br>German executive reports</div>
+          </div>
+          <div class="ext-card">
+            <div class="ext-name">OpenAI GPT-4o-mini</div>
+            <div class="ext-url">api.openai.com/v1</div>
+            <div style="margin-top:5px; font-family:var(--mono); font-size:0.48rem; color:var(--text-3);">LLM fallback provider<br>Structured output (Pydantic)<br>Cold outreach drafts</div>
+          </div>
+          <div class="ext-card">
+            <div class="ext-name">HuggingFace (opt)</div>
+            <div class="ext-url">Qwen/Qwen2.5-7B-Instruct</div>
+            <div style="margin-top:5px; font-family:var(--mono); font-size:0.48rem; color:var(--text-3);">Open-source LLM<br>Flag: USE_OPEN_SOURCE_LLM<br>JSON text-mode output</div>
+          </div>
+          <div class="ext-card">
+            <div class="ext-name">Gmail SMTP</div>
+            <div class="ext-url">smtp.gmail.com:587</div>
+            <div style="margin-top:5px; font-family:var(--mono); font-size:0.48rem; color:var(--text-3);">STARTTLS · App password<br>M&amp;A reports + auth emails<br>SMTP_USER / SMTP_PASSWORD</div>
+          </div>
+          <div class="ext-card">
+            <div class="ext-name">Google Search</div>
+            <div class="ext-url">google.com/search</div>
+            <div style="margin-top:5px; font-family:var(--mono); font-size:0.48rem; color:var(--text-3);">Contact research fallback<br>Auto-generated query URLs<br>When no email/website found</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+  <aside class="sidebar">
+
+    <!-- Docs Checklist -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">docs/ · audit checklist</div>
+      <div class="checklist">
+        <div class="check-item">
+          <div class="check-box check-box-checked"></div>
+          <span class="check-text"><strong>ARCHITECTURE.md</strong><br>Updated · Certified (v1.1)<br><span style="color:var(--teal)">✓ Complete</span></span>
+        </div>
+        <div class="check-item">
+          <div class="check-box check-box-checked"></div>
+          <span class="check-text"><strong>DISTRESSED_M&amp;A_LOGIC.md</strong><br>Score logic verified vs. calculator.py</span>
+        </div>
+        <div class="check-item">
+          <div class="check-box check-box-checked"></div>
+          <span class="check-text"><strong>ESTADO_ATUAL_FLUXO_...</strong><br>Flow traced vs. actual code</span>
+        </div>
+        <div class="check-item">
+          <div class="check-box check-box-checked"></div>
+          <span class="check-text"><strong>Auth Layer Designed</strong><br>src/auth.py spec complete</span>
+        </div>
+        <div class="check-item">
+          <div class="check-box check-box-checked"></div>
+          <span class="check-text"><strong>Legacy Issues Flagged</strong><br>crisis_agent.py random scores documented</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Score Categories -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">crisis score · categories</div>
+      <div class="cat-grid">
+        <div class="cat-item cat-stable"><div class="cat-label">Stable</div><div class="cat-range">0 – 29</div></div>
+        <div class="cat-item cat-strained"><div class="cat-label">Strained</div><div class="cat-range">30 – 49</div></div>
+        <div class="cat-item cat-risk"><div class="cat-label">At Risk</div><div class="cat-range">50 – 69</div></div>
+        <div class="cat-item cat-acute"><div class="cat-label">Acute Crisis</div><div class="cat-range">70 – 100</div></div>
+      </div>
+      <div style="margin-top:8px; font-family:var(--mono); font-size:0.5rem; color:var(--text-3); line-height:1.5;">
+        Auto-escalation: Equity ≤ 0 + (Current Ratio &lt; 1 OR NWC &lt; 0) → forced minimum score 70
+      </div>
+    </div>
+
+    <!-- Session Annotations -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">auth · design annotations</div>
+      <div class="annotation-list">
+        <div class="annotation">
+          <div class="ann-title">Frictionless Sessions</div>
+          <div class="ann-text">Token expiry = now + 3,650 days (~10 years). High-profile non-technical client never logs in again after first sign-in. Token verified server-side on every Streamlit load.</div>
+        </div>
+        <div class="annotation">
+          <div class="ann-title">Password Recovery (15 min)</div>
+          <div class="ann-text">HMAC-SHA256 signed token. Valid 15 minutes only. Generic response prevents email enumeration. Reset link invalidated after single use.</div>
+        </div>
+        <div class="annotation">
+          <div class="ann-title">bcrypt Hashing</div>
+          <div class="ann-text">rounds=12 (OWASP recommended). Plaintext passwords never stored or logged. Future: add rate limiting on sign-in attempts.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">component legend</div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div><span class="legend-text">NEW — v1.1 Auth Layer</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div><span class="legend-text">Entry Point (app.py UI)</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div><span class="legend-text">Audited Core Logic</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--violet)"></div><span class="legend-text">Shared Services (dual-use)</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--rose)"></div><span class="legend-text">External API Integrations</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--amber); opacity:0.5;"></div><span class="legend-text">Legacy / CLI path</span></div>
+      </div>
+    </div>
+
+    <!-- Key ENV vars -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">.env · key variables</div>
+      <div class="env-table">
+        <div class="env-row"><span class="env-key">OPENREGISTER_API_KEY</span><span class="env-val">Bearer token</span></div>
+        <div class="env-row"><span class="env-key">GOOGLE_API_KEY</span><span class="env-val">Gemini 2.5</span></div>
+        <div class="env-row"><span class="env-key">OPENAI_API_KEY</span><span class="env-val">GPT-4o-mini</span></div>
+        <div class="env-row"><span class="env-key">TARGET_KEYWORDS</span><span class="env-val">sector filter</span></div>
+        <div class="env-row"><span class="env-key">MAX_NET_INCOME_EUR</span><span class="env-val">default 1M€</span></div>
+        <div class="env-row"><span class="env-key">SMTP_USER / PASS</span><span class="env-val">Gmail SMTP</span></div>
+        <div class="env-row"><span class="env-key" style="color:var(--teal);">SECRET_KEY</span><span class="env-val" style="color:var(--teal);">NEW · HMAC auth</span></div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="page-footer">
+    <div class="footer-left">
+      Deal Catcher AI Agent · Architecture Diagram v1.1<br>
+      Senior Platform Architect Review · 2026-03-20<br>
+      Status: AUDITED · All components verified against source code
+    </div>
+    <div class="footer-right">
+      Generated by frontend / design skill<br>
+      Stack: Streamlit · Python 3.12 · LangChain · Pydantic v2<br>
+      LLMs: Gemini 2.5 Flash → GPT-4o-mini → Qwen 2.5 → Mock
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

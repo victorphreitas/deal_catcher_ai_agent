@@ -16,6 +16,14 @@ ENV_PATH = ".env"
 load_dotenv(ENV_PATH)
 
 # ══════════════════════════════════════════════════════════════
+#  AUTH GATE  — must run before any other UI is rendered
+# ══════════════════════════════════════════════════════════════
+from auth_gate import require_auth, render_signout_button  # noqa: E402
+
+if not require_auth():
+    st.stop()
+
+# ══════════════════════════════════════════════════════════════
 #  PREMIUM DARK MODE CSS
 # ══════════════════════════════════════════════════════════════
 st.markdown(
@@ -455,7 +463,7 @@ I18N = {
 # ══════════════════════════════════════════════════════════════
 #  LANGUAGE SELECTOR  (top-right, pill style)
 # ══════════════════════════════════════════════════════════════
-spacer_col, lang_col = st.columns([5, 1])
+spacer_col, lang_col, user_col = st.columns([4, 1, 1])
 with lang_col:
     st.markdown('<div class="lang-container">', unsafe_allow_html=True)
     ui_lang = st.radio(
@@ -466,6 +474,8 @@ with lang_col:
         label_visibility="collapsed",
     )
     st.markdown("</div>", unsafe_allow_html=True)
+with user_col:
+    render_signout_button("↩ Sign out")
 
 T = I18N["English"] if ui_lang == "EN" else I18N["Deutsch"]
 

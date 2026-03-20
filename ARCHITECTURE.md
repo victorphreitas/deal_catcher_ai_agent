@@ -27,13 +27,13 @@ mock_data.json → Pydantic (validação) → Motor de Cálculo (Python)
 
 A documentação da API Handelsregister (https://handelsregister.ai/de/documentation) descreve, entre outros, o recurso `financial_kpi` com campos como `year`, `revenue`, `net_income`, `employees`. O mock usa a nomenclatura em alemão dos demonstrativos (Bilanz/GuV), alinhada ao que a API pode retornar em outros endpoints (ex.: balanço/demonstrativos):
 
-| Alemão (mock)   | Inglês / significado     |
-|-----------------|--------------------------|
-| Umsatz          | Receita (revenue)        |
+| Alemão (mock)     | Inglês / significado           |
+| ----------------- | ------------------------------ |
+| Umsatz            | Receita (revenue)              |
 | Jahresueberschuss | Resultado líquido (net income) |
-| Eigenkapital   | Patrimônio líquido (equity) |
-| Bilanzsumme    | Total do ativo (total assets) |
-| Verbindlichkeiten | Passivo (liabilities)   |
+| Eigenkapital      | Patrimônio líquido (equity)    |
+| Bilanzsumme       | Total do ativo (total assets)  |
+| Verbindlichkeiten | Passivo (liabilities)          |
 
 O código em `src/models.py` define:
 
@@ -57,15 +57,15 @@ Para cada empresa, o histórico de `financials` (ordenado por ano) é usado para
    - Variação percentual entre ano N e N+1: `(valor_N+1 - valor_N) / |valor_N| * 100`.
    - Casos especiais: se o valor anterior for 0, a variação é tratada (ex.: +100%, 0% ou -100%) para evitar divisão por zero.
 
-2. **Margem líquida (%)**  
-   - Por ano: `Jahresueberschuss / Umsatz * 100` (só quando Umsatz ≠ 0).  
+2. **Margem líquida (%)**
+   - Por ano: `Jahresueberschuss / Umsatz * 100` (só quando Umsatz ≠ 0).
    - São derivados: média no período e valor do último ano.
 
-3. **ROE (%)**  
+3. **ROE (%)**
    - Por ano: `Jahresueberschuss / Eigenkapital * 100` **apenas quando Eigenkapital > 0** (empresas com patrimônio negativo ou zero não entram no cálculo de ROE médio/último ano).
 
-4. **Dívida / Patrimônio (Debt/Equity)**  
-   - Por ano: `Verbindlichkeiten / Eigenkapital` **apenas quando Eigenkapital > 0**.  
+4. **Dívida / Patrimônio (Debt/Equity)**
+   - Por ano: `Verbindlichkeiten / Eigenkapital` **apenas quando Eigenkapital > 0**.
    - Média e último ano são expostos; quando o patrimônio é negativo ou zero, o ratio fica `None` (evita interpretações enganosas).
 
 ### 3.2 Resumo estruturado para o LLM

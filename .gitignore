@@ -22,3 +22,6 @@ build/
 
 # Cache Hugging Face (modelos baixados)
 .cache/
+
+# Auth database (contains user credentials — never commit)
+data/
