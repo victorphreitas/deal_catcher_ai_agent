@@ -341,7 +341,7 @@ with st.sidebar:
     )
 
     st.divider()
-    simulate = st.button("Simulate Render", type="primary", use_container_width=True)
+    simulate = st.button("Simulate Render", type="primary", width="stretch")
 
 
 # ─────────────────────────────────────────────────────────────────────────────

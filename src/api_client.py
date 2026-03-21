@@ -4,8 +4,10 @@ API Key: OPENREGISTER_API_KEY. Cache: cache_empresas.json (anti-duplicação).
 """
 from __future__ import annotations
 
+import datetime
 import json
 import os
+import pathlib
 from pathlib import Path
 from typing import Any, Optional
 
@@ -15,6 +17,80 @@ from .models import CompanyRaw, YearlyFinancials
 
 
 BASE_URL = "https://api.openregister.de/v1"
+
+# ── API metadata ledger (read by Streamlit UI via src/api_meta.py) ───────────
+_META_PATH    = pathlib.Path("data/api_meta.json")
+_LEDGER_PATH  = pathlib.Path("data/credit_ledger.json")
+
+# Credit cost per endpoint (OpenRegister pricing, confirmed via docs)
+_CREDIT_COST = {
+    "POST /v1/search/company": 1,
+    "GET /v1/company": 10,   # matches any GET /v1/company/{id}
+}
+
+
+def _track_credits(endpoint: str) -> None:
+    """
+    Increments tracked_used in data/credit_ledger.json by the known cost
+    of the given endpoint. Atomic write. Safe to call from a subprocess.
+    """
+    cost = 0
+    for key, c in _CREDIT_COST.items():
+        if endpoint.startswith(key):
+            cost = c
+            break
+    if cost == 0:
+        return
+
+    _LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        ledger = json.loads(_LEDGER_PATH.read_text(encoding="utf-8")) if _LEDGER_PATH.exists() else {}
+    except (json.JSONDecodeError, OSError):
+        ledger = {}
+
+    ledger["tracked_used"] = int(ledger.get("tracked_used") or 0) + cost
+    tmp = _LEDGER_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(ledger, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(_LEDGER_PATH)
+
+
+def _write_api_meta(resp: requests.Response, endpoint: str) -> None:
+    """
+    Extracts credit/rate-limit headers from any OpenRegister response and
+    persists them to data/api_meta.json for the Streamlit UI to read.
+
+    Called only on live network responses (never on cache hits).
+    Atomic write: temp file → rename, so the reader never sees partial JSON.
+    """
+    h = resp.headers
+
+    def _int(key: str) -> int | None:
+        v = h.get(key) or h.get(key.lower())
+        try:
+            return int(v) if v is not None else None
+        except (ValueError, TypeError):
+            return None
+
+    meta = {
+        "api_base_url":         BASE_URL,
+        "last_endpoint":        endpoint,
+        "http_status":          resp.status_code,
+        "last_updated_iso":     datetime.datetime.utcnow().isoformat() + "Z",
+        # Rate limit headers (adjust key names after first probe if needed)
+        "rate_limit_total":     _int("X-RateLimit-Limit"),
+        "rate_limit_remaining": _int("X-RateLimit-Remaining"),
+        "rate_limit_reset_ts":  h.get("X-RateLimit-Reset"),
+        # Credit headers (if provider exposes them)
+        "credits_total":        _int("X-Credits-Limit") or _int("X-Plan-Credits"),
+        "credits_remaining":    _int("X-Credits-Remaining") or _int("X-Credits-Left"),
+        # Raw dump for first-run discovery — remove once header names confirmed
+        "_raw_headers":         dict(h),
+    }
+
+    _META_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = _META_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(_META_PATH)  # atomic on POSIX; near-atomic on Windows
 DEFAULT_CACHE_PATH = "cache_empresas.json"
 DEFAULT_SEARCH_BATCH_SIZE = 10
 
@@ -334,6 +410,8 @@ class OpenRegisterClient:
                 timeout=30,
             )
             resp.raise_for_status()
+            _write_api_meta(resp, "POST /v1/search/company")
+            _track_credits("POST /v1/search/company")
             data = resp.json()
             results = data.get("results") or data.get("data") or []
             if isinstance(results, dict):
@@ -356,6 +434,8 @@ class OpenRegisterClient:
                 timeout=30,
             )
             resp.raise_for_status()
+            _write_api_meta(resp, "POST /v1/search/company")
+            _track_credits("POST /v1/search/company")
             data = resp.json()
             results = data.get("results") or data.get("data") or []
             if isinstance(results, dict):
@@ -393,6 +473,8 @@ class OpenRegisterClient:
         if resp.status_code == 404:
             return None, False
         resp.raise_for_status()
+        _write_api_meta(resp, f"GET /v1/company/{company_id}")
+        _track_credits(f"GET /v1/company/{company_id}")
         data = resp.json()
         if _contact_inspect_count < _contact_inspect_max:
             _log_contact_sample(company_id, data)

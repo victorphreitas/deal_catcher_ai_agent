@@ -386,6 +386,7 @@ I18N = {
         "tab1": "Market & Targets",
         "tab2": "Outreach Engine",
         "tab3": "Executive Report",
+        "tab4": "Infrastructure",
         "tab1_label": "Search Criteria",
         "keywords_label": "Keywords (comma-separated)",
         "keywords_help": "Example: Tanklager, Mineralöltransporte, Energiehandel",
@@ -426,6 +427,7 @@ I18N = {
         "tab1": "Markt & Zielunternehmen",
         "tab2": "Outreach-Engine",
         "tab3": "Executive Report",
+        "tab4": "Infrastruktur",
         "tab1_label": "Suchkriterien",
         "keywords_label": "Schlagwörter (kommagetrennt)",
         "keywords_help": "Beispiel: Tanklager, Mineralöltransporte, Energiehandel",
@@ -498,7 +500,18 @@ st.divider()
 # ══════════════════════════════════════════════════════════════
 #  CONFIGURATION TABS
 # ══════════════════════════════════════════════════════════════
-tab1, tab2, tab3 = st.tabs([T["tab1"], T["tab2"], T["tab3"]])
+_ADMIN_EMAIL = "victorphreitas@gmail.com"
+_is_admin = (
+    st.session_state.get("user_email", "")
+    or st.session_state.get("email", "")
+    or st.session_state.get("user", "")
+).strip().lower() == _ADMIN_EMAIL.lower()
+
+if _is_admin:
+    tab1, tab2, tab3, tab4 = st.tabs([T["tab1"], T["tab2"], T["tab3"], T["tab4"]])
+else:
+    tab1, tab2, tab3 = st.tabs([T["tab1"], T["tab2"], T["tab3"]])
+    tab4 = None
 
 # ── TAB 1: Market & Targets ────────────────────────────────
 with tab1:
@@ -574,12 +587,236 @@ with tab3:
         placeholder="you@example.com",
     )
 
+# ── TAB 4: Infrastructure ──────────────────────────────────────────────────
+from src.api_meta import read_meta, credits_pct, rate_status, last_seen_age, read_credit_ledger
+
+if tab4 is not None:
+ with tab4:
+    meta = read_meta()
+    status_label, status_color = rate_status(meta)
+    age  = last_seen_age(meta)
+    cpct = credits_pct(meta)
+
+    # ── Section: Provider ──────────────────────────────────────────────────
+    st.markdown(
+        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.46rem;'
+        'font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3a5068;'
+        'padding:0.45rem 0;border-bottom:1px solid #1a2535;margin-bottom:1rem;">'
+        'Primary Data Provider</div>',
+        unsafe_allow_html=True,
+    )
+
+    p1, p2, p3 = st.columns(3, gap="small")
+    p1.markdown(
+        '<div style="background:#0a0e18;border:1px solid #1a2535;padding:0.9rem 1rem;">'
+        '<div style="font-size:0.44rem;font-weight:600;letter-spacing:0.16em;'
+        'text-transform:uppercase;color:#3a5068;margin-bottom:0.5rem;">Provider</div>'
+        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.9rem;'
+        'font-weight:500;color:#c8d4e0;">OpenRegister.de</div>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    p2.markdown(
+        f'<div style="background:#0a0e18;border:1px solid #1a2535;padding:0.9rem 1rem;">'
+        f'<div style="font-size:0.44rem;font-weight:600;letter-spacing:0.16em;'
+        f'text-transform:uppercase;color:#3a5068;margin-bottom:0.5rem;">API Status</div>'
+        f'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.9rem;'
+        f'font-weight:500;color:{status_color};">{status_label}</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+    p3.markdown(
+        f'<div style="background:#0a0e18;border:1px solid #1a2535;padding:0.9rem 1rem;">'
+        f'<div style="font-size:0.44rem;font-weight:600;letter-spacing:0.16em;'
+        f'text-transform:uppercase;color:#3a5068;margin-bottom:0.5rem;">Last Recorded Call</div>'
+        f'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.9rem;'
+        f'font-weight:500;color:#6b8099;">{age}</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        "<div style='height:1px;background:#1a2535;margin:1rem 0;'></div>",
+        unsafe_allow_html=True,
+    )
+
+    # ── Section: Rate Limits ───────────────────────────────────────────────
+    st.markdown(
+        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.46rem;'
+        'font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3a5068;'
+        'padding:0.45rem 0;border-bottom:1px solid #1a2535;margin-bottom:1rem;">'
+        'Rate Limits</div>',
+        unsafe_allow_html=True,
+    )
+    rate_remaining = meta.get("rate_limit_remaining")
+    rate_total     = meta.get("rate_limit_total")
+
+    if rate_total and rate_remaining is not None:
+        rate_used_pct = 1.0 - (rate_remaining / rate_total)
+        st.markdown(
+            f'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.6rem;'
+            f'color:#6b8099;margin-bottom:0.4rem;">'
+            f'{rate_remaining:,} remaining of {rate_total:,} calls this window</div>',
+            unsafe_allow_html=True,
+        )
+        st.progress(min(rate_used_pct, 1.0))
+    else:
+        st.markdown(
+            '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.65rem;'
+            'color:#3a5068;padding:0.6rem 0;">'
+            'Rate limit data not yet available — run a scan to populate.</div>',
+            unsafe_allow_html=True,
+        )
+
+    st.markdown(
+        "<div style='height:1px;background:#1a2535;margin:1rem 0;'></div>",
+        unsafe_allow_html=True,
+    )
+
+    # ── Section: Credits ───────────────────────────────────────────────────
+    st.markdown(
+        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.46rem;'
+        'font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3a5068;'
+        'padding:0.45rem 0;border-bottom:1px solid #1a2535;margin-bottom:1rem;">'
+        'Monthly Credit Allocation</div>',
+        unsafe_allow_html=True,
+    )
+
+    ledger = read_credit_ledger()
+    if ledger["total_credits"] > 0:
+        used_pct = ledger["used_pct"]
+        c1, c2, c3 = st.columns(3, gap="small")
+        c1.markdown(
+            f'<div style="background:#0a0e18;border:1px solid #1a2535;padding:0.9rem 1rem;">'
+            f'<div style="font-size:0.44rem;font-weight:600;letter-spacing:0.16em;'
+            f'text-transform:uppercase;color:#3a5068;margin-bottom:0.5rem;">Credits Used</div>'
+            f'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:1.1rem;'
+            f'font-weight:500;color:#e8a020;">{ledger["credits_used"]:,}</div>'
+            f'<div style="font-size:0.44rem;color:#3a5068;margin-top:0.3rem;">'
+            f'{ledger["manual_offset"]:,} prior · {ledger["tracked_used"]:,} this session</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+        c2.markdown(
+            f'<div style="background:#0a0e18;border:1px solid #1a2535;padding:0.9rem 1rem;">'
+            f'<div style="font-size:0.44rem;font-weight:600;letter-spacing:0.16em;'
+            f'text-transform:uppercase;color:#3a5068;margin-bottom:0.5rem;">Credits Remaining</div>'
+            f'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:1.1rem;'
+            f'font-weight:500;color:#00c8e0;">{ledger["credits_remaining"]:,}</div>'
+            f'<div style="font-size:0.44rem;color:#3a5068;margin-top:0.3rem;">of {ledger["total_credits"]:,} monthly</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+        c3.markdown(
+            f'<div style="background:#0a0e18;border:1px solid #1a2535;padding:0.9rem 1rem;">'
+            f'<div style="font-size:0.44rem;font-weight:600;letter-spacing:0.16em;'
+            f'text-transform:uppercase;color:#3a5068;margin-bottom:0.5rem;">Utilisation</div>'
+            f'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:1.1rem;'
+            f'font-weight:500;color:#c8d4e0;">{used_pct * 100:.1f}%</div>'
+            f'<div style="font-size:0.44rem;color:#3a5068;margin-top:0.3rem;">of monthly plan</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown("<div style='height:0.6rem;'></div>", unsafe_allow_html=True)
+        st.progress(min(used_pct, 1.0))
+        if used_pct > 0.85:
+            st.warning("⚠ Credit utilisation above 85%. Consider your monthly scan cadence.")
+    else:
+        st.markdown(
+            '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.65rem;'
+            'color:#3a5068;padding:0.6rem 0;">'
+            'Credit ledger not initialised. Set your plan total and current spend below.</div>',
+            unsafe_allow_html=True,
+        )
+
+    # ── Manual credit adjustment ────────────────────────────────────────────
+    st.markdown(
+        "<div style='height:1px;background:#1a2535;margin:1rem 0;'></div>",
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.46rem;'
+        'font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3a5068;'
+        'padding:0.45rem 0;border-bottom:1px solid #1a2535;margin-bottom:1rem;">'
+        'Calibrate Credit Ledger</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.6rem;'
+        'color:#3a5068;margin-bottom:0.8rem;line-height:1.6;">'
+        'OpenRegister does not expose credit data in API headers. '
+        'Set your plan total and the credits already spent (as shown on your OpenRegister dashboard) '
+        'to keep this tracker accurate. The pipeline will automatically add usage from future scans.</div>',
+        unsafe_allow_html=True,
+    )
+    with st.form("__credit_calibrate__"):
+        adj1, adj2 = st.columns(2, gap="small")
+        new_total  = adj1.number_input(
+            "Monthly credit plan (total)",
+            min_value=0, max_value=500_000,
+            value=int(ledger.get("total_credits") or 5000),
+            step=100,
+        )
+        new_offset = adj2.number_input(
+            "Credits already used (from dashboard)",
+            min_value=0, max_value=500_000,
+            value=int(ledger.get("manual_offset") or 0),
+            step=10,
+        )
+        save_ledger = st.form_submit_button("Save Calibration", type="primary", width="stretch")
+
+    if save_ledger:
+        import json as _json
+        from pathlib import Path as _Path
+        _lp = _Path("data/credit_ledger.json")
+        try:
+            _raw = _json.loads(_lp.read_text(encoding="utf-8")) if _lp.exists() else {}
+        except (ValueError, OSError):
+            _raw = {}
+        _raw["total_credits"] = int(new_total)
+        _raw["manual_offset"] = int(new_offset)
+        _tmp = _lp.with_suffix(".tmp")
+        _tmp.write_text(_json.dumps(_raw, indent=2, ensure_ascii=False), encoding="utf-8")
+        _tmp.replace(_lp)
+        st.success(f"Ledger updated: {int(new_total):,} total · {int(new_offset):,} prior spend. Refresh to see updated bar.")
+        st.rerun()
+
+    # ── Raw header inspector (collapsed) ──────────────────────────────────
+    if meta.get("_raw_headers"):
+        with st.expander("Raw response headers  ·  last live call", expanded=False):
+            st.code(
+                "\n".join(
+                    f"{k}: {v}"
+                    for k, v in sorted(meta["_raw_headers"].items())
+                ),
+                language="text",
+            )
+
 st.divider()
 
 # ══════════════════════════════════════════════════════════════
 #  RUN BUTTON  &  EXECUTION ENGINE
 # ══════════════════════════════════════════════════════════════
-if st.button(T["run_button"], use_container_width=True, type="primary"):
+_run_ledger = read_credit_ledger()
+_credits_exhausted = _run_ledger["total_credits"] > 0 and _run_ledger["credits_remaining"] <= 0
+
+if _credits_exhausted:
+    st.markdown(
+        '<div style="background:#0a0e18;border:1px solid #3a1a1a;border-left:3px solid #ef4444;'
+        'padding:1rem 1.4rem;margin-bottom:0.8rem;">'
+        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.44rem;font-weight:600;'
+        'letter-spacing:0.22em;text-transform:uppercase;color:#ef4444;margin-bottom:0.5rem;">'
+        'Compute Allocation Exhausted</div>'
+        '<div style="font-family:\'IBM Plex Sans Condensed\',sans-serif;font-size:0.82rem;'
+        'color:#6b8099;line-height:1.7;">'
+        'The monthly API bandwidth for this agent has reached its limit. '
+        'Allocation automatically renews on the 1st of the month. '
+        'To provision emergency compute credits immediately, please contact Victor.'
+        '</div></div>',
+        unsafe_allow_html=True,
+    )
+
+if st.button(T["run_button"], width="stretch", type="primary", disabled=_credits_exhausted):
 
     # 1. Persist settings to .env (non-destructively)
     set_key(ENV_PATH, "TARGET_KEYWORDS", target_keywords)

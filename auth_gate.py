@@ -254,7 +254,7 @@ def _render_sign_in(auth: AuthService, cookies: CookieController) -> None:
         password = st.text_input("Password",      placeholder="••••••••••••",     key="si_pwd", type="password")
         submitted = st.form_submit_button(
             "Sign In",
-            use_container_width=True,
+            width="stretch",
             type="primary",
         )
 
@@ -285,7 +285,7 @@ def _render_sign_up(auth: AuthService, cookies: CookieController) -> None:
         confirm  = st.text_input("Confirm password", placeholder="Repeat password",   key="su_conf", type="password")
         submitted = st.form_submit_button(
             "Create Account",
-            use_container_width=True,
+            width="stretch",
             type="primary",
         )
 
@@ -324,7 +324,7 @@ def _render_forgot_password(auth: AuthService) -> None:
         email = st.text_input("Email address", placeholder="you@example.com", key="fp_email")
         submitted = st.form_submit_button(
             "Send Reset Link",
-            use_container_width=True,
+            width="stretch",
             type="primary",
         )
 
@@ -371,7 +371,7 @@ def _render_reset_form(reset_token: str, auth: AuthService) -> None:
         )
         submitted = st.form_submit_button(
             "Update Password",
-            use_container_width=True,
+            width="stretch",
             type="primary",
         )
 
