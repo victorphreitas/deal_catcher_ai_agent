@@ -1,0 +1,32 @@
+# ── Deal Catcher AI Agent — LOCAL / GPU requirements ────────────────────────
+# Install this file ONLY when running local HuggingFace model inference
+# (e.g. DragonLLM/Llama-Open-Finance-8B on your own machine or a GPU server).
+#
+# DO NOT install this in the production Docker image.
+# The Docker image uses requirements.txt only, which keeps torch out and the
+# image under ~500 MB.
+#
+# Usage:
+#   pip install -r requirements.txt          # always
+#   pip install -r requirements-local.txt    # only for local LLM inference
+#
+# Also requires USE_OPEN_SOURCE_LLM=True in .env to activate the local route.
+
+# ── Local model inference stack ───────────────────────────────────────────────
+# torch alone is ~2 GB. Only needed for loading a local HuggingFace model.
+torch>=2.0
+
+# transformers is a transitive dep of langchain-huggingface for the API
+# endpoint path, but the version pin here ensures you have the full feature
+# set for local pipeline inference.
+transformers>=4.40
+
+# Required for model sharding and device map auto-placement on multi-GPU rigs
+accelerate>=0.30
+
+# Required for loading quantised / FP8 model weight files (.safetensors)
+safetensors>=0.4
+
+# Optional: 4-bit / 8-bit quantization to reduce VRAM requirements
+# Uncomment if using DragonLLM/Llama-Open-Finance-8B-FP8:
+# bitsandbytes>=0.43

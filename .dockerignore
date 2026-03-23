@@ -1,0 +1,31 @@
+# ── Version control ──────────────────────────────────────────────────────────
+.git
+.gitignore
+
+# ── Python virtual environment (rebuilt inside the image) ────────────────────
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ── Local secrets (injected via docker-compose env_file, not baked in) ───────
+.env
+
+# ── OS / IDE noise ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ── Tests ─────────────────────────────────────────────────────────────────────
+tests/
+
+# ── Docs (not needed at runtime) ──────────────────────────────────────────────
+docs/
+
+# ── Data files (mounted as a volume; not baked into the image) ────────────────
+data/
+auth.db

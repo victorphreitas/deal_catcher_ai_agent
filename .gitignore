@@ -20,8 +20,19 @@ build/
 *.swp
 *.swo
 
-# Cache Hugging Face (modelos baixados)
+# ── Hugging Face model cache & local weights (can be gigabytes) ──────────────
 .cache/
+# HF default cache location when running locally
+huggingface/
+# Local model weight files — never commit
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+*.pth
+# Local model directories
+models/
+model_weights/
 
 # Auth database (contains user credentials — never commit)
 data/

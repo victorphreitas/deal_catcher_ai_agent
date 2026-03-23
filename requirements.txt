@@ -1,6 +1,9 @@
 # Deal Catcher AI Agent — Cérebro
 # Python 3.11+
 
+# Web UI
+streamlit>=1.35
+
 # Variáveis de ambiente (.env)
 python-dotenv>=1.0,<2
 
@@ -31,11 +34,8 @@ langchain-huggingface>=0.1
 langchain-google-genai>=1.0.3
 langchain-openai>=0.1.3
 
-# LLM local via Hugging Face (DragonLLM/Llama-Open-Finance-8B)
-transformers>=4.40
-torch>=2.0
-accelerate>=0.30
-safetensors>=0.4
-
-# Opcional: versão quantizada para menos VRAM (use DragonLLM/Llama-Open-Finance-8B-FP8 + bitsandbytes)
-# bitsandbytes>=0.43
+# ── NOTE: torch / transformers / accelerate / safetensors are NOT listed here.
+# They are heavy (~2 GB) and only needed for local HuggingFace model inference.
+# For the production Docker image (Gemini + OpenAI LLM providers), they are
+# intentionally excluded to keep the image lightweight.
+# See requirements-local.txt to install them for local development.

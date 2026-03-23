@@ -5,6 +5,7 @@ Security: bcrypt (rounds=12) · secrets.token_urlsafe · HMAC-safe comparison
 """
 from __future__ import annotations
 
+import json
 import logging
 import os
 import secrets
@@ -13,6 +14,7 @@ import time
 from dataclasses import dataclass
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from pathlib import Path
 from typing import Optional
 
 import bcrypt
@@ -22,6 +24,38 @@ from sqlalchemy.engine import Engine
 from .auth_db import init_db, reset_tokens_table, sessions_table, users_table
 
 logger = logging.getLogger(__name__)
+
+# ── Whitelist ─────────────────────────────────────────────────────────────────
+_WHITELIST_PATH = Path(__file__).resolve().parent.parent / "data" / "whitelist.json"
+
+
+def read_whitelist() -> list[str]:
+    """
+    Return the list of authorized emails from data/whitelist.json.
+    All emails are normalized to lowercase. Returns [] if file is absent.
+    """
+    if not _WHITELIST_PATH.exists():
+        return []
+    try:
+        data = json.loads(_WHITELIST_PATH.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            return [e.lower().strip() for e in data if isinstance(e, str) and e.strip()]
+        return []
+    except (json.JSONDecodeError, OSError):
+        return []
+
+
+def write_whitelist(emails: list[str]) -> None:
+    """
+    Atomically write the whitelist to data/whitelist.json.
+    Normalizes to lowercase, deduplicates, and sorts.
+    """
+    normalized = sorted({e.lower().strip() for e in emails if e.strip()})
+    _WHITELIST_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = _WHITELIST_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(normalized, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(_WHITELIST_PATH)
+
 
 # ── Constants ────────────────────────────────────────────────────────────────
 SESSION_TTL_SECONDS = 60 * 60 * 24 * 3650   # 10 years — "remember me forever"
@@ -97,6 +131,17 @@ class AuthService:
 
         if len(password) < 8:
             return False, "Password must be at least 8 characters.", None
+
+        # ── Whitelist bouncer ─────────────────────────────────────────────────
+        whitelist = read_whitelist()
+        if whitelist and email not in whitelist:
+            logger.warning("Blocked registration attempt from unlisted email: %s", email)
+            return (
+                False,
+                "Access Denied. This email is not authorized for this private agent. "
+                "Please contact Victor for an invitation.",
+                None,
+            )
 
         # Check duplicate
         if self._get_user_by_email(email):

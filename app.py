@@ -500,12 +500,9 @@ st.divider()
 # ══════════════════════════════════════════════════════════════
 #  CONFIGURATION TABS
 # ══════════════════════════════════════════════════════════════
-_ADMIN_EMAIL = "victorphreitas@gmail.com"
-_is_admin = (
-    st.session_state.get("user_email", "")
-    or st.session_state.get("email", "")
-    or st.session_state.get("user", "")
-).strip().lower() == _ADMIN_EMAIL.lower()
+_ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "victorphreitas@gmail.com").strip().lower()
+_session_email = st.session_state.get("user_email", "").strip().lower()
+_is_admin = bool(_session_email) and _session_email == _ADMIN_EMAIL
 
 if _is_admin:
     tab1, tab2, tab3, tab4 = st.tabs([T["tab1"], T["tab2"], T["tab3"], T["tab4"]])
@@ -589,6 +586,7 @@ with tab3:
 
 # ── TAB 4: Infrastructure ──────────────────────────────────────────────────
 from src.api_meta import read_meta, credits_pct, rate_status, last_seen_age, read_credit_ledger
+from src.auth_service import read_whitelist, write_whitelist
 
 if tab4 is not None:
  with tab4:
@@ -779,6 +777,69 @@ if tab4 is not None:
         _tmp.write_text(_json.dumps(_raw, indent=2, ensure_ascii=False), encoding="utf-8")
         _tmp.replace(_lp)
         st.success(f"Ledger updated: {int(new_total):,} total · {int(new_offset):,} prior spend. Refresh to see updated bar.")
+        st.rerun()
+
+    # ── Section: Access Control ────────────────────────────────────────────
+    st.markdown(
+        "<div style='height:1px;background:#1a2535;margin:1rem 0;'></div>",
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.46rem;'
+        'font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3a5068;'
+        'padding:0.45rem 0;border-bottom:1px solid #1a2535;margin-bottom:1rem;">'
+        'Access Control · VIP Whitelist</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:0.6rem;'
+        'color:#3a5068;margin-bottom:0.8rem;line-height:1.6;">'
+        'Only emails on this list can create an account. '
+        'Sign-in for existing accounts is unaffected. '
+        'If the list is empty, registration is open to anyone — keep it populated.</div>',
+        unsafe_allow_html=True,
+    )
+
+    _wl_current = read_whitelist()
+
+    with st.form("__whitelist_form__"):
+        _wl_col, _add_col = st.columns([3, 2], gap="small")
+
+        with _wl_col:
+            _wl_text = st.text_area(
+                "Authorized emails (one per line)",
+                value="\n".join(_wl_current),
+                height=130,
+                help="Edit directly. Each non-blank line is one authorized email. Save to apply.",
+            )
+
+        with _add_col:
+            st.markdown(
+                '<div style="font-size:0.72rem;color:#4e5f72;font-weight:600;'
+                'letter-spacing:0.04em;margin-bottom:0.3rem;">Quick-add new email</div>',
+                unsafe_allow_html=True,
+            )
+            _new_email = st.text_input(
+                "New email",
+                placeholder="client@example.com",
+                label_visibility="collapsed",
+                key="__wl_new_email__",
+            )
+            st.markdown(
+                f'<div style="font-size:0.65rem;color:#3a5068;margin-top:0.5rem;">'
+                f'{len(_wl_current)} email(s) currently authorized</div>',
+                unsafe_allow_html=True,
+            )
+
+        _save_wl = st.form_submit_button("Save Whitelist", type="primary", width="stretch")
+
+    if _save_wl:
+        _lines = [e.strip().lower() for e in _wl_text.split("\n") if e.strip()]
+        if _new_email.strip():
+            _lines.append(_new_email.strip().lower())
+        write_whitelist(_lines)
+        _n = len(set(_lines))
+        st.success(f"Whitelist saved — {_n} authorized email(s).")
         st.rerun()
 
     # ── Raw header inspector (collapsed) ──────────────────────────────────
