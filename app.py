@@ -3,7 +3,7 @@ import os
 import subprocess
 import re
 import time
-from dotenv import load_dotenv, set_key
+from dotenv import load_dotenv
 from roi_dashboard import render_roi_dashboard
 
 # ── MUST be the very first Streamlit call ──
@@ -16,6 +16,28 @@ st.set_page_config(
 
 ENV_PATH = ".env"
 load_dotenv(ENV_PATH)
+
+
+def safe_set_key(env_path: str, key: str, value: str) -> None:
+    """Write a key=value pair to .env without atomic rename (Docker bind-mount safe).
+    Also updates os.environ so the current session sees the new value immediately."""
+    os.environ[key] = value
+    try:
+        try:
+            with open(env_path, "r", encoding="utf-8") as f:
+                content = f.read()
+        except FileNotFoundError:
+            content = ""
+        pattern = rf"^{re.escape(key)}=.*$"
+        new_line = f"{key}={value}"
+        if re.search(pattern, content, re.MULTILINE):
+            content = re.sub(pattern, new_line, content, flags=re.MULTILINE)
+        else:
+            content = content.rstrip("\n") + f"\n{new_line}\n"
+        with open(env_path, "w", encoding="utf-8") as f:
+            f.write(content)
+    except OSError:
+        pass  # .env is read-only/bind-mounted — os.environ update above is enough
 
 # ══════════════════════════════════════════════════════════════
 #  AUTH GATE  — must run before any other UI is rendered
@@ -880,14 +902,14 @@ if _credits_exhausted:
 if st.button(T["run_button"], width="stretch", type="primary", disabled=_credits_exhausted):
 
     # 1. Persist settings to .env (non-destructively)
-    set_key(ENV_PATH, "TARGET_KEYWORDS", target_keywords)
-    set_key(ENV_PATH, "SEARCH_BATCH_SIZE", str(search_batch_size))
-    set_key(ENV_PATH, "MAX_NET_INCOME_EUR", str(max_net_income_eur))
-    set_key(ENV_PATH, "GENERATE_OUTREACH_DRAFTS", "true" if gen_drafts else "false")
-    set_key(ENV_PATH, "OUTREACH_MIN_SCORE", str(outreach_min_score))
-    set_key(ENV_PATH, "OUTREACH_DRAFT_LANGUAGE", draft_lang)
-    set_key(ENV_PATH, "SEND_EMAIL", "true" if send_email else "false")
-    set_key(ENV_PATH, "EMAIL_TO", email_to)
+    safe_set_key(ENV_PATH, "TARGET_KEYWORDS", target_keywords)
+    safe_set_key(ENV_PATH, "SEARCH_BATCH_SIZE", str(search_batch_size))
+    safe_set_key(ENV_PATH, "MAX_NET_INCOME_EUR", str(max_net_income_eur))
+    safe_set_key(ENV_PATH, "GENERATE_OUTREACH_DRAFTS", "true" if gen_drafts else "false")
+    safe_set_key(ENV_PATH, "OUTREACH_MIN_SCORE", str(outreach_min_score))
+    safe_set_key(ENV_PATH, "OUTREACH_DRAFT_LANGUAGE", draft_lang)
+    safe_set_key(ENV_PATH, "SEND_EMAIL", "true" if send_email else "false")
+    safe_set_key(ENV_PATH, "EMAIL_TO", email_to)
 
     st.success(T["settings_saved"])
 
