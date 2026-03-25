@@ -1,16 +1,14 @@
 """
-Envio de relatório executivo por e-mail (SMTP Gmail).
-Variáveis .env: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM.
+Envio de relatório executivo por e-mail (Resend REST API).
+Variáveis .env: RESEND_API_KEY, EMAIL_FROM, EMAIL_TO.
 """
 from __future__ import annotations
 
 import os
-import smtplib
-import socket
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 from typing import Any, List, Optional
 from urllib.parse import quote_plus, quote
+
+import resend
 
 # Mapeamento categoria EN → DE e cor de fundo (exigido em Alemão)
 CATEGORY_DE = {
@@ -286,31 +284,23 @@ def _escape(s: str) -> str:
 
 def send_executive_report(results: list, recipient_email: str) -> None:
     """
-    Envia relatório executivo em HTML por SMTP (Gmail).
-    Usa SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM do ambiente.
+    Envia relatório executivo em HTML via Resend REST API.
+    Usa RESEND_API_KEY e EMAIL_FROM do ambiente.
     """
-    host = os.getenv("SMTP_HOST", "smtp.gmail.com").strip()
-    port = int(os.getenv("SMTP_PORT", "465").strip() or "465")
-    user = (os.getenv("SMTP_USER") or "").strip()
-    password = (os.getenv("SMTP_PASSWORD") or "").strip()
-    from_addr = (os.getenv("EMAIL_FROM") or user or "").strip()
+    api_key = (os.getenv("RESEND_API_KEY") or "").strip()
+    from_addr = (os.getenv("EMAIL_FROM") or "").strip()
     to_addr = (recipient_email or "").strip()
 
-    if not user or not password:
-        raise ValueError("SMTP_USER e SMTP_PASSWORD devem estar definidos no .env")
+    if not api_key:
+        raise ValueError("RESEND_API_KEY deve estar definido no .env")
     if not to_addr:
         raise ValueError("recipient_email não pode ser vazio")
 
-    subject = "M&A Alert: Distressed Assets – Krisenerkennung Report"
-    html_body = _build_html(results)
+    resend.api_key = api_key
 
-    msg = MIMEMultipart("alternative")
-    msg["Subject"] = subject
-    msg["From"] = from_addr
-    msg["To"] = to_addr
-    msg.attach(MIMEText(html_body, "html", "utf-8"))
-
-    ipv4 = socket.getaddrinfo(host, port, socket.AF_INET)[0][4][0]
-    with smtplib.SMTP_SSL(ipv4, port) as server:
-        server.login(user, password)
-        server.sendmail(from_addr, [to_addr], msg.as_string())
+    resend.Emails.send({
+        "from": from_addr or "Deal Catcher <onboarding@resend.dev>",
+        "to": [to_addr],
+        "subject": "M&A Alert: Distressed Assets – Krisenerkennung Report",
+        "html": _build_html(results),
+    })

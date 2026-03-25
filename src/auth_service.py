@@ -9,16 +9,13 @@ import json
 import logging
 import os
 import secrets
-import smtplib
-import socket
 import time
 from dataclasses import dataclass
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 from pathlib import Path
 from typing import Optional
 
 import bcrypt
+import resend
 from sqlalchemy import delete, insert, select, update
 from sqlalchemy.engine import Engine
 
@@ -349,30 +346,20 @@ class AuthService:
 
     # ── Email Dispatch ───────────────────────────────────────────────────────
 
-    def _smtp_config(self) -> dict:
-        return {
-            "host":     os.getenv("SMTP_HOST", "smtp.gmail.com").strip(),
-            "port":     int(os.getenv("SMTP_PORT", "465") or "465"),
-            "user":     (os.getenv("SMTP_USER") or "").strip(),
-            "password": (os.getenv("SMTP_PASSWORD") or "").strip(),
-            "from_":    (os.getenv("EMAIL_FROM") or os.getenv("SMTP_USER") or "").strip(),
-        }
-
     def _dispatch(self, to_addr: str, subject: str, html: str) -> None:
-        cfg = self._smtp_config()
-        if not cfg["user"] or not cfg["password"]:
-            logger.warning("SMTP not configured — auth email not sent to %s", to_addr)
+        api_key = (os.getenv("RESEND_API_KEY") or "").strip()
+        from_addr = (os.getenv("EMAIL_FROM") or "").strip()
+        if not api_key:
+            logger.warning("RESEND_API_KEY not configured — auth email not sent to %s", to_addr)
             return
-        msg = MIMEMultipart("alternative")
-        msg["Subject"] = subject
-        msg["From"]    = cfg["from_"]
-        msg["To"]      = to_addr
-        msg.attach(MIMEText(html, "html", "utf-8"))
+        resend.api_key = api_key
         try:
-            ipv4 = socket.getaddrinfo(cfg["host"], cfg["port"], socket.AF_INET)[0][4][0]
-            with smtplib.SMTP_SSL(ipv4, cfg["port"]) as s:
-                s.login(cfg["user"], cfg["password"])
-                s.sendmail(cfg["from_"], [to_addr], msg.as_string())
+            resend.Emails.send({
+                "from": from_addr or "Deal Catcher <onboarding@resend.dev>",
+                "to": [to_addr],
+                "subject": subject,
+                "html": html,
+            })
             logger.info("Auth email sent to %s", to_addr)
         except Exception as exc:
             logger.warning("Auth email failed for %s: %s", to_addr, exc)

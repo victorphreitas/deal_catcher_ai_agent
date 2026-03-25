@@ -21,6 +21,9 @@ streamlit-cookies-controller==0.0.4
 # HTTP (API OpenRegister)
 requests>=2.28,<3
 
+# Email delivery (REST API — bypasses blocked SMTP ports)
+resend>=2.0,<3
+
 # Modelagem e validação
 pydantic>=2.0,<3
 
