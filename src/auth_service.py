@@ -370,8 +370,7 @@ class AuthService:
         msg.attach(MIMEText(html, "html", "utf-8"))
         try:
             ipv4 = socket.getaddrinfo(cfg["host"], cfg["port"], socket.AF_INET)[0][4][0]
-            with smtplib.SMTP(ipv4, cfg["port"]) as s:
-                s.starttls()
+            with smtplib.SMTP_SSL(ipv4, cfg["port"]) as s:
                 s.login(cfg["user"], cfg["password"])
                 s.sendmail(cfg["from_"], [to_addr], msg.as_string())
             logger.info("Auth email sent to %s", to_addr)

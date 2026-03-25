@@ -311,7 +311,6 @@ def send_executive_report(results: list, recipient_email: str) -> None:
     msg.attach(MIMEText(html_body, "html", "utf-8"))
 
     ipv4 = socket.getaddrinfo(host, port, socket.AF_INET)[0][4][0]
-    with smtplib.SMTP(ipv4, port) as server:
-        server.starttls()
+    with smtplib.SMTP_SSL(ipv4, port) as server:
         server.login(user, password)
         server.sendmail(from_addr, [to_addr], msg.as_string())
