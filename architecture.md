@@ -172,7 +172,7 @@ DigitalOcean Droplet
 | `HUGGING_FACE_HUB_TOKEN` | If using local HF model | `hf_...` | For DragonLLM/Llama-Open-Finance |
 | `EMAIL_TO` | Optional | `victor@example.com` | Executive report recipient |
 | `SMTP_HOST` | If email enabled | `smtp.gmail.com` | |
-| `SMTP_PORT` | If email enabled | `587` | |
+| `SMTP_PORT` | If email enabled | `465` | |
 | `SMTP_USER` | If email enabled | `you@gmail.com` | |
 | `SMTP_PASS` | If email enabled | `app-password` | Gmail app password |
 | `SEND_EMAIL` | Optional | `true` | Toggle report emails |

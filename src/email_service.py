@@ -290,7 +290,7 @@ def send_executive_report(results: list, recipient_email: str) -> None:
     Usa SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM do ambiente.
     """
     host = os.getenv("SMTP_HOST", "smtp.gmail.com").strip()
-    port = int(os.getenv("SMTP_PORT", "587").strip() or "587")
+    port = int(os.getenv("SMTP_PORT", "465").strip() or "465")
     user = (os.getenv("SMTP_USER") or "").strip()
     password = (os.getenv("SMTP_PASSWORD") or "").strip()
     from_addr = (os.getenv("EMAIL_FROM") or user or "").strip()

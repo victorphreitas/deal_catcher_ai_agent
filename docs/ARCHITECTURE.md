@@ -211,7 +211,7 @@ app.py  (Streamlit UI)
 | `HUGGINGFACEHUB_API_TOKEN` | `llm_brain.py` | Optional Qwen open-source LLM token |
 | `USE_OPEN_SOURCE_LLM` | `llm_brain.py` | `true`/`false` flag to enable Qwen (default: false) |
 | `SMTP_HOST` | `email_service.py` | SMTP server (default: smtp.gmail.com) |
-| `SMTP_PORT` | `email_service.py` | SMTP port (default: 587) |
+| `SMTP_PORT` | `email_service.py` | SMTP port (default: 465) |
 | `SMTP_USER` | `email_service.py` | Gmail username |
 | `SMTP_PASSWORD` | `email_service.py` | Gmail app password |
 | `EMAIL_FROM` | `email_service.py` | Sender address |
