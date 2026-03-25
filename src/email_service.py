@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 import smtplib
+import socket
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from typing import Any, List, Optional
@@ -309,7 +310,8 @@ def send_executive_report(results: list, recipient_email: str) -> None:
     msg["To"] = to_addr
     msg.attach(MIMEText(html_body, "html", "utf-8"))
 
-    with smtplib.SMTP(host, port) as server:
+    ipv4 = socket.getaddrinfo(host, port, socket.AF_INET)[0][4][0]
+    with smtplib.SMTP(ipv4, port) as server:
         server.starttls()
         server.login(user, password)
         server.sendmail(from_addr, [to_addr], msg.as_string())

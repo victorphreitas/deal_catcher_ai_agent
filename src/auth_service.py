@@ -10,6 +10,7 @@ import logging
 import os
 import secrets
 import smtplib
+import socket
 import time
 from dataclasses import dataclass
 from email.mime.multipart import MIMEMultipart
@@ -368,7 +369,8 @@ class AuthService:
         msg["To"]      = to_addr
         msg.attach(MIMEText(html, "html", "utf-8"))
         try:
-            with smtplib.SMTP(cfg["host"], cfg["port"]) as s:
+            ipv4 = socket.getaddrinfo(cfg["host"], cfg["port"], socket.AF_INET)[0][4][0]
+            with smtplib.SMTP(ipv4, cfg["port"]) as s:
                 s.starttls()
                 s.login(cfg["user"], cfg["password"])
                 s.sendmail(cfg["from_"], [to_addr], msg.as_string())
