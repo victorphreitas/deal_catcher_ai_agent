@@ -1,0 +1,290 @@
+/**
+ * ConfigPanel — three-section config form wired to GET/PATCH /api/config.
+ * Mirrors Streamlit Tabs 1 (Market & Targets), 2 (Outreach Engine), 3 (Report Delivery).
+ */
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import client from '../api/client';
+import type { ApiConfig } from '../types/api';
+import type { ScanStatus } from '../hooks/useScanStream';
+
+interface Props {
+  scanStatus: ScanStatus;
+  onStartScan: (config: Partial<ApiConfig>) => void;
+}
+
+const DEFAULTS: ApiConfig = {
+  target_keywords: '',
+  search_batch_size: 10,
+  max_net_income_eur: 1_000_000,
+  generate_outreach_drafts: false,
+  outreach_min_score: 50,
+  max_outreach_drafts: 70,
+  outreach_draft_language: 'de',
+  send_email: false,
+  email_to: '',
+};
+
+type SaveState = 'idle' | 'saving' | 'saved' | 'error';
+
+export function ConfigPanel({ scanStatus, onStartScan }: Props) {
+  const [config, setConfig]   = useState<ApiConfig>(DEFAULTS);
+  const [loading, setLoading] = useState(true);
+  const [saveState, setSave]  = useState<SaveState>('idle');
+
+  // Load live config on mount
+  useEffect(() => {
+    client
+      .get<ApiConfig>('/api/config')
+      .then(r => setConfig(r.data))
+      .catch(() => { /* keep defaults */ })
+      .finally(() => setLoading(false));
+  }, []);
+
+  function set<K extends keyof ApiConfig>(key: K, value: ApiConfig[K]) {
+    setConfig(prev => ({ ...prev, [key]: value }));
+  }
+
+  async function handleSave(e: FormEvent) {
+    e.preventDefault();
+    setSave('saving');
+    try {
+      const { data } = await client.patch<ApiConfig>('/api/config', config);
+      setConfig(data);
+      setSave('saved');
+      setTimeout(() => setSave('idle'), 2500);
+    } catch {
+      setSave('error');
+      setTimeout(() => setSave('idle'), 3000);
+    }
+  }
+
+  function handleStartScan() {
+    // Pass current form values as one-shot overrides so the scan uses what
+    // the user currently sees, even if they haven't explicitly saved.
+    onStartScan(config);
+  }
+
+  const isRunning  = scanStatus === 'running' || scanStatus === 'starting';
+  const isSaving   = saveState === 'saving';
+
+  if (loading) {
+    return (
+      <div className="flex h-full items-center justify-center p-8">
+        <span className="h-5 w-5 animate-spin rounded-full border-2 border-brand/30 border-t-brand" />
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSave} className="flex flex-col h-full">
+      <div className="flex-1 overflow-y-auto px-5 py-5 space-y-8">
+
+        {/* ── Section 1: Market & Targets ──────────────────────────────── */}
+        <Section title="Market & Targets" icon="🎯">
+          <Field label="Sector Keywords" hint="Comma-separated, e.g. Tanklager, Logistik">
+            <textarea
+              className="input min-h-[72px] resize-none"
+              placeholder="Tanklager, Lager, Logistik"
+              value={config.target_keywords}
+              onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
+                set('target_keywords', e.target.value)
+              }
+            />
+          </Field>
+
+          <Field
+            label={`Batch Size — ${config.search_batch_size} companies`}
+            hint="Companies fetched per scan run (5–30)"
+          >
+            <input
+              type="range"
+              min={5} max={30} step={1}
+              value={config.search_batch_size}
+              onChange={e => set('search_batch_size', Number(e.target.value))}
+              className="slider w-full"
+            />
+            <div className="flex justify-between text-[10px] text-footer mt-0.5">
+              <span>5</span><span>30</span>
+            </div>
+          </Field>
+
+          <Field
+            label="Max Net Income (EUR)"
+            hint="Filter threshold — only companies below this value"
+          >
+            <input
+              type="number"
+              className="input"
+              min={0} max={10_000_000} step={100_000}
+              value={config.max_net_income_eur}
+              onChange={e => set('max_net_income_eur', Number(e.target.value))}
+            />
+            <p className="mt-1 text-[10px] text-footer">
+              ≤ €{(config.max_net_income_eur / 1_000_000).toFixed(1)}M
+            </p>
+          </Field>
+        </Section>
+
+        {/* ── Section 2: Outreach Engine ───────────────────────────────── */}
+        <Section title="Outreach Engine" icon="📧">
+          <Toggle
+            label="Generate Cold Outreach Drafts"
+            checked={config.generate_outreach_drafts}
+            onChange={v => set('generate_outreach_drafts', v)}
+          />
+
+          <Field
+            label={`Min Crisis Score — ${config.outreach_min_score}`}
+            hint="Only draft outreach for companies above this score"
+          >
+            <input
+              type="range"
+              min={0} max={100} step={5}
+              value={config.outreach_min_score}
+              onChange={e => set('outreach_min_score', Number(e.target.value))}
+              className="slider w-full"
+              disabled={!config.generate_outreach_drafts}
+            />
+            <div className="flex justify-between text-[10px] text-footer mt-0.5">
+              <span>0</span><span>100</span>
+            </div>
+          </Field>
+
+          <Field label="Draft Language">
+            <div className="flex gap-2">
+              {(['de', 'en'] as const).map(lang => (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => set('outreach_draft_language', lang)}
+                  className={`flex-1 py-2 rounded-lg text-xs font-bold tracking-widest uppercase border transition-colors
+                    ${config.outreach_draft_language === lang
+                      ? 'bg-brand/15 border-brand/40 text-brand'
+                      : 'bg-transparent border-brand/15 text-muted hover:border-brand/30'}`}
+                >
+                  {lang === 'de' ? '🇩🇪 German' : '🇬🇧 English'}
+                </button>
+              ))}
+            </div>
+          </Field>
+        </Section>
+
+        {/* ── Section 3: Report Delivery ───────────────────────────────── */}
+        <Section title="Report Delivery" icon="📤">
+          <Toggle
+            label="Send Email Report"
+            checked={config.send_email}
+            onChange={v => set('send_email', v)}
+          />
+
+          <Field label="Recipient Email">
+            <input
+              type="email"
+              className="input"
+              placeholder="you@example.com"
+              value={config.email_to}
+              onChange={e => set('email_to', e.target.value)}
+              disabled={!config.send_email}
+            />
+          </Field>
+        </Section>
+      </div>
+
+      {/* ── Footer actions ────────────────────────────────────────────── */}
+      <div className="border-t border-brand/10 px-5 py-4 space-y-2 bg-base/80 backdrop-blur-sm">
+        {/* Save feedback */}
+        {saveState === 'saved' && (
+          <p className="text-center text-xs text-crisis-stable animate-fade-in">
+            ✓ Configuration saved.
+          </p>
+        )}
+        {saveState === 'error' && (
+          <p className="text-center text-xs text-crisis-acute animate-fade-in">
+            ✕ Save failed — check connection.
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={isSaving}
+          className="w-full py-2 rounded-lg border border-brand/20 text-xs font-semibold text-brand
+                     hover:bg-brand/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          {isSaving ? 'Saving…' : 'Save Configuration'}
+        </button>
+
+        <button
+          type="button"
+          disabled={isRunning}
+          onClick={handleStartScan}
+          className="btn-primary"
+        >
+          {isRunning ? (
+            <span className="flex items-center justify-center gap-2">
+              <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-base/40 border-t-base" />
+              Scan in progress…
+            </span>
+          ) : (
+            '▶ Start Scan'
+          )}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+// ── Sub-components ────────────────────────────────────────────────────────────
+
+function Section({
+  title, icon, children,
+}: {
+  title: string; icon: string; children: React.ReactNode;
+}) {
+  return (
+    <section>
+      <p className="mb-4 flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-muted">
+        <span>{icon}</span> {title}
+      </p>
+      <div className="space-y-5">{children}</div>
+    </section>
+  );
+}
+
+function Field({
+  label, hint, children,
+}: {
+  label: string; hint?: string; children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label className="mb-1.5 block text-xs font-semibold text-white/80">{label}</label>
+      {hint && <p className="mb-2 text-[10px] text-footer">{hint}</p>}
+      {children}
+    </div>
+  );
+}
+
+function Toggle({
+  label, checked, onChange,
+}: {
+  label: string; checked: boolean; onChange: (v: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onChange(!checked)}
+      className="flex w-full items-center justify-between"
+    >
+      <span className="text-xs font-semibold text-white/80">{label}</span>
+      <span
+        className={`relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 transition-colors
+          ${checked ? 'border-brand bg-brand/20' : 'border-brand/20 bg-transparent'}`}
+      >
+        <span
+          className={`inline-block h-3.5 w-3.5 mt-px rounded-full transition-transform
+            ${checked ? 'translate-x-4 bg-brand' : 'translate-x-px bg-muted'}`}
+        />
+      </span>
+    </button>
+  );
+}

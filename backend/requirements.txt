@@ -1,0 +1,9 @@
+# Deal Catcher — FastAPI backend dependencies
+# Install alongside the project-root requirements.txt:
+#   pip install -r requirements.txt -r backend/requirements.txt
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic-settings>=2.5.0
+python-multipart>=0.0.12    # required by FastAPI for form data (auth endpoints, Phase A.2)
+python-jose[cryptography]>=3.3.0  # JWT for Phase A.2 auth

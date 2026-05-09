@@ -1,44 +1,88 @@
 version: "3.9"
 
+# ── Deal Catcher AI Agent — Multi-Service Compose ───────────────────────────
+#
+# Default stack (Phase B — React + FastAPI):
+#   docker compose up -d
+#
+# With legacy Streamlit (Phase A parallel-run):
+#   docker compose --profile legacy up -d
+#
+# Shared mounts — pre-create these files on the host before first run:
+#   touch cache_empresas.json search_state.json
+#   The ./data/ directory and ./auth.db will be created automatically on
+#   first container startup if they don't exist.
+
 services:
-  deal-catcher:
+
+  # ── FastAPI backend ────────────────────────────────────────────────────────
+  backend:
     build:
       context: .
-      dockerfile: Dockerfile
-
-    container_name: deal-catcher-app
-
+      dockerfile: backend/Dockerfile
+    container_name: deal-catcher-api
     restart: unless-stopped
 
-    # Load all secrets and config from .env (never commit .env to git)
-    env_file:
-      - .env
+    env_file: .env
 
-    # Make critical runtime values available as explicit env vars.
-    # These override anything in .env if you need per-environment overrides.
     environment:
       - ADMIN_EMAIL=${ADMIN_EMAIL:-victorphreitas@gmail.com}
 
     ports:
-      # host:container — change the host port if 8501 is already in use
-      - "8501:8501"
+      # Bind to loopback only — Nginx on the host proxies /api/ externally.
+      # Never expose 8000 publicly; all traffic must pass through Nginx.
+      - "127.0.0.1:8000:8000"
 
     volumes:
-      # ── Persist state across container restarts ────────────────────────────
-      # credit_ledger.json, api_meta.json, and the company cache live here.
-      # On first run Docker creates this directory automatically.
+      # auth.db, api_meta.json, credit_ledger.json, whitelist.json
       - ./data:/app/data
 
-      # ── Persist the SQLite auth database (users, sessions) ────────────────
-      # auth.db is created at first startup by init_db(); keep it outside the
-      # container so user accounts survive image rebuilds.
-      - ./auth.db:/app/auth.db
-
-      # ── Persist the .env so UI-driven config changes survive restarts ─────
-      # The "Launch Market Scan" button writes TARGET_KEYWORDS, batch size,
-      # etc. back to .env via python-dotenv's set_key(). Without this mount
-      # those changes are lost when the container stops.
+      # Live config edits from PATCH /api/config survive container restarts
       - ./.env:/app/.env
+
+      # OpenRegister API response cache (avoids re-fetching 10-credit calls)
+      # Pre-create: touch cache_empresas.json
+      - ./cache_empresas.json:/app/cache_empresas.json
+
+      # Pagination cursor — remembers which OpenRegister page was last fetched
+      # Pre-create: touch search_state.json
+      - ./search_state.json:/app/search_state.json
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+
+  # ── Legacy Streamlit UI ────────────────────────────────────────────────────
+  # Kept alive during Phase A parallel-run period.
+  # Disabled by default — activate with:  docker compose --profile legacy up
+  deal-catcher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: deal-catcher-streamlit
+    profiles: [legacy]
+    restart: unless-stopped
+
+    env_file: .env
+
+    environment:
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-victorphrearies@gmail.com}
+
+    ports:
+      # Bind to loopback — the legacy Nginx block proxies 8501 externally
+      # when the legacy profile is active.
+      - "127.0.0.1:8501:8501"
+
+    volumes:
+      - ./data:/app/data
+      - ./auth.db:/app/auth.db
+      - ./.env:/app/.env
+      - ./cache_empresas.json:/app/cache_empresas.json
+      - ./search_state.json:/app/search_state.json
 
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]

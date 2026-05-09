@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background-color: #070b10;
+    color: #fff;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Card with brand teal border */
+  .card {
+    @apply bg-surface rounded-card border border-brand/20;
+  }
+
+  /* Pill badge used for branding and crisis categories */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-widest uppercase;
+  }
+
+  /* Gradient heading text — replicates the app.py hero style */
+  .gradient-text {
+    background: linear-gradient(130deg, #fff 30%, #00d4aa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Primary CTA button */
+  .btn-primary {
+    @apply w-full py-3 px-6 rounded-lg font-bold text-sm tracking-widest uppercase
+           bg-gradient-to-r from-brand to-brand-dark text-base
+           transition-opacity hover:opacity-90 focus:outline-none
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* Text input */
+  .input {
+    @apply w-full bg-base border border-brand/20 rounded-lg px-4 py-3
+           text-white placeholder-muted text-sm
+           focus:outline-none focus:border-brand/60
+           transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* Range slider */
+  .slider {
+    @apply appearance-none h-1.5 rounded-full bg-brand/15 outline-none cursor-pointer;
+  }
+  .slider::-webkit-slider-thumb {
+    @apply appearance-none h-4 w-4 rounded-full bg-brand border-2 border-base cursor-pointer;
+  }
+  .slider::-moz-range-thumb {
+    @apply h-4 w-4 rounded-full bg-brand border-2 border-base cursor-pointer;
+    border: 2px solid #070b10;
+  }
+  .slider:disabled {
+    @apply opacity-30 cursor-not-allowed;
+  }
+}

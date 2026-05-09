@@ -1,0 +1,354 @@
+"""
+Scan runner — business logic extracted from main.py.
+
+run_scan_task() is a sync function designed to run as a FastAPI BackgroundTask,
+which executes it in a thread-pool executor. All blocking I/O (OpenRegister API,
+LLM calls) is intentionally left synchronous — threading handles concurrency here.
+
+All print() statements from main.py are replaced with event_bus.emit() calls so
+the SSE endpoint can stream progress to the React frontend.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+from pathlib import Path
+from typing import Callable
+
+from src.api_client import OpenRegisterClient, map_api_response_to_company_raw
+from src.calculator import compute_summary
+from src.llm_brain import analyze_company, _build_llm_chain
+from backend.services.event_bus import event_bus
+
+logger = logging.getLogger(__name__)
+
+# Project root — backend/services/ → backend/ → project root
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+_SEARCH_STATE_PATH = _PROJECT_ROOT / "search_state.json"
+
+
+# ── Pagination state (mirrors main.py) ───────────────────────────────────────
+
+def _get_last_page() -> int:
+    if not _SEARCH_STATE_PATH.exists():
+        return 0
+    try:
+        data = json.loads(_SEARCH_STATE_PATH.read_text(encoding="utf-8"))
+        return int(data.get("last_page_processed", 0))
+    except (json.JSONDecodeError, OSError, TypeError, ValueError):
+        return 0
+
+
+def _save_last_page(page: int) -> None:
+    _SEARCH_STATE_PATH.write_text(
+        json.dumps({"last_page_processed": page}, indent=2),
+        encoding="utf-8",
+    )
+
+
+# ── Config helpers (mirrors main.py helpers) ──────────────────────────────────
+
+def _read_int_env(key: str, default: int) -> int:
+    raw = (os.getenv(key) or "").strip().strip("'\"")
+    try:
+        return int(raw) if raw else default
+    except (ValueError, TypeError):
+        return default
+
+
+def _read_bool_env(key: str, default: bool) -> bool:
+    raw = (os.getenv(key) or "").strip().lower()
+    if not raw:
+        return default
+    return raw in ("true", "1", "yes")
+
+
+def _format_net_income_eur(value: float | None) -> str:
+    if value is None:
+        return "Nicht ausgewiesen"
+    s = f"{value:,.2f}"
+    sign = "-" if s.startswith("-") else ""
+    if sign:
+        s = s[1:]
+    whole, _, dec = s.partition(".")
+    return f"€ {sign}{whole.replace(',', '.')},{dec}"
+
+
+# ── Entry point ───────────────────────────────────────────────────────────────
+
+def run_scan_task(scan_id: str, config: dict) -> None:
+    """
+    Execute a full M&A scan and push SSE events to the EventBus.
+
+    config keys (all optional — fall back to live .env values):
+      search_batch_size, target_keywords, max_net_income_eur,
+      generate_outreach_drafts, outreach_min_score, max_outreach_drafts,
+      outreach_draft_language, send_email, email_to, page
+    """
+    def emit(event_type: str, data: dict) -> None:
+        event_bus.emit(scan_id, event_type, data)
+
+    try:
+        # ── 1. Init client ────────────────────────────────────────────────────
+        emit("step", {"message": "Initializing OpenRegister client and cache..."})
+        client = OpenRegisterClient()
+        emit("step", {"message": "Client ready."})
+
+        # ── 2. Resolve config ─────────────────────────────────────────────────
+        search_batch_size: int = config.get("search_batch_size") or _read_int_env("SEARCH_BATCH_SIZE", 10)
+        search_batch_size = max(1, search_batch_size)
+
+        kw_override: str | None = config.get("target_keywords")
+        if kw_override is not None:
+            keywords = [k.strip() for k in kw_override.split(",") if k.strip()]
+        else:
+            raw_kw = (os.getenv("TARGET_KEYWORDS") or "").strip()
+            keywords = [k.strip() for k in raw_kw.split(",") if k.strip()] if raw_kw else []
+
+        current_page: int = int(config.get("page") or (_get_last_page() + 1))
+
+        sector_label = ", ".join(keywords) if keywords else "General (no keyword filter)"
+        emit("step", {
+            "message": f"Starting search: Page {current_page}, Batch {search_batch_size}",
+            "page": current_page,
+            "batch_size": search_batch_size,
+            "sector": sector_label,
+        })
+
+        # ── 3. Search ─────────────────────────────────────────────────────────
+        search_results = client.search_target_companies(
+            page=current_page, per_page=search_batch_size
+        )
+        emit("step", {
+            "message": f"Found {len(search_results)} result(s) on page {current_page}.",
+            "count": len(search_results),
+            "page": current_page,
+        })
+
+        if not search_results:
+            _save_last_page(0)
+            emit("done", {
+                "total": 0,
+                "page": current_page,
+                "message": "No results for this page. Pagination reset to 0.",
+            })
+            return
+
+        _save_last_page(current_page)
+
+        # ── 4. Fetch financials ───────────────────────────────────────────────
+        companies = []
+        total_search = len(search_results)
+
+        for i, item in enumerate(search_results, 1):
+            company_id = item.get("id") or item.get("company_id") or ""
+            if not company_id:
+                continue
+
+            name_raw = item.get("name") or company_id
+            if isinstance(name_raw, dict):
+                name_raw = name_raw.get("name") or name_raw.get("value") or company_id
+            name_preview = str(name_raw)
+
+            data, from_cache = client.get_company_financials(company_id)
+
+            if data is None:
+                emit("company_skipped", {
+                    "index": i,
+                    "total": total_search,
+                    "company_id": company_id,
+                    "name": name_preview,
+                    "reason": "No details or financial indicators.",
+                })
+                continue
+
+            raw = map_api_response_to_company_raw(company_id, data)
+            if raw is None:
+                emit("company_skipped", {
+                    "index": i,
+                    "total": total_search,
+                    "company_id": company_id,
+                    "name": name_preview,
+                    "reason": "Response lacks valid balance-sheet data.",
+                })
+                continue
+
+            emit("company_fetched", {
+                "index": i,
+                "total": total_search,
+                "company_id": company_id,
+                "name": name_preview,
+                "from_cache": from_cache,
+            })
+            companies.append(raw)
+
+        emit("step", {"message": f"{len(companies)} companies loaded with valid balance sheet."})
+
+        # ── 5. Crisis Score ───────────────────────────────────────────────────
+        emit("step", {"message": "Computing Crisis Scores (deterministic, balance-sheet only)..."})
+        summaries = [compute_summary(c) for c in companies]
+        emit("step", {"message": "Scores computed."})
+
+        # ── 6. LLM init ───────────────────────────────────────────────────────
+        emit("step", {"message": "Initializing LLM cascade (Gemini → OpenAI → mock)..."})
+        try:
+            chain = _build_llm_chain()
+        except Exception as exc:
+            emit("error", {"message": f"LLM init failed: {exc}"})
+            return
+        emit("step", {"message": "LLM ready."})
+
+        # ── 7. Outreach config ────────────────────────────────────────────────
+        generate_drafts: bool = (
+            config["generate_outreach_drafts"]
+            if "generate_outreach_drafts" in config
+            else _read_bool_env("GENERATE_OUTREACH_DRAFTS", False)
+        )
+        outreach_min_score: int = (
+            config.get("outreach_min_score")
+            or _read_int_env("OUTREACH_MIN_SCORE", 50)
+        )
+        max_outreach_drafts: int = (
+            config.get("max_outreach_drafts")
+            or _read_int_env("MAX_OUTREACH_DRAFTS", 70)
+        )
+        outreach_language: str = (
+            config.get("outreach_draft_language")
+            or (os.getenv("OUTREACH_DRAFT_LANGUAGE") or "de").strip().lower()
+            or "de"
+        )
+
+        if generate_drafts:
+            emit("step", {
+                "message": (
+                    f"Outreach drafts enabled — "
+                    f"Score >= {outreach_min_score}, max {max_outreach_drafts}, "
+                    f"language: {outreach_language}"
+                )
+            })
+
+        # ── 8. LLM analysis ───────────────────────────────────────────────────
+        results = []
+        outreach_drafts_count = 0
+
+        for i, summary in enumerate(summaries, 1):
+            emit("step", {
+                "message": f"Analyzing [{i}/{len(summaries)}] {summary.name} "
+                           f"(Score {summary.crisis_score} — {summary.crisis_category})..."
+            })
+
+            company = companies[i - 1] if (i - 1) < len(companies) else None
+
+            ni = getattr(company, "net_income_eur", None) if company else None
+            if ni is None and company and company.financials:
+                ni = getattr(company.financials[-1], "net_income", None)
+            is_profit_hidden = ni is None
+
+            request_outreach = (
+                generate_drafts
+                and summary.crisis_score >= outreach_min_score
+                and outreach_drafts_count < max_outreach_drafts
+            )
+
+            management_names = (
+                list(getattr(company, "management_names", None) or []) if company else []
+            )
+
+            result = analyze_company(
+                summary,
+                chain=chain,
+                request_outreach_draft=request_outreach,
+                outreach_draft_language=outreach_language,
+                management_names=management_names,
+                is_profit_hidden=is_profit_hidden,
+            )
+            result.last_year_net_income_eur = ni
+            result.is_profit_hidden = is_profit_hidden
+
+            if request_outreach and result.outreach_draft:
+                outreach_drafts_count += 1
+            elif request_outreach:
+                emit("step", {"message": f"WARNING: LLM failed to generate outreach draft for {result.company_name}."})
+
+            results.append(result)
+
+        # ── 9. Sort & emit results ────────────────────────────────────────────
+        results.sort(key=lambda r: r.score, reverse=True)
+
+        for rank, r in enumerate(results, 1):
+            ni_val = getattr(r, "last_year_net_income_eur", None)
+            emit("company_analyzed", {
+                "rank": rank,
+                "company_id": r.company_id,
+                "name": r.company_name,
+                "score": r.score,
+                "category": r.category,
+                "provider": r.provider,
+                "executive_summary": r.executive_summary,
+                "top_warning_signals": r.top_warning_signals,
+                "diagnosis_solvency": r.diagnosis_solvency,
+                "diagnosis_liquidity": r.diagnosis_liquidity,
+                "diagnosis_refinancing": r.diagnosis_refinancing,
+                "diagnosis_working_capital": r.diagnosis_working_capital,
+                "diagnosis_balance_sheet_quality": r.diagnosis_balance_sheet_quality,
+                "data_gaps": r.data_gaps,
+                "next_review_steps": r.next_review_steps,
+                "ratio_overview": r.ratio_overview,
+                "last_year_net_income_eur": ni_val,
+                "last_year_net_income_formatted": _format_net_income_eur(ni_val),
+                "is_profit_hidden": getattr(r, "is_profit_hidden", False),
+                "address_formatted": r.address_formatted,
+                "management_names": r.management_names,
+                "email": r.email,
+                "website": r.website,
+                "linkedin_url": r.linkedin_url,
+                "has_outreach_draft": bool(r.outreach_draft),
+            })
+
+        # ── 10. Email dispatch ────────────────────────────────────────────────
+        send_email: bool = (
+            config["send_email"]
+            if "send_email" in config
+            else _read_bool_env("SEND_EMAIL", False)
+        )
+        email_to: str = (
+            config.get("email_to")
+            or os.getenv("EMAIL_TO", "").strip()
+        )
+
+        if send_email and email_to:
+            max_net_income_eur: int = (
+                config.get("max_net_income_eur")
+                or _read_int_env("MAX_NET_INCOME_EUR", 1_000_000)
+            )
+            filtered = [
+                r for r in results
+                if r.score >= 30
+                and (
+                    r.last_year_net_income_eur is None
+                    or r.last_year_net_income_eur <= max_net_income_eur
+                )
+            ]
+            if filtered:
+                try:
+                    from src.email_service import send_executive_report
+                    send_executive_report(filtered, email_to)
+                    emit("email_sent", {"recipient": email_to, "count": len(filtered)})
+                except Exception as exc:
+                    logger.warning("Email failed for scan %s: %s", scan_id, exc)
+                    emit("step", {"message": f"Email dispatch failed: {exc}"})
+            else:
+                emit("step", {
+                    "message": "Email not sent: no companies meet criteria (Score ≥ 30 & net-income filter)."
+                })
+
+        # ── 11. Done ──────────────────────────────────────────────────────────
+        emit("done", {"total": len(results), "page": current_page})
+
+    except Exception as exc:
+        logger.exception("Scan %s failed", scan_id)
+        event_bus.emit(scan_id, "error", {"message": str(exc)})
+
+    finally:
+        event_bus.close(scan_id)

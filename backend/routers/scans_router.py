@@ -1,0 +1,117 @@
+"""
+Scans router — POST /api/scans · GET /api/scans/{scan_id}/stream
+
+POST creates a scan job, starts it as a FastAPI BackgroundTask, and returns
+immediately with a scan_id + stream URL.  The client then opens an SSE
+connection to the stream endpoint to receive real-time progress events.
+
+Auth: both endpoints require a valid dc_api_token cookie (Phase A.2).
+"""
+from __future__ import annotations
+
+from typing import Optional
+from uuid import uuid4
+
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
+
+from backend.dependencies import get_current_user
+from backend.services.event_bus import event_bus
+from backend.services.scan_runner import run_scan_task
+from src.auth_service import UserRecord
+
+router = APIRouter(tags=["scans"])
+
+
+# ── Schemas ───────────────────────────────────────────────────────────────────
+
+class ScanConfig(BaseModel):
+    """
+    Optional per-scan overrides.  Omit any field to use the current .env value.
+    Useful for one-off scans with different batch size or keywords without
+    permanently changing the persisted config.
+    """
+    search_batch_size: Optional[int] = Field(default=None, ge=1, le=100)
+    target_keywords: Optional[str] = None
+    max_net_income_eur: Optional[int] = Field(default=None, ge=0)
+    generate_outreach_drafts: Optional[bool] = None
+    outreach_min_score: Optional[int] = Field(default=None, ge=0, le=100)
+    max_outreach_drafts: Optional[int] = Field(default=None, ge=0)
+    outreach_draft_language: Optional[str] = None
+    send_email: Optional[bool] = None
+    email_to: Optional[str] = None
+    page: Optional[int] = Field(default=None, ge=1)
+
+
+class ScanCreatedResponse(BaseModel):
+    scan_id: str
+    stream_url: str
+
+
+# ── Routes ────────────────────────────────────────────────────────────────────
+
+@router.post(
+    "/scans",
+    response_model=ScanCreatedResponse,
+    status_code=status.HTTP_202_ACCEPTED,
+    summary="Start a new M&A scan",
+)
+async def create_scan(
+    background_tasks: BackgroundTasks,
+    config: ScanConfig | None = None,
+    user: UserRecord = Depends(get_current_user),
+) -> ScanCreatedResponse:
+    """
+    Kick off a scan in the background.  Returns immediately with a scan_id.
+    Connect to GET /api/scans/{scan_id}/stream to receive SSE progress events.
+
+    The response also carries an X-Scan-ID header for clients that inspect headers
+    before reading the body (e.g. Axios interceptors).
+    """
+    scan_id = str(uuid4())
+    config_dict = config.model_dump(exclude_none=True) if config else {}
+
+    # Allocate the queue BEFORE scheduling the background task so the first
+    # emit() from the task never finds a missing queue.
+    event_bus.create(scan_id)
+    background_tasks.add_task(run_scan_task, scan_id, config_dict)
+
+    return ScanCreatedResponse(
+        scan_id=scan_id,
+        stream_url=f"/api/scans/{scan_id}/stream",
+    )
+
+
+@router.get(
+    "/scans/{scan_id}/stream",
+    summary="Stream scan events (Server-Sent Events)",
+)
+async def stream_scan(
+    scan_id: str,
+    user: UserRecord = Depends(get_current_user),
+) -> StreamingResponse:
+    """
+    Subscribe to real-time scan events via SSE.
+
+    Event types emitted by the scan runner:
+      • step             — progress message
+      • company_fetched  — a company was retrieved from API or cache
+      • company_skipped  — a company was skipped (no financials)
+      • company_analyzed — LLM analysis complete (full result payload)
+      • email_sent       — executive report dispatched
+      • done             — scan finished (total count, page)
+      • error            — unrecoverable error
+
+    Clients should handle a missing / already-expired scan_id gracefully:
+    the stream will immediately emit an error event and close.
+    """
+    return StreamingResponse(
+        event_bus.subscribe(scan_id),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",   # tell Nginx not to buffer SSE
+            "Connection": "keep-alive",
+        },
+    )
