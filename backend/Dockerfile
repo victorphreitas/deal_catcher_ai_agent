@@ -23,8 +23,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # ── Layer-cache optimisation: install deps before copying source ─────────────
-# Copy both manifests in one step so a change in either invalidates this layer.
-COPY requirements.txt backend/requirements.txt ./
+# COPY with a single destination dir flattens basenames, so copy each manifest
+# to its intended path explicitly to preserve the backend/ directory structure.
+COPY requirements.txt ./requirements.txt
+RUN mkdir -p backend
+COPY backend/requirements.txt ./backend/requirements.txt
 
 # Install root deps first (src/ modules: langchain, sqlalchemy, bcrypt, resend…)
 # then the backend-specific deps (fastapi, uvicorn, pydantic-settings, jose…).

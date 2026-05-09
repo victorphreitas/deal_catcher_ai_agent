@@ -24,7 +24,7 @@ _ENV_PATH: Path = Path(__file__).resolve().parent.parent / ".env"
 # config_service and the routers see the current values immediately.
 # pydantic-settings stores values internally but does NOT write os.environ;
 # load_dotenv() bridges that gap, mirroring what app.py and main.py do.
-load_dotenv(_ENV_PATH, override=True)
+load_dotenv(_ENV_PATH, override=False)
 
 
 class Settings(BaseSettings):
