@@ -304,6 +304,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
                 "website": r.website,
                 "linkedin_url": r.linkedin_url,
                 "has_outreach_draft": bool(r.outreach_draft),
+                "outreach_draft": r.outreach_draft or "",
             })
 
         # ── 10. Email dispatch ────────────────────────────────────────────────

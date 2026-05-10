@@ -52,6 +52,7 @@ class ResetCompleteBody(BaseModel):
 class UserResponse(BaseModel):
     id: int
     email: str
+    is_admin: bool
 
 
 class MessageResponse(BaseModel):
@@ -62,6 +63,14 @@ class MessageResponse(BaseModel):
 
 def _jwt_secret() -> str:
     return os.getenv("JWT_SECRET") or settings.jwt_secret
+
+
+def _user_response(user: UserRecord) -> UserResponse:
+    return UserResponse(
+        id=user.id,
+        email=user.email,
+        is_admin=user.email == settings.admin_email,
+    )
 
 
 def _make_jwt(user_id: int, email: str, session_token: str) -> str:
@@ -113,7 +122,7 @@ async def signup(
         )
 
     _set_cookie(response, _make_jwt(user.id, user.email, session.token))
-    return UserResponse(id=user.id, email=user.email)
+    return _user_response(user)
 
 
 @router.post(
@@ -138,7 +147,7 @@ async def signin(
         )
 
     _set_cookie(response, _make_jwt(user.id, user.email, session.token))
-    return UserResponse(id=user.id, email=user.email)
+    return _user_response(user)
 
 
 @router.post(
@@ -181,7 +190,7 @@ async def refresh(
     session_token: str = payload["session_token"]
 
     _set_cookie(response, _make_jwt(user.id, user.email, session_token))
-    return UserResponse(id=user.id, email=user.email)
+    return _user_response(user)
 
 
 @router.post(

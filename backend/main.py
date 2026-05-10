@@ -14,7 +14,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.routers import auth_router, config_router, scans_router
+from backend.routers import admin_router, auth_router, config_router, scans_router
 
 
 # ── Lifespan ─────────────────────────────────────────────────────────────────
@@ -94,10 +94,7 @@ app.add_middleware(
 app.include_router(config_router.router, prefix="/api")
 app.include_router(auth_router.router,   prefix="/api")
 app.include_router(scans_router.router,  prefix="/api")
-
-# Future routers — uncomment as each phase is implemented:
-# from backend.routers import admin_router     # Phase B.3
-# app.include_router(admin_router.router,  prefix="/api")
+app.include_router(admin_router.router,  prefix="/api")
 
 
 # ── Utility endpoints ─────────────────────────────────────────────────────────

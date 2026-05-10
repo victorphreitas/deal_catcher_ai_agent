@@ -395,8 +395,8 @@ class AuthService:
 
     def _send_reset_email(self, email: str, token: str) -> None:
         # The reset link points to the app with a query param; the app renders the reset form
-        base_url = os.getenv("APP_BASE_URL", "http://localhost:8501").rstrip("/")
-        reset_link = f"{base_url}/?reset_token={token}"
+        base_url = os.getenv("APP_BASE_URL", "http://localhost:5173").rstrip("/")
+        reset_link = f"{base_url}/reset-password?token={token}"
         html = f"""
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <style>

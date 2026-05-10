@@ -35,7 +35,15 @@ client.interceptors.response.use(
     const original = error.config as AxiosRequestConfig & { _retry?: boolean };
 
     // Only intercept 401s that haven't already retried.
-    if (error.response?.status !== 401 || original._retry) {
+    // Never intercept the refresh call itself — if it 401s the session is gone;
+    // propagate the error so AuthContext's .catch() can set user=null and
+    // call setLoading(false). Without this guard the interceptor deadlocks.
+    const url = original.url ?? '';
+    if (
+      error.response?.status !== 401 ||
+      original._retry ||
+      url.includes('/api/auth/refresh')
+    ) {
       return Promise.reject(error);
     }
 

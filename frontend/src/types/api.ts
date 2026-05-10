@@ -1,3 +1,13 @@
+// ── Credits ───────────────────────────────────────────────────────────────────
+
+export interface CreditStatus {
+  total_credits: number;
+  credits_used: number;
+  credits_remaining: number;
+  used_pct: number;
+  exhausted: boolean;
+}
+
 // ── Config ────────────────────────────────────────────────────────────────────
 
 export interface ApiConfig {
@@ -49,4 +59,5 @@ export interface CompanyResult {
   website: string | null;
   linkedin_url: string | null;
   has_outreach_draft: boolean;
+  outreach_draft: string;
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useScanStream } from '../hooks/useScanStream';
 import { ConfigPanel } from '../components/ConfigPanel';
@@ -7,7 +8,7 @@ import { CompanyCard } from '../components/CompanyCard';
 import type { ApiConfig } from '../types/api';
 
 export default function Dashboard() {
-  const { user, signOut } = useAuth();
+  const { user, isAdmin, signOut } = useAuth();
   const {
     status, currentStep,
     logs, companies, progress, errorMessage,
@@ -34,8 +35,17 @@ export default function Dashboard() {
           </span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <span className="text-xs text-muted hidden sm:block">{user?.email}</span>
+          {isAdmin && (
+            <Link
+              to="/admin"
+              className="rounded-lg border border-brand/15 px-3 py-1.5 text-xs font-semibold
+                         text-brand hover:bg-brand/10 hover:border-brand/30 transition-colors"
+            >
+              Admin ↗
+            </Link>
+          )}
           <button
             onClick={signOut}
             className="rounded-lg border border-brand/15 px-3 py-1.5 text-xs font-semibold

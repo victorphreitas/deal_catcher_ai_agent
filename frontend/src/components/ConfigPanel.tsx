@@ -4,7 +4,7 @@
  */
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import client from '../api/client';
-import type { ApiConfig } from '../types/api';
+import type { ApiConfig, CreditStatus } from '../types/api';
 import type { ScanStatus } from '../hooks/useScanStream';
 
 interface Props {
@@ -27,17 +27,22 @@ const DEFAULTS: ApiConfig = {
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 export function ConfigPanel({ scanStatus, onStartScan }: Props) {
-  const [config, setConfig]   = useState<ApiConfig>(DEFAULTS);
-  const [loading, setLoading] = useState(true);
-  const [saveState, setSave]  = useState<SaveState>('idle');
+  const [config, setConfig]           = useState<ApiConfig>(DEFAULTS);
+  const [loading, setLoading]         = useState(true);
+  const [saveState, setSave]          = useState<SaveState>('idle');
+  const [creditStatus, setCreditStatus] = useState<CreditStatus | null>(null);
 
-  // Load live config on mount
+  // Load config + credit status on mount
   useEffect(() => {
-    client
+    const fetchConfig = client
       .get<ApiConfig>('/api/config')
       .then(r => setConfig(r.data))
-      .catch(() => { /* keep defaults */ })
-      .finally(() => setLoading(false));
+      .catch(() => {});
+    const fetchCredits = client
+      .get<CreditStatus>('/api/credits/status')
+      .then(r => setCreditStatus(r.data))
+      .catch(() => {});
+    Promise.all([fetchConfig, fetchCredits]).finally(() => setLoading(false));
   }, []);
 
   function set<K extends keyof ApiConfig>(key: K, value: ApiConfig[K]) {
@@ -64,8 +69,9 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
     onStartScan(config);
   }
 
-  const isRunning  = scanStatus === 'running' || scanStatus === 'starting';
-  const isSaving   = saveState === 'saving';
+  const isRunning    = scanStatus === 'running' || scanStatus === 'starting';
+  const isSaving     = saveState === 'saving';
+  const isExhausted  = creditStatus?.exhausted ?? false;
 
   if (loading) {
     return (
@@ -192,6 +198,20 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
 
       {/* ── Footer actions ────────────────────────────────────────────── */}
       <div className="border-t border-brand/10 px-5 py-4 space-y-2 bg-base/80 backdrop-blur-sm">
+        {/* Credit exhaustion banner */}
+        {isExhausted && (
+          <div className="rounded-lg border border-l-2 border-crisis-acute/25 border-l-crisis-acute
+                          bg-crisis-acute/5 px-3 py-2.5 animate-fade-in">
+            <p className="text-[9px] font-bold tracking-[0.18em] uppercase text-crisis-acute mb-1">
+              Compute Allocation Exhausted
+            </p>
+            <p className="text-[10px] text-crisis-acute/70 leading-relaxed">
+              Monthly API bandwidth has reached its limit. Allocation renews on the 1st.
+              Contact Victor to provision emergency compute credits.
+            </p>
+          </div>
+        )}
+
         {/* Save feedback */}
         {saveState === 'saved' && (
           <p className="text-center text-xs text-crisis-stable animate-fade-in">
@@ -215,7 +235,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
 
         <button
           type="button"
-          disabled={isRunning}
+          disabled={isRunning || isExhausted}
           onClick={handleStartScan}
           className="btn-primary"
         >

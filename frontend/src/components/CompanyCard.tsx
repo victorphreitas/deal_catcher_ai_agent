@@ -96,6 +96,9 @@ export function CompanyCard({ company: c }: Props) {
         </div>
       )}
 
+      {/* ── Outreach draft ───────────────────────────────────────── */}
+      {c.outreach_draft && <OutreachDraft draft={c.outreach_draft} />}
+
       {/* ── Expandable diagnoses ─────────────────────────────────── */}
       <button
         type="button"
@@ -173,6 +176,51 @@ export function CompanyCard({ company: c }: Props) {
               href={c.website.startsWith('http') ? c.website : `https://${c.website}`}
             />
           )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function OutreachDraft({ draft }: { draft: string }) {
+  const [open, setOpen]     = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  function handleCopy() {
+    navigator.clipboard.writeText(draft).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
+  return (
+    <div className="mb-4 rounded-lg border border-brand/20 bg-brand/5">
+      <button
+        type="button"
+        onClick={() => setOpen(v => !v)}
+        className="w-full flex items-center justify-between px-4 py-2.5 text-[10px] font-bold
+                   tracking-widest uppercase text-brand hover:text-brand-dark transition-colors"
+      >
+        <span className="flex items-center gap-2">
+          <span>✉</span> Outreach Draft
+        </span>
+        <span className="text-base leading-none">{open ? '−' : '+'}</span>
+      </button>
+
+      {open && (
+        <div className="px-4 pb-4 animate-fade-in">
+          <pre className="whitespace-pre-wrap font-mono text-[11px] text-white/80 leading-relaxed
+                          bg-base/60 rounded-lg border border-brand/10 p-3 max-h-72 overflow-y-auto">
+            {draft}
+          </pre>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="mt-2 rounded-lg border border-brand/20 px-3 py-1.5 text-[10px] font-semibold
+                       text-brand hover:bg-brand/10 transition-colors"
+          >
+            {copied ? '✓ Copied' : 'Copy to clipboard'}
+          </button>
         </div>
       )}
     </div>
