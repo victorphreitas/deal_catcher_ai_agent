@@ -6,7 +6,7 @@
  *   2. Credit Allocation    — usage metrics + calibration form
  *   3. VIP Whitelist        — authorized signup emails management
  */
-import { type ChangeEvent, type FormEvent, useEffect, useState } from 'react';
+import { type ChangeEvent, type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import client from '../api/client';
 
@@ -74,7 +74,14 @@ function ProgressBar({ pct, color = 'bg-brand' }: { pct: number; color?: string 
   );
 }
 
-type SaveState = 'idle' | 'saving' | 'saved' | 'error';
+type SaveState    = 'idle' | 'saving' | 'saved' | 'error';
+type UploadState  = 'idle' | 'uploading' | 'done' | 'error';
+
+interface IngestionResult {
+  rows_ingested: number;
+  rows_skipped: number;
+  unmapped_columns: string[];
+}
 
 function SaveFeedback({ state }: { state: SaveState }) {
   if (state === 'saved') return (
@@ -107,6 +114,13 @@ export default function AdminDashboard() {
 
   // Raw headers toggle
   const [headersOpen, setHeadersOpen] = useState(false);
+
+  // North Data CSV ingestion
+  const [csvFile, setCsvFile]             = useState<File | null>(null);
+  const [uploadState, setUploadState]     = useState<UploadState>('idle');
+  const [ingestionResult, setIngResult]   = useState<IngestionResult | null>(null);
+  const [uploadError, setUploadError]     = useState('');
+  const fileInputRef                      = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     Promise.all([
@@ -161,6 +175,38 @@ export default function AdminDashboard() {
     } catch {
       setSaveWl('error');
       setTimeout(() => setSaveWl('idle'), 3000);
+    }
+  }
+
+  async function handleUploadCsv(e: FormEvent) {
+    e.preventDefault();
+    if (!csvFile) return;
+
+    setUploadState('uploading');
+    setIngResult(null);
+    setUploadError('');
+
+    const form = new FormData();
+    form.append('file', csvFile);
+
+    try {
+      // Remove the default application/json Content-Type so Axios sets
+      // multipart/form-data with the correct boundary automatically.
+      const { data } = await client.post<IngestionResult>(
+        '/api/admin/upload-north-data',
+        form,
+        { headers: { 'Content-Type': undefined } },
+      );
+      setIngResult(data);
+      setUploadState('done');
+      setCsvFile(null);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    } catch (err: unknown) {
+      const detail =
+        (err as { response?: { data?: { detail?: string } } })
+          ?.response?.data?.detail ?? 'Upload failed — check server logs.';
+      setUploadError(detail);
+      setUploadState('error');
     }
   }
 
@@ -374,6 +420,7 @@ export default function AdminDashboard() {
               <div className="h-px bg-brand/10" />
 
               {/* ── Section 3: VIP Whitelist ──────────────────────────────── */}
+
               <section>
                 <SectionHeader title="Access Control · VIP Whitelist" />
 
@@ -424,6 +471,117 @@ export default function AdminDashboard() {
                     </button>
                     <SaveFeedback state={saveWl} />
                   </div>
+                </form>
+              </section>
+
+              <div className="h-px bg-brand/10" />
+
+              {/* ── Section 4: North Data Ingestion ──────────────────────── */}
+              <section>
+                <SectionHeader title="North Data — CSV Ingestion" />
+
+                <p className="text-[10px] font-mono text-footer leading-relaxed mb-5">
+                  Upload a North Data company export (.csv). Rows are upserted by
+                  register ID + court — re-uploading the same file is safe and
+                  updates existing records in-place.
+                </p>
+
+                <form onSubmit={handleUploadCsv} className="space-y-4">
+                  {/* File picker row */}
+                  <div className="flex items-center gap-3">
+                    {/* Hidden native input */}
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".csv"
+                      className="sr-only"
+                      id="nd-csv-input"
+                      onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                        const f = e.target.files?.[0] ?? null;
+                        setCsvFile(f);
+                        setUploadState('idle');
+                        setIngResult(null);
+                        setUploadError('');
+                      }}
+                    />
+
+                    {/* Styled trigger */}
+                    <label
+                      htmlFor="nd-csv-input"
+                      className="cursor-pointer rounded-lg border border-brand/20 bg-surface
+                                 px-4 py-2 text-xs font-semibold text-muted
+                                 hover:border-brand/40 hover:text-brand transition-colors
+                                 select-none whitespace-nowrap"
+                    >
+                      Choose CSV
+                    </label>
+
+                    {/* Selected file name */}
+                    <span className="truncate text-xs font-mono text-footer max-w-xs">
+                      {csvFile
+                        ? `${csvFile.name} · ${(csvFile.size / 1024).toFixed(1)} KB`
+                        : 'No file selected'}
+                    </span>
+                  </div>
+
+                  {/* Submit */}
+                  <div className="flex items-center gap-4">
+                    <button
+                      type="submit"
+                      disabled={!csvFile || uploadState === 'uploading'}
+                      className="btn-primary max-w-[200px] disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      {uploadState === 'uploading'
+                        ? <span className="flex items-center gap-2">
+                            <span className="h-3.5 w-3.5 animate-spin rounded-full
+                                             border-2 border-white/30 border-t-white" />
+                            Processing…
+                          </span>
+                        : 'Process CSV'}
+                    </button>
+                  </div>
+
+                  {/* Result banner */}
+                  {uploadState === 'done' && ingestionResult && (
+                    <div className="rounded-lg border border-crisis-stable/30 bg-crisis-stable/5
+                                    px-4 py-3 animate-fade-in">
+                      <p className="text-xs font-semibold text-crisis-stable">
+                        ✓ Ingestion complete
+                      </p>
+                      <div className="mt-2 flex gap-6 font-mono text-[10px] text-footer">
+                        <span>
+                          <span className="text-white">
+                            {ingestionResult.rows_ingested.toLocaleString()}
+                          </span>{' '}rows upserted
+                        </span>
+                        {ingestionResult.rows_skipped > 0 && (
+                          <span>
+                            <span className="text-[#e8a020]">
+                              {ingestionResult.rows_skipped.toLocaleString()}
+                            </span>{' '}skipped (no name)
+                          </span>
+                        )}
+                      </div>
+                      {ingestionResult.unmapped_columns.length > 0 && (
+                        <p className="mt-2 text-[10px] text-[#e8a020]">
+                          ⚠ {ingestionResult.unmapped_columns.length} CSV column
+                          {ingestionResult.unmapped_columns.length !== 1 ? 's' : ''} not
+                          recognised and ignored:{' '}
+                          <span className="font-mono">
+                            {ingestionResult.unmapped_columns.slice(0, 5).join(', ')}
+                            {ingestionResult.unmapped_columns.length > 5 ? '…' : ''}
+                          </span>
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {uploadState === 'error' && (
+                    <div className="rounded-lg border border-crisis-acute/30 bg-crisis-acute/5
+                                    px-4 py-3 animate-fade-in">
+                      <p className="text-xs font-semibold text-crisis-acute">✕ {uploadError}</p>
+                    </div>
+                  )}
                 </form>
               </section>
 

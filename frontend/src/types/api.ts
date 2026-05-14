@@ -26,6 +26,20 @@ export type ApiConfigUpdate = Partial<ApiConfig>;
 
 // ── Scan ──────────────────────────────────────────────────────────────────────
 
+export type DataSource = 'open_register' | 'north_data';
+
+export interface NorthDataFilters {
+  nd_min_revenue?: number;
+  nd_max_revenue?: number;
+  nd_location_city?: string;
+  nd_industry_segment?: string;
+  nd_keyword_subject?: string;
+}
+
+export type ScanPayload = Partial<ApiConfig> & NorthDataFilters & {
+  data_source?: DataSource;
+};
+
 export interface ScanCreated {
   scan_id: string;
   stream_url: string;

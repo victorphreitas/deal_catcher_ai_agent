@@ -85,7 +85,7 @@ cp "$(dirname "$0")/nginx-agent.conf" /etc/nginx/sites-available/"$DOMAIN"
 ln -sf /etc/nginx/sites-available/"$DOMAIN" /etc/nginx/sites-enabled/"$DOMAIN"
 rm -f /etc/nginx/sites-enabled/default
 nginx -t && systemctl reload nginx
-echo "Nginx configured. HTTP serving $DOMAIN -> localhost:8501"
+echo "Nginx configured. Serving React SPA + FastAPI on $DOMAIN"
 
 # ── 7. Open firewall ports ────────────────────────────────────────────────────
 echo "[7/7] Configuring UFW firewall..."
@@ -111,5 +111,5 @@ echo "       --agree-tos -m $ADMIN_EMAIL"
 echo ""
 echo "  D) Verify:"
 echo "     docker compose ps"
-echo "     curl -s https://$DOMAIN/_stcore/health"
+echo "     curl -s https://$DOMAIN/health"
 echo "================================================================"

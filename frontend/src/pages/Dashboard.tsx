@@ -5,7 +5,7 @@ import { ConfigPanel } from '../components/ConfigPanel';
 import { StepIndicator } from '../components/StepIndicator';
 import { LiveLogStream } from '../components/LiveLogStream';
 import { CompanyCard } from '../components/CompanyCard';
-import type { ApiConfig } from '../types/api';
+import type { ScanPayload } from '../types/api';
 
 export default function Dashboard() {
   const { user, isAdmin, signOut } = useAuth();
@@ -15,7 +15,7 @@ export default function Dashboard() {
     startScan, reset,
   } = useScanStream();
 
-  function handleStartScan(config: Partial<ApiConfig>) {
+  function handleStartScan(config: ScanPayload) {
     startScan(config);
   }
 

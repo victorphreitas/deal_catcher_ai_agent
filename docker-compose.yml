@@ -1,19 +1,46 @@
 version: "3.9"
 
-# ── Deal Catcher AI Agent — Multi-Service Compose ───────────────────────────
+# ── Deal Catcher AI Agent — Docker Compose ───────────────────────────────────
 #
-# Default stack (Phase B — React + FastAPI):
-#   docker compose up -d
-#
-# With legacy Streamlit (Phase A parallel-run):
-#   docker compose --profile legacy up -d
+# Launch:  docker compose up -d
 #
 # Shared mounts — pre-create these files on the host before first run:
 #   touch cache_empresas.json search_state.json
-#   The ./data/ directory and ./auth.db will be created automatically on
-#   first container startup if they don't exist.
+#   The ./data/ directory will be created automatically on first startup.
+#
+# Required .env variables for this stack:
+#   DATABASE_URL=postgresql://dealcatcher:<password>@postgres:5432/dealcatcher
+#   POSTGRES_USER=dealcatcher
+#   POSTGRES_PASSWORD=<password>
+#   POSTGRES_DB=dealcatcher
 
 services:
+
+  # ── PostgreSQL 15 ──────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: deal-catcher-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dealcatcher}
+      # No default — docker compose will abort with a clear error if unset.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-dealcatcher}
+
+    ports:
+      # Loopback-only — only the backend container and host tooling (psql) need access.
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dealcatcher} -d ${POSTGRES_DB:-dealcatcher}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   # ── FastAPI backend ────────────────────────────────────────────────────────
   backend:
@@ -22,6 +49,10 @@ services:
       dockerfile: backend/Dockerfile
     container_name: deal-catcher-api
     restart: unless-stopped
+
+    depends_on:
+      postgres:
+        condition: service_healthy
 
     env_file: .env
 
@@ -34,7 +65,7 @@ services:
       - "127.0.0.1:8000:8000"
 
     volumes:
-      # auth.db, api_meta.json, credit_ledger.json, whitelist.json
+      # api_meta.json, credit_ledger.json, whitelist.json (auth now in PostgreSQL)
       - ./data:/app/data
 
       # Live config edits from PATCH /api/config survive container restarts
@@ -55,38 +86,7 @@ services:
       retries: 3
       start_period: 15s
 
+volumes:
+  postgres_data:
 
-  # ── Legacy Streamlit UI ────────────────────────────────────────────────────
-  # Kept alive during Phase A parallel-run period.
-  # Disabled by default — activate with:  docker compose --profile legacy up
-  deal-catcher:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: deal-catcher-streamlit
-    profiles: [legacy]
-    restart: unless-stopped
 
-    env_file: .env
-
-    environment:
-      - ADMIN_EMAIL=${ADMIN_EMAIL:-victorphrearies@gmail.com}
-
-    ports:
-      # Bind to loopback — the legacy Nginx block proxies 8501 externally
-      # when the legacy profile is active.
-      - "127.0.0.1:8501:8501"
-
-    volumes:
-      - ./data:/app/data
-      - ./auth.db:/app/auth.db
-      - ./.env:/app/.env
-      - ./cache_empresas.json:/app/cache_empresas.json
-      - ./search_state.json:/app/search_state.json
-
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 20s

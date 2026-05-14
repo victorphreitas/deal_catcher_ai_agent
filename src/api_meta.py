@@ -13,8 +13,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-_META_PATH    = Path("data/api_meta.json")
-_LEDGER_PATH  = Path("data/credit_ledger.json")
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+_META_PATH    = _PROJECT_ROOT / "data" / "api_meta.json"
+_LEDGER_PATH  = _PROJECT_ROOT / "data" / "credit_ledger.json"
 
 
 def read_meta() -> dict[str, Any]:
