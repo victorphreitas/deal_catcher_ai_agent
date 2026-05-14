@@ -69,6 +69,9 @@ class Settings(BaseSettings):
     send_email: bool = False
     email_to: str = ""
 
+    # ── PostgreSQL ───────────────────────────────────────────────────────────
+    database_url: str = ""  # postgresql://user:password@host:5432/dbname
+
     # ── JWT ───────────────────────────────────────────────────────────────────
     jwt_secret: str = ""   # auto-generated on first startup if blank
 

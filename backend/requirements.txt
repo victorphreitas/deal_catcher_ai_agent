@@ -7,3 +7,5 @@ uvicorn[standard]>=0.32.0
 pydantic-settings>=2.5.0
 python-multipart>=0.0.12    # required by FastAPI for form data (auth endpoints, Phase A.2)
 python-jose[cryptography]>=3.3.0  # JWT for Phase A.2 auth
+psycopg2-binary>=2.9        # PostgreSQL driver (binary wheel — no libpq-dev needed in Docker)
+pandas>=2.0                 # CSV parsing for North Data ETL pipeline

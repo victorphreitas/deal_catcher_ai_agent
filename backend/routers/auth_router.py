@@ -14,6 +14,7 @@ No bcrypt or SQLite logic lives here — all delegated to AuthService.
 from __future__ import annotations
 
 import os
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from jose import JWTError, jwt
@@ -74,10 +75,14 @@ def _user_response(user: UserRecord) -> UserResponse:
 
 
 def _make_jwt(user_id: int, email: str, session_token: str) -> str:
+    # exp matches the SQLite session TTL so revocation remains the SQLite layer's job.
+    # A shorter JWT TTL requires updating the refresh endpoint to decode with verify_exp=False.
     payload = {
         "sub": str(user_id),
         "email": email,
         "session_token": session_token,
+        "exp": int(datetime.now(timezone.utc).timestamp()) + SESSION_TTL_SECONDS,
+        "iat": int(datetime.now(timezone.utc).timestamp()),
     }
     return jwt.encode(payload, _jwt_secret(), algorithm=ALGORITHM)
 

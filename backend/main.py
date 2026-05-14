@@ -3,9 +3,6 @@ Deal Catcher AI Agent — FastAPI backend entry point.
 
 Run from the project root:
     uvicorn backend.main:app --reload --port 8000
-
-The Streamlit app (app.py) continues to run unchanged on port 8501.
-This server runs in parallel during Phase A of the migration.
 """
 from __future__ import annotations
 
@@ -45,6 +42,18 @@ async def lifespan(app: FastAPI):  # type: ignore[type-arg]
     # Give the EventBus a reference to the running loop so background tasks
     # can push events thread-safely via loop.call_soon_threadsafe().
     event_bus.set_loop(asyncio.get_running_loop())
+
+    # ── Database initialisation ───────────────────────────────────────────────
+    # Import here (not at module top) so load_dotenv() in config.py has already
+    # populated os.environ before database.py reads DATABASE_URL.
+    from backend.database import Base, engine
+    import backend.models  # noqa: F401 — registers all ORM models with Base
+    from src.auth_db import init_db as _init_auth_db
+
+    # Create auth tables (users, sessions, reset_tokens) — idempotent.
+    _init_auth_db()
+    # Create ORM tables (north_data_companies, …) — idempotent.
+    Base.metadata.create_all(bind=engine)
 
     yield
     # Shutdown: nothing to clean up at this phase.

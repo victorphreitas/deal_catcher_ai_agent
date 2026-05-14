@@ -9,16 +9,19 @@ Auth: both endpoints require a valid dc_api_token cookie (Phase A.2).
 """
 from __future__ import annotations
 
-from typing import Optional
+from typing import Literal, Optional
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+from backend.config import settings
 from backend.dependencies import get_current_user
 from backend.services.event_bus import event_bus
+from backend.services.north_data_search import run_north_data_search
 from backend.services.scan_runner import run_scan_task
+from src.api_meta import read_credit_ledger
 from src.auth_service import UserRecord
 
 router = APIRouter(tags=["scans"])
@@ -32,6 +35,10 @@ class ScanConfig(BaseModel):
     Useful for one-off scans with different batch size or keywords without
     permanently changing the persisted config.
     """
+    # ── Data source routing ───────────────────────────────────────────────────
+    data_source: Literal['open_register', 'north_data'] = 'open_register'
+
+    # ── Open Register fields ──────────────────────────────────────────────────
     search_batch_size: Optional[int] = Field(default=None, ge=1, le=100)
     target_keywords: Optional[str] = None
     max_net_income_eur: Optional[int] = Field(default=None, ge=0)
@@ -42,6 +49,13 @@ class ScanConfig(BaseModel):
     send_email: Optional[bool] = None
     email_to: Optional[str] = None
     page: Optional[int] = Field(default=None, ge=1)
+
+    # ── North Data filter fields ──────────────────────────────────────────────
+    nd_min_revenue: Optional[float] = Field(default=None, ge=0)
+    nd_max_revenue: Optional[float] = Field(default=None, ge=0)
+    nd_location_city: Optional[str] = None
+    nd_industry_segment: Optional[str] = None
+    nd_keyword_subject: Optional[str] = None
 
 
 class ScanCreatedResponse(BaseModel):
@@ -69,13 +83,28 @@ async def create_scan(
     The response also carries an X-Scan-ID header for clients that inspect headers
     before reading the body (e.g. Axios interceptors).
     """
+    config = config or ScanConfig()
+
+    # Credit check applies only to the Open Register pipeline (external API calls).
+    if config.data_source == 'open_register':
+        ledger = read_credit_ledger()
+        if ledger["total_credits"] > 0 and ledger["credits_remaining"] <= 0:
+            raise HTTPException(
+                status_code=status.HTTP_402_PAYMENT_REQUIRED,
+                detail="Credit plan exhausted. Ask the administrator to increase the credit limit.",
+            )
+
     scan_id = str(uuid4())
-    config_dict = config.model_dump(exclude_none=True) if config else {}
+    config_dict = config.model_dump(exclude_none=True)
 
     # Allocate the queue BEFORE scheduling the background task so the first
     # emit() from the task never finds a missing queue.
     event_bus.create(scan_id)
-    background_tasks.add_task(run_scan_task, scan_id, config_dict)
+
+    if config.data_source == 'north_data':
+        background_tasks.add_task(run_north_data_search, scan_id, config_dict, settings.admin_email)
+    else:
+        background_tasks.add_task(run_scan_task, scan_id, config_dict)
 
     return ScanCreatedResponse(
         scan_id=scan_id,

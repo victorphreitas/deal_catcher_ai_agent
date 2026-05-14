@@ -19,10 +19,13 @@ import json
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session
 
+from backend.database import get_db
 from backend.dependencies import get_current_user, require_admin
+from backend.services.etl_service import process_north_data_csv
 from src.api_meta import last_seen_age, rate_status, read_credit_ledger, read_meta
 from src.auth_service import UserRecord, read_whitelist, write_whitelist
 
@@ -80,6 +83,12 @@ class WhitelistResponse(BaseModel):
 
 class WhitelistUpdate(BaseModel):
     emails: list[str]
+
+
+class IngestionResult(BaseModel):
+    rows_ingested: int
+    rows_skipped: int
+    unmapped_columns: list[str]
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -225,3 +234,53 @@ async def put_whitelist(
     write_whitelist(body.emails)
     emails = read_whitelist()
     return WhitelistResponse(emails=emails, count=len(emails))
+
+
+@router.post(
+    "/admin/upload-north-data",
+    response_model=IngestionResult,
+    status_code=status.HTTP_200_OK,
+    summary="Ingest a North Data CSV into the company database",
+)
+async def upload_north_data(
+    file: UploadFile = File(..., description="North Data export CSV file"),
+    _admin: UserRecord = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> IngestionResult:
+    """
+    Accepts a North Data CSV upload and bulk-upserts rows into
+    north_data_companies via SHA-256 row_hash deduplication.
+
+    Re-uploading the same CSV is safe — existing rows are updated in-place.
+    Rows without a company Name are skipped and counted in rows_skipped.
+    """
+    if not file.filename or not file.filename.lower().endswith(".csv"):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Only .csv files are accepted.",
+        )
+
+    contents = await file.read()
+    if not contents:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="The uploaded file is empty.",
+        )
+
+    result = process_north_data_csv(
+        file_bytes=contents,
+        filename=file.filename,
+        db=db,
+    )
+
+    if result.error:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=result.error,
+        )
+
+    return IngestionResult(
+        rows_ingested=result.rows_ingested,
+        rows_skipped=result.rows_skipped,
+        unmapped_columns=result.unmapped_columns,
+    )

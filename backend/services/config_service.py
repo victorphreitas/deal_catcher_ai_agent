@@ -8,12 +8,15 @@ os.environ is always updated so the current process sees changes immediately.
 """
 from __future__ import annotations
 
+import logging
 import os
 import re
 from pathlib import Path
 from typing import Any
 
 from backend.config import ENV_PATH
+
+logger = logging.getLogger(__name__)
 
 
 def safe_set_key(env_path: str | Path, key: str, value: str) -> None:
@@ -40,11 +43,16 @@ def safe_set_key(env_path: str | Path, key: str, value: str) -> None:
             content = content.rstrip("\n") + f"\n{new_line}\n"
 
         path.write_text(content, encoding="utf-8")
-    except OSError:
+    except OSError as exc:
         # .env is read-only or a bind-mount with restricted permissions.
-        # os.environ was already updated above — the session will work correctly
-        # but the change won't survive a container restart.
-        pass
+        # os.environ was already updated — the session works now, but this
+        # value will NOT survive a container restart. For JWT_SECRET this
+        # means all cookies are invalidated on the next restart.
+        logger.critical(
+            "Failed to persist %s to %s: %s — value is in-memory only and "
+            "will be lost on restart.",
+            key, env_path, exc,
+        )
 
 
 def _bool_to_env(value: bool) -> str:
