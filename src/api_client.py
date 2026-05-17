@@ -302,7 +302,8 @@ def map_api_response_to_company_raw(company_id: str, api_response: dict[str, Any
 
     try:
         last_year_net_income = financials[-1].net_income if financials else None
-        # Contato e gestão
+
+        # ── Contact & management ──────────────────────────────────────────────
         addr = api_response.get("address") or {}
         address_formatted = (addr.get("formatted_value") or "").strip() if isinstance(addr, dict) else ""
         representation = api_response.get("representation") or []
@@ -325,6 +326,28 @@ def map_api_response_to_company_raw(company_id: str, api_response: dict[str, Any
         if not isinstance(social_media, dict):
             social_media = {}
         linkedin_url = (social_media.get("linkedin") or "").strip() or None
+
+        # ── Extended metadata ─────────────────────────────────────────────────
+        legal_form: Optional[str] = (api_response.get("legal_form") or "").strip() or None
+
+        active_raw = api_response.get("active")
+        active: Optional[bool] = bool(active_raw) if active_raw is not None else None
+
+        founded_year: Optional[int] = None
+        fd = api_response.get("foundation_date") or api_response.get("founded_year")
+        if fd is not None:
+            try:
+                founded_year = int(str(fd)[:4])
+                if not (1800 <= founded_year <= 2100):
+                    founded_year = None
+            except (ValueError, TypeError):
+                founded_year = None
+
+        status: Optional[str] = (api_response.get("status") or "").strip() or None
+
+        publications_raw = api_response.get("publications") or api_response.get("announcements") or []
+        publications: list[dict] = [p for p in publications_raw if isinstance(p, dict)]
+
         return CompanyRaw(
             company_id=str(company_id),
             name=name,
@@ -337,6 +360,11 @@ def map_api_response_to_company_raw(company_id: str, api_response: dict[str, Any
             email=email,
             website=website,
             linkedin_url=linkedin_url,
+            legal_form=legal_form,
+            active=active,
+            founded_year=founded_year,
+            status=status,
+            publications=publications,
         )
     except Exception:
         return None
@@ -379,28 +407,65 @@ class OpenRegisterClient:
         self,
         page: int = 1,
         per_page: Optional[int] = None,
+        filters: Optional[dict] = None,
     ) -> list[dict]:
         """
-        POST /v1/search/company com filtros (net_income <= 1M, active=true) e opcionalmente
-        query por TARGET_KEYWORDS (OR: uma chamada por keyword, resultados unificados por company_id).
-        per_page usa SEARCH_BATCH_SIZE do .env se não informado (padrão 10).
+        POST /v1/search/company with a dynamically composed filter array.
+
+        filters keys (all optional — omitting a key preserves the safe default):
+          or_company_status    "active" (default) | "liquidation" | "any"
+                               "active"      → {"field": "active", "value": "true"}
+                               "liquidation" → {"field": "active", "value": "false"}
+                               "any"         → status filter omitted entirely
+          or_distress_only     bool — if True, clamps net_income max to 0 (losses only);
+                               takes precedence over or_max_net_income_eur
+          or_max_net_income_eur int  — EUR income cap; overrides MAX_NET_INCOME_EUR env var
+                               when or_distress_only is False/absent
+          or_min_revenue       float — minimum annual revenue in EUR; appended as a
+                               revenue floor filter if provided
         """
         if per_page is None:
             per_page = _get_search_batch_size()
         keywords = _get_target_keywords()
-        # Dynamic net income threshold (EUR) → API expects cents as string
-        try:
-            max_net_income_eur = int((os.getenv("MAX_NET_INCOME_EUR", "1000000") or "1000000").strip() or "1000000")
-        except (ValueError, TypeError):
-            max_net_income_eur = 1_000_000
-        max_net_income_cents = str(max(0, max_net_income_eur) * 100)
-        base_filters = [
-            {"field": "net_income", "max": max_net_income_cents},
-            {"field": "active", "value": "true"},
-        ]
 
+        f: dict = filters or {}
+        base_filters: list[dict] = []
+
+        # ── Status filter ─────────────────────────────────────────────────────
+        # Default to "active" so existing callers that pass no filters retain
+        # the previous behaviour of only seeing registered-active companies.
+        status = f.get("or_company_status") or "active"
+        if status == "active":
+            base_filters.append({"field": "active", "value": "true"})
+        elif status == "liquidation":
+            base_filters.append({"field": "active", "value": "false"})
+        # status == "any" → omit the field; API returns both active and inactive
+
+        # ── Income / distress filter ──────────────────────────────────────────
+        if f.get("or_distress_only"):
+            # Strict losses: max net_income = 0 cents (≤ €0).
+            base_filters.append({"field": "net_income", "max": "0"})
+        else:
+            # Configurable cap: per-scan override → env var → safe default.
+            max_eur = f.get("or_max_net_income_eur")
+            if max_eur is None:
+                try:
+                    max_eur = int(
+                        (os.getenv("MAX_NET_INCOME_EUR", "1000000") or "1000000").strip()
+                        or "1000000"
+                    )
+                except (ValueError, TypeError):
+                    max_eur = 1_000_000
+            base_filters.append({"field": "net_income", "max": str(max(0, int(max_eur)) * 100)})
+
+        # ── Revenue floor filter ──────────────────────────────────────────────
+        min_rev = f.get("or_min_revenue")
+        if min_rev is not None:
+            base_filters.append({"field": "revenue", "min": str(max(0, int(min_rev)) * 100)})
+
+        # ── Execute search ────────────────────────────────────────────────────
         if not keywords:
-            payload = {
+            payload: dict = {
                 "filters": base_filters,
                 "pagination": {"page": page, "per_page": per_page},
             }

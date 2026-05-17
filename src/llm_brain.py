@@ -156,6 +156,70 @@ STRUKTUR (genau 4 Absätze):
 Verfasse nur den E-Mail-Körper (Anrede bis Grußzeile). Keine Platzhalter – nutze den echten Firmennamen {company_name}."""
 
 
+def _format_publications_for_prompt(publications: list[dict]) -> str:
+    """
+    Converts a publications list into a German-language prompt block.
+    Capped at 10 entries to avoid context-length issues.
+    Returns an empty string when the list is empty or contains no readable text.
+    """
+    if not publications:
+        return ""
+    lines: list[str] = [
+        "\n\nHandelsregister-Bekanntmachungen (Originaltext, unverändert, auf Deutsch):"
+    ]
+    for i, pub in enumerate(publications[:10], 1):
+        text = (
+            pub.get("text") or pub.get("content") or
+            pub.get("body") or pub.get("announcement") or ""
+        ).strip()
+        if not text:
+            continue
+        date = pub.get("date") or pub.get("published_at") or pub.get("publication_date") or ""
+        pub_type = pub.get("type") or pub.get("category") or ""
+        entry = f"{i}."
+        if date:
+            entry += f" [{date}]"
+        if pub_type:
+            entry += f" ({pub_type})"
+        entry += f" {text}"
+        lines.append(entry)
+    if len(lines) == 1:
+        return ""
+    lines.append(
+        "\nAnweisung: Übernimm den exakten deutschen Originalwortlaut aus den "
+        "obigen Bekanntmachungen in next_review_steps und data_gaps, "
+        "insbesondere Liquidations- oder Insolvenztexte."
+    )
+    return "\n".join(lines)
+
+
+def _build_or_json_strict_executive(executive_summary: str, publications: list[dict]) -> str:
+    """
+    Wraps the LLM-generated executive summary and raw publication entries into a
+    structured JSON string for the 'Energy Play' json_strict output format.
+    Strips None values; preserves German Umlauts.
+    """
+    pub_entries = [
+        {k: v for k, v in pub.items() if v is not None}
+        for pub in publications
+        if isinstance(pub, dict) and any(
+            pub.get(k) for k in ("text", "content", "body", "announcement")
+        )
+    ]
+    return json.dumps(
+        {
+            "executive_summary": executive_summary,
+            "publikationen": pub_entries,
+            "hinweis": (
+                "Originaltext Handelsregister — unverändert aus OpenRegister API. "
+                "Exakter Wortlaut für rechtliche und Due-Diligence-Zwecke."
+            ),
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
+
 def _outreach_address_note(address_formatted: str) -> str:
     if address_formatted and address_formatted.strip():
         return f"Adresse des Unternehmens (für regionale Bezüge): {address_formatted.strip()}"
@@ -319,16 +383,19 @@ class ReportGenerator:
         crisis_score: int,
         crisis_category: str,
         narrative: str,
+        publications_context: str = "",
     ) -> tuple[ExecutiveReport, str]:
         """
         Gera o relatório executivo em cascata:
         (se flag) Qwen → Gemini → OpenAI → mock.
         Retorna (relatório, provider) com provider em ("qwen", "gemini", "openai", "mock").
+        publications_context is appended verbatim to the narrative so the LLM
+        can cite exact German wording from Handelsregister announcements.
         """
         payload = {
             "crisis_score": crisis_score,
             "crisis_category": crisis_category,
-            "narrative": narrative,
+            "narrative": narrative + publications_context,
         }
 
         # 1) Open-Source (Qwen) — só se flag True
@@ -445,22 +512,38 @@ def analyze_company(
     outreach_draft_language: str = "de",
     management_names: Optional[list[str]] = None,
     is_profit_hidden: bool = False,
+    publications: Optional[list[dict]] = None,
+    output_format: str = "narrative",
 ) -> LLMScoreResult:
     """
     Gera o relatório executivo via ReportGenerator (roteamento em cascata)
     e retorna LLMScoreResult com score/categoria do Python e relatório do LLM.
     Se request_outreach_draft=True, gera também um rascunho de e-mail de Cold Outreach.
+
+    publications — raw Handelsregister announcement dicts from CompanyRaw.publications;
+                   injected into the LLM narrative so it can cite exact German wording.
+    output_format — "narrative" (default) or "json_strict"; when json_strict the
+                    executive_summary is replaced with a structured JSON string that
+                    embeds the LLM analysis alongside the verbatim publication texts.
     """
     if chain is None:
         chain = ReportGenerator()
     if not isinstance(chain, ReportGenerator):
         chain = ReportGenerator()
 
+    pubs: list[dict] = [p for p in (publications or []) if isinstance(p, dict)]
+    pub_context = _format_publications_for_prompt(pubs)
+
     report, provider = chain.generate_report(
         crisis_score=summary.crisis_score,
         crisis_category=summary.crisis_category,
         narrative=summary.narrative,
+        publications_context=pub_context,
     )
+
+    executive_summary = report.executive_summary
+    if output_format == "json_strict" and pubs:
+        executive_summary = _build_or_json_strict_executive(executive_summary, pubs)
 
     outreach_draft: Optional[str] = None
     if request_outreach_draft:
@@ -485,7 +568,7 @@ def analyze_company(
         company_name=summary.name,
         score=summary.crisis_score,
         category=summary.crisis_category,
-        executive_summary=report.executive_summary,
+        executive_summary=executive_summary,
         top_warning_signals=report.top_warning_signals,
         diagnosis_solvency=report.diagnosis_solvency,
         diagnosis_liquidity=report.diagnosis_liquidity,

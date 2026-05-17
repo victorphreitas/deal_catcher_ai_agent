@@ -6,7 +6,7 @@
  */
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import client from '../api/client';
-import type { ApiConfig, CreditStatus, DataSource, NorthDataFilters, ScanPayload } from '../types/api';
+import type { ApiConfig, CreditStatus, DataSource, NdOutputFormat, NorthDataFilters, OpenRegisterFilters, ScanPayload } from '../types/api';
 import type { ScanStatus } from '../hooks/useScanStream';
 
 interface Props {
@@ -26,12 +26,25 @@ const DEFAULTS: ApiConfig = {
   email_to: '',
 };
 
+const OR_DEFAULTS: OpenRegisterFilters = {
+  or_company_status: undefined,
+  or_distress_only: false,
+  or_min_revenue: undefined,
+  or_legal_form: '',
+  or_founded_before: undefined,
+};
+
 const ND_DEFAULTS: NorthDataFilters = {
   nd_min_revenue: undefined,
   nd_max_revenue: undefined,
   nd_location_city: '',
   nd_industry_segment: '',
   nd_keyword_subject: '',
+  nd_company_status: '',
+  nd_legal_form: '',
+  nd_founded_before: undefined,
+  nd_distress_only: false,
+  nd_output_format: 'narrative',
 };
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
@@ -40,6 +53,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
   const [config, setConfig]           = useState<ApiConfig>(DEFAULTS);
   const [dataSource, setDataSource]   = useState<DataSource>('open_register');
   const [ndFilters, setNdFilters]     = useState<NorthDataFilters>(ND_DEFAULTS);
+  const [orFilters, setOrFilters]     = useState<OpenRegisterFilters>(OR_DEFAULTS);
   const [loading, setLoading]         = useState(true);
   const [saveState, setSave]          = useState<SaveState>('idle');
   const [creditStatus, setCreditStatus] = useState<CreditStatus | null>(null);
@@ -64,6 +78,10 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
     setNdFilters(prev => ({ ...prev, [key]: value }));
   }
 
+  function setOr<K extends keyof OpenRegisterFilters>(key: K, value: OpenRegisterFilters[K]) {
+    setOrFilters(prev => ({ ...prev, [key]: value }));
+  }
+
   async function handleSave(e: FormEvent) {
     e.preventDefault();
     if (dataSource !== 'open_register') return;
@@ -83,12 +101,23 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
     const payload: ScanPayload = { data_source: dataSource };
     if (dataSource === 'open_register') {
       Object.assign(payload, config);
+      if (orFilters.or_company_status)           payload.or_company_status  = orFilters.or_company_status;
+      if (orFilters.or_distress_only)            payload.or_distress_only   = orFilters.or_distress_only;
+      if (orFilters.or_min_revenue != null)      payload.or_min_revenue     = orFilters.or_min_revenue;
+      if (orFilters.or_legal_form)               payload.or_legal_form      = orFilters.or_legal_form;
+      if (orFilters.or_founded_before != null)   payload.or_founded_before  = orFilters.or_founded_before;
     } else {
-      if (ndFilters.nd_min_revenue != null) payload.nd_min_revenue = ndFilters.nd_min_revenue;
-      if (ndFilters.nd_max_revenue != null) payload.nd_max_revenue = ndFilters.nd_max_revenue;
-      if (ndFilters.nd_location_city)       payload.nd_location_city = ndFilters.nd_location_city;
-      if (ndFilters.nd_industry_segment)    payload.nd_industry_segment = ndFilters.nd_industry_segment;
-      if (ndFilters.nd_keyword_subject)     payload.nd_keyword_subject = ndFilters.nd_keyword_subject;
+      if (ndFilters.nd_min_revenue != null)  payload.nd_min_revenue      = ndFilters.nd_min_revenue;
+      if (ndFilters.nd_max_revenue != null)  payload.nd_max_revenue      = ndFilters.nd_max_revenue;
+      if (ndFilters.nd_location_city)        payload.nd_location_city    = ndFilters.nd_location_city;
+      if (ndFilters.nd_industry_segment)     payload.nd_industry_segment = ndFilters.nd_industry_segment;
+      if (ndFilters.nd_keyword_subject)      payload.nd_keyword_subject  = ndFilters.nd_keyword_subject;
+      if (ndFilters.nd_company_status)       payload.nd_company_status   = ndFilters.nd_company_status;
+      if (ndFilters.nd_legal_form)           payload.nd_legal_form       = ndFilters.nd_legal_form;
+      if (ndFilters.nd_founded_before != null) payload.nd_founded_before = ndFilters.nd_founded_before;
+      if (ndFilters.nd_distress_only)          payload.nd_distress_only    = ndFilters.nd_distress_only;
+      // Always forward output format so the backend never has to guess the intent.
+      payload.nd_output_format = ndFilters.nd_output_format ?? 'narrative';
     }
     onStartScan(payload);
   }
@@ -245,6 +274,151 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
                 onChange={e => setNd('nd_keyword_subject', e.target.value)}
               />
             </Field>
+
+            <Field label="Company Status" hint="Filter by registry status">
+              <select
+                className="input"
+                value={ndFilters.nd_company_status ?? ''}
+                onChange={e => setNd('nd_company_status', e.target.value)}
+              >
+                <option value="">— Any status —</option>
+                <option value="active">Active</option>
+                <option value="liquidation">In Liquidation</option>
+                <option value="deleted">Dissolved / Deleted</option>
+                <option value="insolvent">Insolvent</option>
+              </select>
+            </Field>
+
+            <Field label="Legal Form" hint="Filter by registered legal structure">
+              <select
+                className="input"
+                value={ndFilters.nd_legal_form ?? ''}
+                onChange={e => setNd('nd_legal_form', e.target.value)}
+              >
+                <option value="">— Any form —</option>
+                <option value="GmbH">GmbH</option>
+                <option value="GmbH &amp; Co. KG">GmbH &amp; Co. KG</option>
+                <option value="AG">AG</option>
+                <option value="UG">UG (haftungsbeschränkt)</option>
+                <option value="KG">KG</option>
+                <option value="OHG">OHG</option>
+              </select>
+            </Field>
+
+            <Field label="Founded Before (Year)" hint="Only companies founded on or before this year">
+              <input
+                type="number"
+                className="input"
+                min={1800}
+                max={new Date().getFullYear()}
+                step={1}
+                placeholder={`e.g. ${new Date().getFullYear() - 5}`}
+                value={ndFilters.nd_founded_before ?? ''}
+                onChange={e =>
+                  setNd('nd_founded_before', e.target.value ? Number(e.target.value) : undefined)
+                }
+              />
+            </Field>
+
+            <Toggle
+              label="Distressed Only (Earnings ≤ 0)"
+              checked={ndFilters.nd_distress_only ?? false}
+              onChange={v => setNd('nd_distress_only', v)}
+            />
+          </Section>
+        )}
+
+        {/* ── Section 1c: Output Format / Play Type (north_data only) ─── */}
+        {dataSource === 'north_data' && (
+          <Section title="Output Format" icon="📋">
+            <div className="flex gap-2">
+              {([
+                ['narrative',   '📝 Narrative',   'Logistics Play — human-readable prose analysis'],
+                ['json_strict', '{ } JSON Strict', 'Energy Play — raw JSON with German text & resolution dates'],
+              ] as const).map(([val, label, title]) => (
+                <button
+                  key={val}
+                  type="button"
+                  title={title}
+                  onClick={() => setNd('nd_output_format', val as NdOutputFormat)}
+                  className={`flex-1 py-2 rounded-lg text-[10px] font-bold tracking-widest uppercase border transition-colors
+                    ${(ndFilters.nd_output_format ?? 'narrative') === val
+                      ? 'bg-brand/15 border-brand/40 text-brand'
+                      : 'bg-transparent border-brand/15 text-muted hover:border-brand/30'}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-[10px] text-footer leading-relaxed">
+              {(ndFilters.nd_output_format ?? 'narrative') === 'narrative'
+                ? 'Logistics Play — executive summary rendered as readable prose for rapid human review.'
+                : 'Energy Play — executive summary returned as raw JSON with Unternehmensgegenstand, Liquidationsdatum, and full financial schema.'}
+            </p>
+          </Section>
+        )}
+
+        {/* ── Section 1c: Open Register Company Filters ────────────────── */}
+        {dataSource === 'open_register' && (
+          <Section title="Company Filters" icon="🔍">
+            <Field label="Company Status" hint="Filter by registry registration status">
+              <select
+                className="input"
+                value={orFilters.or_company_status ?? ''}
+                onChange={e =>
+                  setOr('or_company_status', (e.target.value || undefined) as OpenRegisterFilters['or_company_status'])
+                }
+              >
+                <option value="">— Active (default) —</option>
+                <option value="active">Active</option>
+                <option value="liquidation">In Liquidation</option>
+                <option value="any">Any (no restriction)</option>
+              </select>
+            </Field>
+
+            <Field label="Legal Form" hint="Substring match, e.g. GmbH, AG, GmbH & Co. KG">
+              <input
+                type="text"
+                className="input"
+                placeholder="GmbH"
+                value={orFilters.or_legal_form ?? ''}
+                onChange={e => setOr('or_legal_form', e.target.value)}
+              />
+            </Field>
+
+            <Field label="Founded Before (Year)" hint="Exclude companies founded after this year">
+              <input
+                type="number"
+                className="input"
+                min={1800}
+                max={new Date().getFullYear()}
+                step={1}
+                placeholder={`e.g. ${new Date().getFullYear() - 5}`}
+                value={orFilters.or_founded_before ?? ''}
+                onChange={e =>
+                  setOr('or_founded_before', e.target.value ? Number(e.target.value) : undefined)
+                }
+              />
+            </Field>
+
+            <Field label="Min Revenue (EUR)" hint="Annual revenue floor forwarded to the API search filter">
+              <input
+                type="number"
+                className="input"
+                min={0} step={100_000}
+                placeholder="e.g. 500000"
+                value={orFilters.or_min_revenue ?? ''}
+                onChange={e =>
+                  setOr('or_min_revenue', e.target.value ? Number(e.target.value) : undefined)
+                }
+              />
+            </Field>
+
+            <Toggle
+              label="Distressed Only (Net Income ≤ 0)"
+              checked={orFilters.or_distress_only ?? false}
+              onChange={v => setOr('or_distress_only', v)}
+            />
           </Section>
         )}
 

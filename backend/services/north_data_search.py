@@ -15,6 +15,8 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
+import urllib.parse
 from datetime import datetime, timezone
 
 import resend
@@ -27,6 +29,134 @@ from backend.services.event_bus import event_bus
 logger = logging.getLogger(__name__)
 
 _MAX_RESULTS = 100   # cap per query — prevents accidental full-table dumps
+
+# ── Bundesland lookup: first 2 digits of German PLZ → Federal State ──────────
+# Heuristic — some border prefixes overlap; dominant state is used.
+_POSTAL_PREFIX_TO_BUNDESLAND: dict[str, str] = {
+    "01": "Sachsen",               "02": "Sachsen",
+    "03": "Brandenburg",           "04": "Sachsen",
+    "06": "Sachsen-Anhalt",        "07": "Thüringen",
+    "08": "Sachsen",               "09": "Sachsen",
+    "10": "Berlin",                "11": "Berlin",
+    "12": "Berlin",                "13": "Berlin",
+    "14": "Brandenburg",           "15": "Brandenburg",
+    "16": "Brandenburg",           "17": "Mecklenburg-Vorpommern",
+    "18": "Mecklenburg-Vorpommern","19": "Mecklenburg-Vorpommern",
+    "20": "Hamburg",               "21": "Hamburg",
+    "22": "Hamburg",               "23": "Schleswig-Holstein",
+    "24": "Schleswig-Holstein",    "25": "Schleswig-Holstein",
+    "26": "Niedersachsen",         "27": "Niedersachsen",
+    "28": "Bremen",                "29": "Niedersachsen",
+    "30": "Niedersachsen",         "31": "Niedersachsen",
+    "32": "Nordrhein-Westfalen",   "33": "Nordrhein-Westfalen",
+    "34": "Hessen",                "35": "Hessen",
+    "36": "Hessen",                "37": "Niedersachsen",
+    "38": "Niedersachsen",         "39": "Sachsen-Anhalt",
+    "40": "Nordrhein-Westfalen",   "41": "Nordrhein-Westfalen",
+    "42": "Nordrhein-Westfalen",   "44": "Nordrhein-Westfalen",
+    "45": "Nordrhein-Westfalen",   "46": "Nordrhein-Westfalen",
+    "47": "Nordrhein-Westfalen",   "48": "Nordrhein-Westfalen",
+    "49": "Niedersachsen",         "50": "Nordrhein-Westfalen",
+    "51": "Nordrhein-Westfalen",   "52": "Nordrhein-Westfalen",
+    "53": "Nordrhein-Westfalen",   "54": "Rheinland-Pfalz",
+    "55": "Rheinland-Pfalz",       "56": "Rheinland-Pfalz",
+    "57": "Nordrhein-Westfalen",   "58": "Nordrhein-Westfalen",
+    "59": "Nordrhein-Westfalen",   "60": "Hessen",
+    "61": "Hessen",                "63": "Hessen",
+    "64": "Hessen",                "65": "Hessen",
+    "66": "Saarland",              "67": "Rheinland-Pfalz",
+    "68": "Baden-Württemberg",     "69": "Baden-Württemberg",
+    "70": "Baden-Württemberg",     "71": "Baden-Württemberg",
+    "72": "Baden-Württemberg",     "73": "Baden-Württemberg",
+    "74": "Baden-Württemberg",     "75": "Baden-Württemberg",
+    "76": "Baden-Württemberg",     "77": "Baden-Württemberg",
+    "78": "Baden-Württemberg",     "79": "Baden-Württemberg",
+    "80": "Bayern",                "81": "Bayern",
+    "82": "Bayern",                "83": "Bayern",
+    "84": "Bayern",                "85": "Bayern",
+    "86": "Bayern",                "87": "Bayern",
+    "88": "Baden-Württemberg",     "89": "Bayern",
+    "90": "Bayern",                "91": "Bayern",
+    "92": "Bayern",                "93": "Bayern",
+    "94": "Bayern",                "95": "Bayern",
+    "96": "Bayern",                "97": "Bayern",
+    "98": "Thüringen",             "99": "Thüringen",
+}
+
+# Date formats North Data may export for last_financial_report_date (String column).
+_REPORT_DATE_FORMATS = ("%Y-%m-%d", "%d.%m.%Y", "%Y/%m/%d", "%d/%m/%Y")
+
+
+def _derive_bundesland(postal_code: str | None) -> str | None:
+    """Return the Bundesland for a German PLZ using a 2-digit prefix lookup."""
+    if not postal_code:
+        return None
+    return _POSTAL_PREFIX_TO_BUNDESLAND.get(str(postal_code).strip()[:2])
+
+
+def _parse_report_date(s: str) -> datetime | None:
+    """Try multiple date formats; fall back to Dec-31 of a bare year string."""
+    s = s.strip()
+    for fmt in _REPORT_DATE_FORMATS:
+        try:
+            return datetime.strptime(s, fmt)
+        except ValueError:
+            pass
+    # Year-only value (e.g. "2021") → assume Dec 31 — conservative worst case.
+    try:
+        year = int(s[:4])
+        if 1900 <= year <= 2100:
+            return datetime(year, 12, 31)
+    except (ValueError, IndexError):
+        pass
+    return None
+
+
+def _report_age_days(date_str: str | None) -> int | None:
+    """Return days elapsed since the last financial report, or None if unparseable."""
+    if not date_str:
+        return None
+    dt = _parse_report_date(date_str)
+    if dt is None:
+        return None
+    return (datetime.now() - dt).days
+
+
+def _build_registry_url(
+    register_type: str | None,
+    register_id: str | None,
+    register_court: str | None,
+) -> str | None:
+    """
+    Construct the handelsregister.de deep-link for a German company.
+
+    register_type column holds 'HRB', 'HRA', 'VR', 'GnR', etc.
+    register_id   column holds the bare number, but may include the type prefix
+                  (e.g. 'HRB 12345') when register_type is absent.
+    """
+    if not register_id:
+        return None
+
+    # Resolve register art — prefer dedicated column, else parse from register_id.
+    _TYPE_PATTERN = re.compile(r'^(HRB|HRA|VR|GNR|PR)\s*', re.IGNORECASE)
+    art = (register_type or "").strip().upper()
+    if not art:
+        m = _TYPE_PATTERN.match(register_id.strip())
+        art = m.group(1).upper() if m else ""
+
+    # Strip any embedded type prefix to isolate the pure registration number.
+    nummer = _TYPE_PATTERN.sub("", register_id.strip()).strip()
+    if not nummer:
+        return None
+
+    params: dict[str, str] = {}
+    if art:
+        params["registerArt"] = art
+    params["registerNummer"] = nummer
+    if register_court:
+        params["registerGericht"] = register_court.strip()
+
+    return "https://www.handelsregister.de/rp_web/search.xhtml?" + urllib.parse.urlencode(params)
 
 
 # ── Scalar helpers ────────────────────────────────────────────────────────────
@@ -76,6 +206,17 @@ def _infer_category(score: int) -> str:
 # ── Normalization helpers ─────────────────────────────────────────────────────
 
 def _signals(row: NorthDataCompany) -> list[str]:
+    # ── Missing Annual Report anomaly — always slot 0 when triggered ──────────
+    critical: list[str] = []
+    age_days = _report_age_days(row.last_financial_report_date)
+    if age_days is not None and age_days > 540:
+        years = age_days // 365
+        critical.append(
+            f"⚠ Anomaly: Missing or severely delayed annual report "
+            f"(>{years} yr, {age_days} days since last filing — last: {row.last_financial_report_date})"
+        )
+
+    # ── Standard financial distress signals (capped so total list stays ≤ 5) ──
     out: list[str] = []
     ni, ni1 = _f(row.earnings_eur_y0), _f(row.earnings_eur_y1)
     rv, rv1 = _f(row.revenue_eur_y0),  _f(row.revenue_eur_y1)
@@ -93,7 +234,9 @@ def _signals(row: NorthDataCompany) -> list[str]:
     if row.status and row.status.lower() in ("liquidation", "deleted", "insolvent", "insolvenz"):
         out.append(f"Adverse registry status: {row.status}")
 
-    return out[:5] if out else ["Financial data available — see ratio overview for full metrics"]
+    # Critical signals occupy the front; financial signals fill remaining slots up to 5.
+    combined = critical + out[: max(0, 5 - len(critical))]
+    return combined if combined else ["Financial data available — see ratio overview for full metrics"]
 
 
 def _diagnoses(row: NorthDataCompany) -> dict[str, str]:
@@ -156,9 +299,66 @@ def _ratio_overview(row: NorthDataCompany) -> str:
     return "\n".join(lines)
 
 
+# ── json_strict payload builder ───────────────────────────────────────────────
+
+def _executive_json_strict(
+    row: NorthDataCompany,
+    score: int,
+    category: str,
+    bundesland: str | None,
+) -> str:
+    """
+    Build the Energy-Play executive summary: a pretty-printed JSON string
+    containing raw German text fields, resolution/founding dates, and all
+    financial data as unformatted numbers for downstream processing.
+    """
+    payload: dict = {
+        # ── Corporate identity (German text preserved verbatim) ───────────
+        "unternehmensgegenstand": row.subject,           # exact German business purpose
+        "rechtsform":             row.legal_form,
+        "status":                 row.status,
+        # ── Dates (founding + resolution) ────────────────────────────────
+        "gruendungsjahr":         row.founded_year,
+        "gruendungsdatum":        row.founded_date,
+        "liquidationsdatum":      row.liquidation_date,  # resolution date
+        # ── Registry ─────────────────────────────────────────────────────
+        "handelsregisternummer":  row.register_id,
+        "registerart":            row.register_type,
+        "registergericht":        row.register_court,
+        # ── Location ─────────────────────────────────────────────────────
+        "ort":                    row.city,
+        "bundesland":             bundesland,
+        "postleitzahl":           row.postal_code,
+        # ── Sector ───────────────────────────────────────────────────────
+        "branchencode":           row.industry_code,
+        "branchensegment":        row.industry_segment,
+        # ── Financials Y0 (raw numbers — no EUR formatting) ───────────────
+        "finanzjahr":             row.financial_year_y0,
+        "umsatz_eur":             _f(row.revenue_eur_y0),
+        "ergebnis_eur":           _f(row.earnings_eur_y0),
+        "bilanzsumme_eur":        _f(row.total_assets_eur_y0),
+        "stammkapital_eur":       _f(row.base_capital_eur),
+        "mitarbeiter":            row.employee_number_y0,
+        # ── Prior year deltas ─────────────────────────────────────────────
+        "vorjahr_umsatz_eur":     _f(row.revenue_eur_y1),
+        "vorjahr_ergebnis_eur":   _f(row.earnings_eur_y1),
+        # ── Risk ─────────────────────────────────────────────────────────
+        "krisenscore":            score,
+        "risikoklasse":           category,
+        # ── Report metadata ───────────────────────────────────────────────
+        "letzter_jahresabschluss": row.last_financial_report_date,
+    }
+    # Strip keys whose value is None to keep the payload lean.
+    return json.dumps(
+        {k: v for k, v in payload.items() if v is not None},
+        ensure_ascii=False,
+        indent=2,
+    )
+
+
 # ── Row → CompanyResult dict ──────────────────────────────────────────────────
 
-def _normalize(row: NorthDataCompany, rank: int) -> dict:
+def _normalize(row: NorthDataCompany, rank: int, fmt: str = "narrative") -> dict:
     """
     Map a NorthDataCompany ORM row to the CompanyResult SSE payload shape.
     Every field that CompanyCard renders must be populated (even if empty string).
@@ -168,20 +368,30 @@ def _normalize(row: NorthDataCompany, rank: int) -> dict:
     score   = int(score_f) if score_f is not None else 0
     category = row.crisis_category or _infer_category(score)
 
+    # ── Bundesland — use CSV-sourced state column; derive from PLZ if absent ──
+    bundesland: str | None = row.state or _derive_bundesland(row.postal_code)
+
     addr_parts = [p for p in [
         row.street,
         " ".join(filter(None, [row.postal_code, row.city])),
+        bundesland,
     ] if p]
 
-    summary_parts: list[str] = []
-    if row.subject:
-        summary_parts.append(row.subject[:250].rstrip(".") + ".")
-    if row.industry_segment:
-        summary_parts.append(f"Sector: {row.industry_segment}.")
-    if row.city:
-        summary_parts.append(f"Location: {row.city}.")
-    if score > 0:
-        summary_parts.append(f"Crisis score: {score}/100 ({category}).")
+    # ── Executive summary — branch on output format ───────────────────────────
+    if fmt == "json_strict":
+        executive_summary = _executive_json_strict(row, score, category, bundesland)
+    else:
+        summary_parts: list[str] = []
+        if row.subject:
+            summary_parts.append(row.subject[:250].rstrip(".") + ".")
+        if row.industry_segment:
+            summary_parts.append(f"Sector: {row.industry_segment}.")
+        if row.city:
+            location_label = f"{row.city}, {bundesland}" if bundesland else row.city
+            summary_parts.append(f"Location: {location_label}.")
+        if score > 0:
+            summary_parts.append(f"Crisis score: {score}/100 ({category}).")
+        executive_summary = " ".join(summary_parts) or "Company profile from North Data registry."
 
     gaps = [
         g for cond, g in [
@@ -191,8 +401,14 @@ def _normalize(row: NorthDataCompany, rank: int) -> dict:
         ] if cond
     ]
 
+    # ── Registry URL — deep-link into handelsregister.de ─────────────────────
+    registry_url = _build_registry_url(row.register_type, row.register_id, row.register_court)
+
     next_steps: list[str] = []
-    if row.register_id and row.register_court:
+    if registry_url:
+        next_steps.append(f"Handelsregister: {registry_url}")
+    elif row.register_id and row.register_court:
+        # Fallback plain-text reference when URL cannot be constructed.
         next_steps.append(f"Unternehmensregister: {row.register_id} @ {row.register_court}")
     if not row.email and not row.website:
         next_steps.append("Research contacts via LinkedIn / Google")
@@ -208,7 +424,7 @@ def _normalize(row: NorthDataCompany, rank: int) -> dict:
         "score":   score,
         "category": category,
         "provider": "North Data DB",
-        "executive_summary": " ".join(summary_parts) or "Company profile from North Data registry.",
+        "executive_summary": executive_summary,
         "top_warning_signals": _signals(row),
         "diagnosis_solvency":              diag["solvency"],
         "diagnosis_liquidity":             diag["liquidity"],
@@ -327,6 +543,14 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
                 NorthDataCompany.subject.ilike(f"%{kw}%"),
                 NorthDataCompany.name.ilike(f"%{kw}%"),
             ))
+        if filters.get("nd_company_status"):
+            q = q.where(NorthDataCompany.status.ilike(f"%{filters['nd_company_status']}%"))
+        if filters.get("nd_legal_form"):
+            q = q.where(NorthDataCompany.legal_form.ilike(f"%{filters['nd_legal_form']}%"))
+        if filters.get("nd_founded_before") is not None:
+            q = q.where(NorthDataCompany.founded_year <= int(filters["nd_founded_before"]))
+        if filters.get("nd_distress_only"):
+            q = q.where(NorthDataCompany.earnings_eur_y0 <= 0)
 
         # Prefer rows with pre-computed crisis scores; surface most distressed earnings next
         q = q.order_by(
@@ -353,9 +577,10 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
             return
 
         # ── Stream results ────────────────────────────────────────────────
+        output_fmt = filters.get("nd_output_format") or "narrative"
         for rank, row in enumerate(rows, 1):
             try:
-                emit("company_analyzed", _normalize(row, rank))
+                emit("company_analyzed", _normalize(row, rank, output_fmt))
             except Exception as exc:
                 logger.warning("Normalization failed for row id=%s: %s", row.id, exc)
 

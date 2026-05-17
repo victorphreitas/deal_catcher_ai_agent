@@ -28,15 +28,30 @@ export type ApiConfigUpdate = Partial<ApiConfig>;
 
 export type DataSource = 'open_register' | 'north_data';
 
+export type NdOutputFormat = 'narrative' | 'json_strict';
+
 export interface NorthDataFilters {
   nd_min_revenue?: number;
   nd_max_revenue?: number;
   nd_location_city?: string;
   nd_industry_segment?: string;
   nd_keyword_subject?: string;
+  nd_company_status?: string;
+  nd_legal_form?: string;
+  nd_founded_before?: number;
+  nd_distress_only?: boolean;
+  nd_output_format?: NdOutputFormat;
 }
 
-export type ScanPayload = Partial<ApiConfig> & NorthDataFilters & {
+export interface OpenRegisterFilters {
+  or_company_status?: 'active' | 'liquidation' | 'any';
+  or_distress_only?: boolean;
+  or_min_revenue?: number;
+  or_legal_form?: string;
+  or_founded_before?: number;
+}
+
+export type ScanPayload = Partial<ApiConfig> & NorthDataFilters & OpenRegisterFilters & {
   data_source?: DataSource;
 };
 

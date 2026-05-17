@@ -50,6 +50,12 @@ class CompanyRaw(BaseModel):
     email: Optional[str] = Field(default=None, description="E-mail de contato")
     website: Optional[str] = Field(default=None, description="URL do site")
     linkedin_url: Optional[str] = Field(default=None, description="URL do LinkedIn (contact.social_media.linkedin)")
+    # Extended company metadata (populated by API mapper; absent in mock data)
+    legal_form: Optional[str] = None
+    active: Optional[bool] = None
+    founded_year: Optional[int] = None
+    status: Optional[str] = None
+    publications: list[dict] = Field(default_factory=list)
 
 
 def load_mock_companies(path: str | Path) -> list[CompanyRaw]:

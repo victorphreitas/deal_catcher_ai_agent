@@ -19,6 +19,7 @@ from typing import Callable
 from src.api_client import OpenRegisterClient, map_api_response_to_company_raw
 from src.calculator import compute_summary
 from src.llm_brain import analyze_company, _build_llm_chain
+from src.models import CompanyRaw
 from backend.services.event_bus import event_bus
 
 logger = logging.getLogger(__name__)
@@ -75,6 +76,43 @@ def _format_net_income_eur(value: float | None) -> str:
     return f"€ {sign}{whole.replace(',', '.')},{dec}"
 
 
+def _apply_post_scrape_filters(companies: list[CompanyRaw], config: dict) -> list[CompanyRaw]:
+    """
+    Post-scrape, pre-LLM filter gate for the Open Register pipeline.
+
+    Applied after financials are fetched but before compute_summary / LLM calls,
+    so credit-expensive API hits are not wasted on companies that would be
+    discarded anyway by the user's targeting criteria.
+
+    Rules (missing field → benefit of the doubt → company passes):
+      or_legal_form    — config value is matched as a case-insensitive substring
+                         of company.legal_form; e.g. "GmbH" matches "GmbH & Co. KG"
+      or_founded_before — companies with a known founded_year strictly greater
+                          than this value are dropped
+    """
+    legal_form_filter: str | None = (config.get("or_legal_form") or "").strip().lower() or None
+    founded_before: int | None = config.get("or_founded_before")
+
+    if legal_form_filter is None and founded_before is None:
+        return companies
+
+    passed: list[CompanyRaw] = []
+    for company in companies:
+        if legal_form_filter is not None:
+            lf = (getattr(company, "legal_form", None) or "").lower()
+            if lf and legal_form_filter not in lf:
+                continue
+
+        if founded_before is not None:
+            fy = getattr(company, "founded_year", None)
+            if fy is not None and fy > founded_before:
+                continue
+
+        passed.append(company)
+
+    return passed
+
+
 # ── Entry point ───────────────────────────────────────────────────────────────
 
 def run_scan_task(scan_id: str, config: dict) -> None:
@@ -98,6 +136,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
         # ── 2. Resolve config ─────────────────────────────────────────────────
         search_batch_size: int = config.get("search_batch_size") or _read_int_env("SEARCH_BATCH_SIZE", 10)
         search_batch_size = max(1, search_batch_size)
+        output_fmt: str = config.get("nd_output_format") or "narrative"
 
         kw_override: str | None = config.get("target_keywords")
         if kw_override is not None:
@@ -117,8 +156,14 @@ def run_scan_task(scan_id: str, config: dict) -> None:
         })
 
         # ── 3. Search ─────────────────────────────────────────────────────────
+        or_filters = {
+            "or_company_status":     config.get("or_company_status"),
+            "or_distress_only":      config.get("or_distress_only"),
+            "or_max_net_income_eur": config.get("max_net_income_eur"),
+            "or_min_revenue":        config.get("or_min_revenue"),
+        }
         search_results = client.search_target_companies(
-            page=current_page, per_page=search_batch_size
+            page=current_page, per_page=search_batch_size, filters=or_filters
         )
         emit("step", {
             "message": f"Found {len(search_results)} result(s) on page {current_page}.",
@@ -184,6 +229,30 @@ def run_scan_task(scan_id: str, config: dict) -> None:
             companies.append(raw)
 
         emit("step", {"message": f"{len(companies)} companies loaded with valid balance sheet."})
+
+        # ── 4b. Post-scrape filter gate ───────────────────────────────────────
+        pre_filter_count = len(companies)
+        companies = _apply_post_scrape_filters(companies, config)
+        dropped = pre_filter_count - len(companies)
+        if dropped > 0:
+            emit("step", {
+                "message": (
+                    f"Filter gate: {pre_filter_count} scraped → "
+                    f"{len(companies)} passed, {dropped} dropped "
+                    f"(legal_form / founded_before mismatch)."
+                ),
+                "scraped": pre_filter_count,
+                "passed": len(companies),
+                "dropped": dropped,
+            })
+
+        if not companies:
+            emit("done", {
+                "total": 0,
+                "page": current_page,
+                "message": "All companies were removed by post-scrape filters.",
+            })
+            return
 
         # ── 5. Crisis Score ───────────────────────────────────────────────────
         emit("step", {"message": "Computing Crisis Scores (deterministic, balance-sheet only)..."})
@@ -254,6 +323,9 @@ def run_scan_task(scan_id: str, config: dict) -> None:
             management_names = (
                 list(getattr(company, "management_names", None) or []) if company else []
             )
+            publications = (
+                list(getattr(company, "publications", None) or []) if company else []
+            )
 
             result = analyze_company(
                 summary,
@@ -262,6 +334,8 @@ def run_scan_task(scan_id: str, config: dict) -> None:
                 outreach_draft_language=outreach_language,
                 management_names=management_names,
                 is_profit_hidden=is_profit_hidden,
+                publications=publications,
+                output_format=output_fmt,
             )
             result.last_year_net_income_eur = ni
             result.is_profit_hidden = is_profit_hidden

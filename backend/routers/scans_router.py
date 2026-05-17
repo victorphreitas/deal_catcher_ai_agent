@@ -50,12 +50,24 @@ class ScanConfig(BaseModel):
     email_to: Optional[str] = None
     page: Optional[int] = Field(default=None, ge=1)
 
+    # ── Open Register API filter fields ──────────────────────────────────────
+    or_company_status: Optional[Literal['active', 'liquidation', 'any']] = None
+    or_distress_only: Optional[bool] = None
+    or_min_revenue: Optional[float] = Field(default=None, ge=0)
+    or_legal_form: Optional[str] = None
+    or_founded_before: Optional[int] = Field(default=None, ge=1800, le=2100)
+
     # ── North Data filter fields ──────────────────────────────────────────────
     nd_min_revenue: Optional[float] = Field(default=None, ge=0)
     nd_max_revenue: Optional[float] = Field(default=None, ge=0)
     nd_location_city: Optional[str] = None
     nd_industry_segment: Optional[str] = None
     nd_keyword_subject: Optional[str] = None
+    nd_company_status: Optional[str] = None
+    nd_legal_form: Optional[str] = None
+    nd_founded_before: Optional[int] = Field(default=None, ge=1800, le=2100)
+    nd_distress_only: Optional[bool] = None
+    nd_output_format: Optional[Literal['narrative', 'json_strict']] = None
 
 
 class ScanCreatedResponse(BaseModel):
