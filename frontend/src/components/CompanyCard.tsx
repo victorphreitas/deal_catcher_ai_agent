@@ -1,21 +1,43 @@
+/**
+ * CompanyCard — high-density deal row for the Dashboard results table.
+ *
+ * Collapsed: single row matching the Dashboard's DEAL_GRID column template.
+ * Expanded:  full-width inline panel with LLM analysis, diagnoses, outreach draft.
+ *
+ * Grid template (must match Dashboard.tsx DEAL_GRID):
+ *   grid-cols-[3rem_1fr_5.5rem_10rem_10rem_3rem]
+ */
 import { useState } from 'react';
 import type { CompanyResult } from '../types/api';
 
-function crisisStyle(category: string): string {
+// ── Helpers ──────────────────────────────────────────────────────────────────
+
+function scoreTextColor(score: number): string {
+  if (score >= 70) return 'text-crisis-acute';
+  if (score >= 50) return 'text-crisis-risk';
+  if (score >= 30) return 'text-crisis-strained';
+  return 'text-crisis-stable';
+}
+
+function scoreBadgeClass(category: string): string {
   const c = category.toLowerCase();
   if (c.includes('acute'))    return 'text-crisis-acute   bg-crisis-acute/10   border-crisis-acute/30';
   if (c.includes('risk'))     return 'text-crisis-risk    bg-crisis-risk/10    border-crisis-risk/30';
   if (c.includes('strained')) return 'text-crisis-strained bg-crisis-strained/10 border-crisis-strained/30';
-  return                              'text-crisis-stable  bg-crisis-stable/10  border-crisis-stable/30';
+  return                              'text-crisis-stable  bg-crisis-stable/10  border-crisis-stable/10';
 }
 
 const DIAGNOSES = [
-  { key: 'diagnosis_solvency',              label: 'Solvency / Equity' },
-  { key: 'diagnosis_liquidity',             label: 'Liquidity' },
-  { key: 'diagnosis_refinancing',           label: 'Refinancing Risk' },
-  { key: 'diagnosis_working_capital',       label: 'Working Capital' },
-  { key: 'diagnosis_balance_sheet_quality', label: 'Balance Sheet Quality' },
+  { key: 'diagnosis_solvency',              label: 'Solvency / Equity'      },
+  { key: 'diagnosis_liquidity',             label: 'Liquidity'              },
+  { key: 'diagnosis_refinancing',           label: 'Refinancing Risk'       },
+  { key: 'diagnosis_working_capital',       label: 'Working Capital'        },
+  { key: 'diagnosis_balance_sheet_quality', label: 'Balance Sheet Quality'  },
 ] as const;
+
+const GRID = 'grid grid-cols-[3rem_1fr_5.5rem_10rem_10rem_3rem]';
+
+// ── CompanyCard ──────────────────────────────────────────────────────────────
 
 interface Props {
   company: CompanyResult;
@@ -23,162 +45,245 @@ interface Props {
 
 export function CompanyCard({ company: c }: Props) {
   const [expanded, setExpanded] = useState(false);
-  const style = crisisStyle(c.category);
 
   return (
-    <div className="card p-5 animate-fade-in">
-      {/* ── Header ──────────────────────────────────────────────── */}
-      <div className="flex items-start gap-4 mb-4">
+    <div>
+      {/* ── Summary row ──────────────────────────────────────────────────── */}
+      <div
+        role="row"
+        onClick={() => setExpanded(v => !v)}
+        className={`${GRID} items-center border-b border-slate-800/70 cursor-pointer
+                    transition-colors duration-100
+                    ${expanded
+                      ? 'bg-slate-900/60'
+                      : 'hover:bg-slate-900/40'}`}
+      >
         {/* Rank */}
-        <span className="shrink-0 flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 border border-brand/20 text-xs font-bold text-brand">
-          #{c.rank}
-        </span>
-
-        {/* Name + ID */}
-        <div className="flex-1 min-w-0">
-          <h3 className="font-bold text-white leading-tight truncate">{c.name}</h3>
-          <p className="text-[10px] text-footer mt-0.5">{c.company_id}</p>
+        <div className="flex items-center justify-center h-12 text-[10px] font-mono font-bold text-slate-600">
+          {String(c.rank).padStart(2, '0')}
         </div>
 
-        {/* Score badge */}
-        <div className={`shrink-0 flex flex-col items-center rounded-lg border px-3 py-1.5 ${style}`}>
-          <span className="text-2xl font-extrabold leading-none tabular-nums">{c.score}</span>
-          <span className="text-[9px] font-bold tracking-widest uppercase mt-0.5 opacity-80">
+        {/* Company name + ID */}
+        <div className="py-2 pr-4 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="font-semibold text-[13px] text-slate-100 truncate leading-snug">
+              {c.name}
+            </span>
+            {c.has_outreach_draft && (
+              <span
+                className="shrink-0 h-1.5 w-1.5 rounded-full bg-brand"
+                title="Outreach draft ready"
+              />
+            )}
+          </div>
+          <span className="text-[10px] text-slate-600 font-mono">{c.company_id}</span>
+        </div>
+
+        {/* Crisis score */}
+        <div className="flex flex-col items-center justify-center py-2">
+          <span className={`text-xl font-extrabold tabular-nums leading-none ${scoreTextColor(c.score)}`}>
+            {c.score}
+          </span>
+          <div
+            className={`mt-1 h-0.5 rounded-full ${scoreTextColor(c.score)
+              .replace('text-', 'bg-').replace('/80', '').replace('/70', '')}`}
+            style={{ width: `${Math.max(12, Math.round(c.score / 100 * 32))}px`, opacity: 0.5 }}
+          />
+        </div>
+
+        {/* Category badge */}
+        <div className="py-2 pr-2">
+          <span className={`pill border ${scoreBadgeClass(c.category)}`}>
             {c.category}
           </span>
         </div>
+
+        {/* Net income */}
+        <div className="py-2 pr-4 text-right">
+          {c.is_profit_hidden ? (
+            <span className="text-[11px] text-slate-600 italic">Protected</span>
+          ) : (
+            <span
+              className={`text-[11px] font-mono tabular-nums ${
+                c.last_year_net_income_eur !== null && c.last_year_net_income_eur < 0
+                  ? 'text-crisis-acute/80'
+                  : 'text-slate-400'
+              }`}
+            >
+              {c.last_year_net_income_formatted}
+            </span>
+          )}
+        </div>
+
+        {/* Expand chevron */}
+        <div className="flex items-center justify-center">
+          <span className={`text-slate-600 text-sm transition-transform duration-200 ${expanded ? 'rotate-90' : ''}`}>
+            ›
+          </span>
+        </div>
       </div>
 
-      {/* ── Net income + provider ────────────────────────────────── */}
-      <div className="flex items-center gap-3 mb-4 flex-wrap">
-        {c.is_profit_hidden ? (
-          <span className="pill bg-crisis-strained/10 border border-crisis-strained/20 text-crisis-strained text-[9px]">
-            💰 Profit protected
-          </span>
-        ) : (
-          <span className="pill bg-brand/10 border border-brand/20 text-brand text-[9px]">
-            💰 {c.last_year_net_income_formatted}
-          </span>
-        )}
-        {c.has_outreach_draft && (
-          <span className="pill bg-brand/10 border border-brand/20 text-brand text-[9px]">
-            ✉ Outreach draft ready
-          </span>
-        )}
-        {c.provider && (
-          <span className="pill bg-surface border border-brand/10 text-footer text-[9px] capitalize">
-            LLM: {c.provider}
-          </span>
-        )}
-      </div>
-
-      {/* ── Executive summary ────────────────────────────────────── */}
-      {c.executive_summary && (
-        <div className="mb-4 rounded-lg border border-brand/10 bg-base/40 px-4 py-3">
-          <p className="text-xs text-white/80 leading-relaxed">{c.executive_summary}</p>
-        </div>
-      )}
-
-      {/* ── Warning signals ──────────────────────────────────────── */}
-      {c.top_warning_signals.length > 0 && (
-        <div className="mb-4">
-          <p className="mb-2 text-[10px] font-bold tracking-widest uppercase text-muted">
-            ⚠ Warning Signals
-          </p>
-          <ul className="space-y-1">
-            {c.top_warning_signals.map((sig, i) => (
-              <li key={i} className="flex items-start gap-2 text-xs text-white/70">
-                <span className="shrink-0 mt-0.5 text-crisis-strained">›</span>
-                {sig}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* ── Outreach draft ───────────────────────────────────────── */}
-      {c.outreach_draft && <OutreachDraft draft={c.outreach_draft} />}
-
-      {/* ── Expandable diagnoses ─────────────────────────────────── */}
-      <button
-        type="button"
-        onClick={() => setExpanded(v => !v)}
-        className="w-full flex items-center justify-between py-2 text-[10px] font-bold
-                   tracking-widest uppercase text-muted hover:text-brand transition-colors"
-      >
-        <span>Diagnoses</span>
-        <span className="text-base leading-none">{expanded ? '−' : '+'}</span>
-      </button>
-
+      {/* ── Expanded detail panel ─────────────────────────────────────────── */}
       {expanded && (
-        <div className="mt-2 space-y-3 animate-fade-in">
-          {DIAGNOSES.map(({ key, label }) => {
-            const text = c[key];
-            if (!text) return null;
-            return (
-              <div key={key}>
-                <p className="text-[9px] font-bold tracking-widest uppercase text-footer mb-0.5">
-                  {label}
-                </p>
-                <p className="text-xs text-white/70 leading-relaxed">{text}</p>
-              </div>
-            );
-          })}
-          {c.data_gaps && (
-            <div>
-              <p className="text-[9px] font-bold tracking-widest uppercase text-footer mb-0.5">
-                Data Gaps
-              </p>
-              <p className="text-xs text-white/70 leading-relaxed">{c.data_gaps}</p>
-            </div>
-          )}
-          {c.next_review_steps && (
-            <div>
-              <p className="text-[9px] font-bold tracking-widest uppercase text-footer mb-0.5">
-                Next Steps
-              </p>
-              <p className="text-xs text-white/70 leading-relaxed">{c.next_review_steps}</p>
-            </div>
-          )}
-          {c.ratio_overview && (
-            <div>
-              <p className="text-[9px] font-bold tracking-widest uppercase text-footer mb-0.5">
-                Ratio Overview (t, t-1, t-2)
-              </p>
-              <pre className="text-[10px] text-white/60 whitespace-pre-wrap font-mono leading-relaxed">
-                {c.ratio_overview}
-              </pre>
-            </div>
-          )}
-        </div>
-      )}
+        <div className="border-b border-slate-800 bg-slate-900/40 animate-fade-in">
+          <div className="grid grid-cols-2 gap-8 px-8 py-6">
 
-      {/* ── Contact footer ───────────────────────────────────────── */}
-      {(c.address_formatted || c.management_names.length > 0 || c.email || c.website) && (
-        <div className="mt-4 pt-4 border-t border-brand/10 grid grid-cols-2 gap-x-4 gap-y-1">
-          {c.management_names.length > 0 && (
-            <ContactRow icon="👤" label={c.management_names.join(', ')} />
-          )}
-          {c.address_formatted && (
-            <ContactRow icon="📍" label={c.address_formatted} />
-          )}
-          {c.email && (
-            <ContactRow
-              icon="✉"
-              label={c.email}
-              href={`mailto:${c.email}`}
-            />
-          )}
-          {c.website && (
-            <ContactRow
-              icon="🔗"
-              label={new URL(c.website.startsWith('http') ? c.website : `https://${c.website}`).hostname}
-              href={c.website.startsWith('http') ? c.website : `https://${c.website}`}
-            />
-          )}
+            {/* ── Left column ──────────────────────────────────────────── */}
+            <div className="space-y-5">
+
+              {/* LLM provider */}
+              {c.provider && (
+                <p className="text-[9px] text-slate-600 uppercase tracking-widest">
+                  Analysis by <span className="text-slate-500 capitalize">{c.provider}</span>
+                </p>
+              )}
+
+              {/* Executive summary */}
+              {c.executive_summary && (
+                <div>
+                  <SectionLabel>Executive Summary</SectionLabel>
+                  <p className="text-xs text-slate-300 leading-relaxed">{c.executive_summary}</p>
+                </div>
+              )}
+
+              {/* Warning signals */}
+              {c.top_warning_signals.length > 0 && (
+                <div>
+                  <SectionLabel>⚠ Warning Signals</SectionLabel>
+                  <ul className="space-y-1.5">
+                    {c.top_warning_signals.map((sig, i) => (
+                      <li key={i} className="flex items-start gap-2 text-[11px] text-slate-400 leading-snug">
+                        <span className="shrink-0 text-crisis-strained mt-px">›</span>
+                        {sig}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Next steps + data gaps */}
+              {(c.next_review_steps || c.data_gaps) && (
+                <div className="space-y-3">
+                  {c.next_review_steps && (
+                    <div>
+                      <SectionLabel>Next Review Steps</SectionLabel>
+                      <p className="text-[11px] text-slate-400 leading-relaxed">{c.next_review_steps}</p>
+                    </div>
+                  )}
+                  {c.data_gaps && (
+                    <div>
+                      <SectionLabel>Data Gaps</SectionLabel>
+                      <p className="text-[11px] text-slate-400 leading-relaxed">{c.data_gaps}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Contact block */}
+              {(c.management_names.length > 0 || c.email || c.website || c.address_formatted) && (
+                <div className="pt-4 border-t border-slate-800 grid grid-cols-2 gap-x-4 gap-y-1.5">
+                  {c.management_names.length > 0 && (
+                    <ContactItem icon="👤" label={c.management_names.join(', ')} span />
+                  )}
+                  {c.address_formatted && (
+                    <ContactItem icon="📍" label={c.address_formatted} span />
+                  )}
+                  {c.email && (
+                    <ContactItem icon="✉" label={c.email} href={`mailto:${c.email}`} />
+                  )}
+                  {c.website && (
+                    <ContactItem
+                      icon="🔗"
+                      label={(() => {
+                        try {
+                          return new URL(c.website.startsWith('http') ? c.website : `https://${c.website}`).hostname;
+                        } catch {
+                          return c.website;
+                        }
+                      })()}
+                      href={c.website.startsWith('http') ? c.website : `https://${c.website}`}
+                    />
+                  )}
+                  {c.linkedin_url && (
+                    <ContactItem icon="in" label="LinkedIn" href={c.linkedin_url} />
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* ── Right column ─────────────────────────────────────────── */}
+            <div className="space-y-5">
+
+              {/* Diagnoses */}
+              <div>
+                <SectionLabel>Diagnoses</SectionLabel>
+                <div className="space-y-3">
+                  {DIAGNOSES.map(({ key, label }) => {
+                    const text = c[key];
+                    if (!text) return null;
+                    return (
+                      <div key={key}>
+                        <p className="text-[9px] font-bold tracking-wide uppercase text-slate-600 mb-0.5">
+                          {label}
+                        </p>
+                        <p className="text-[11px] text-slate-400 leading-relaxed">{text}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Ratio overview */}
+              {c.ratio_overview && (
+                <div>
+                  <SectionLabel>Ratio Overview (t, t‑1, t‑2)</SectionLabel>
+                  <pre className="text-[10px] font-mono text-slate-500 whitespace-pre-wrap leading-relaxed
+                                  bg-slate-950/60 rounded px-3 py-2 border border-slate-800">
+                    {c.ratio_overview}
+                  </pre>
+                </div>
+              )}
+
+              {/* Outreach draft */}
+              {c.outreach_draft && <OutreachDraft draft={c.outreach_draft} />}
+            </div>
+          </div>
         </div>
       )}
     </div>
+  );
+}
+
+// ── Sub-components ────────────────────────────────────────────────────────────
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-[9px] font-bold tracking-widest uppercase text-slate-600 mb-2">
+      {children}
+    </p>
+  );
+}
+
+function ContactItem({
+  icon, label, href, span,
+}: {
+  icon: string; label: string; href?: string; span?: boolean;
+}) {
+  const cls = `flex items-start gap-1.5 text-[10px] leading-snug
+               ${span ? 'col-span-2' : ''}
+               ${href ? 'text-brand hover:text-brand-dark transition-colors' : 'text-slate-500'}`;
+  const content = (
+    <>
+      <span className="shrink-0 mt-px">{icon}</span>
+      <span className="truncate">{label}</span>
+    </>
+  );
+  return href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      {content}
+    </a>
+  ) : (
+    <span className={cls}>{content}</span>
   );
 }
 
@@ -194,29 +299,28 @@ function OutreachDraft({ draft }: { draft: string }) {
   }
 
   return (
-    <div className="mb-4 rounded-lg border border-brand/20 bg-brand/5">
+    <div className="rounded-md border border-brand/20 bg-brand/5">
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="w-full flex items-center justify-between px-4 py-2.5 text-[10px] font-bold
-                   tracking-widest uppercase text-brand hover:text-brand-dark transition-colors"
+        className="w-full flex items-center justify-between px-4 py-2.5
+                   text-[10px] font-semibold tracking-widest uppercase
+                   text-brand hover:text-brand/80 transition-colors"
       >
-        <span className="flex items-center gap-2">
-          <span>✉</span> Outreach Draft
-        </span>
-        <span className="text-base leading-none">{open ? '−' : '+'}</span>
+        <span className="flex items-center gap-2">✉ Outreach Draft</span>
+        <span className="text-xs opacity-60">{open ? '▲' : '▼'}</span>
       </button>
 
       {open && (
         <div className="px-4 pb-4 animate-fade-in">
-          <pre className="whitespace-pre-wrap font-mono text-[11px] text-white/80 leading-relaxed
-                          bg-base/60 rounded-lg border border-brand/10 p-3 max-h-72 overflow-y-auto">
+          <pre className="whitespace-pre-wrap font-mono text-[11px] text-slate-300 leading-relaxed
+                          bg-slate-950/70 rounded border border-slate-800 p-3 max-h-64 overflow-y-auto">
             {draft}
           </pre>
           <button
             type="button"
             onClick={handleCopy}
-            className="mt-2 rounded-lg border border-brand/20 px-3 py-1.5 text-[10px] font-semibold
+            className="mt-2 px-3 py-1.5 rounded border border-brand/25 text-[10px] font-semibold
                        text-brand hover:bg-brand/10 transition-colors"
           >
             {copied ? '✓ Copied' : 'Copy to clipboard'}
@@ -225,23 +329,4 @@ function OutreachDraft({ draft }: { draft: string }) {
       )}
     </div>
   );
-}
-
-function ContactRow({
-  icon, label, href,
-}: {
-  icon: string; label: string; href?: string;
-}) {
-  const content = (
-    <span className="flex items-start gap-1.5 text-[10px] text-footer leading-snug">
-      <span className="shrink-0">{icon}</span>
-      <span className="truncate">{label}</span>
-    </span>
-  );
-  return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer"
-       className="hover:text-brand transition-colors">
-      {content}
-    </a>
-  ) : content;
 }

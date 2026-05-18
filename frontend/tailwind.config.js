@@ -4,39 +4,46 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ── Brand ──────────────────────────────────────────────────────────
+        // ── Brand accent — Indigo (premium PE/FinTech) ─────────────────────
         brand: {
-          DEFAULT: '#00d4aa',
-          dark: '#009e7e',
+          DEFAULT: '#818cf8',   // indigo-400 — readable on slate-950 canvas
+          dark:    '#6366f1',   // indigo-500 — button backgrounds
         },
-        // ── Surfaces ───────────────────────────────────────────────────────
-        base: '#070b10',      // full-page background
-        surface: '#0c1219',   // card / panel surface
+        // ── Canvas hierarchy — slate spectrum ──────────────────────────────
+        base:    '#020617',   // slate-950  — page canvas
+        surface: '#0f172a',   // slate-900  — panels / sidebars
+        panel:   '#1e293b',   // slate-800  — elevated input surfaces
         // ── Text ───────────────────────────────────────────────────────────
-        muted: '#8895a7',
-        footer: '#4e5f72',
-        // ── Crisis score categories ────────────────────────────────────────
+        muted:   '#94a3b8',   // slate-400
+        footer:  '#64748b',   // slate-500
+        // ── Crisis scoring ─────────────────────────────────────────────────
         crisis: {
-          stable:   '#22c55e',   // 0–29   Stable
-          strained: '#f59e0b',   // 30–49  Strained
-          risk:     '#f97316',   // 50–69  At Risk
-          acute:    '#ef4444',   // 70–100 Acute Crisis
+          stable:   '#22c55e',   // green-500
+          strained: '#f59e0b',   // amber-500
+          risk:     '#f97316',   // orange-500
+          acute:    '#ef4444',   // red-500
         },
       },
       fontFamily: {
-        sans: ['Segoe UI', 'system-ui', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'Menlo', 'monospace'],
       },
       borderRadius: {
-        card: '12px',
+        card: '6px',
       },
       keyframes: {
         'fade-in': {
-          from: { opacity: '0', transform: 'translateY(8px)' },
+          from: { opacity: '0', transform: 'translateY(4px)' },
+          to:   { opacity: '1', transform: 'translateY(0)' },
+        },
+        'slide-down': {
+          from: { opacity: '0', transform: 'translateY(-8px)' },
           to:   { opacity: '1', transform: 'translateY(0)' },
         },
       },
       animation: {
-        'fade-in': 'fade-in 0.25s ease-out',
+        'fade-in':    'fade-in 0.18s ease-out',
+        'slide-down': 'slide-down 0.18s ease-out',
       },
     },
   },

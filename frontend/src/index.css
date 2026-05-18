@@ -11,59 +11,70 @@
   }
 
   body {
-    background-color: #070b10;
-    color: #fff;
-    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: #020617;
+    color: #f1f5f9;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
   }
 }
 
 @layer components {
-  /* Card with brand teal border */
+  /* ── Cards ─────────────────────────────────────────────────────────────── */
   .card {
-    @apply bg-surface rounded-card border border-brand/20;
+    @apply bg-surface rounded-card border border-slate-800;
   }
 
-  /* Pill badge used for branding and crisis categories */
+  /* ── Pill badge ────────────────────────────────────────────────────────── */
   .pill {
-    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-widest uppercase;
+    @apply inline-flex items-center gap-1 rounded px-1.5 py-0.5
+           text-[9px] font-bold tracking-wider uppercase;
   }
 
-  /* Gradient heading text — replicates the app.py hero style */
+  /* ── Gradient heading ──────────────────────────────────────────────────── */
   .gradient-text {
-    background: linear-gradient(130deg, #fff 30%, #00d4aa);
+    background: linear-gradient(135deg, #f1f5f9 40%, #818cf8);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Primary CTA button */
+  /* ── Primary CTA button ────────────────────────────────────────────────── */
   .btn-primary {
-    @apply w-full py-3 px-6 rounded-lg font-bold text-sm tracking-widest uppercase
-           bg-gradient-to-r from-brand to-brand-dark text-base
-           transition-opacity hover:opacity-90 focus:outline-none
+    @apply inline-flex items-center justify-center gap-2 rounded-md font-semibold
+           bg-brand-dark text-white border border-brand-dark/80
+           hover:bg-brand hover:border-brand transition-colors
+           focus:outline-none focus:ring-2 focus:ring-brand/40
            disabled:opacity-40 disabled:cursor-not-allowed;
   }
 
-  /* Text input */
+  /* ── Text input (full-size forms) ──────────────────────────────────────── */
   .input {
-    @apply w-full bg-base border border-brand/20 rounded-lg px-4 py-3
-           text-white placeholder-muted text-sm
-           focus:outline-none focus:border-brand/60
+    @apply w-full bg-panel border border-slate-700 rounded-md px-3 py-2
+           text-slate-100 placeholder-slate-500 text-sm
+           focus:outline-none focus:border-brand/60 focus:ring-1 focus:ring-brand/20
            transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
   }
 
-  /* Range slider */
+  /* ── Compact input for the advanced drawer ─────────────────────────────── */
+  .adv-input {
+    @apply w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5
+           text-xs text-slate-200 placeholder-slate-600
+           focus:outline-none focus:border-brand/50 focus:ring-1 focus:ring-brand/15
+           transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* ── Range slider ──────────────────────────────────────────────────────── */
   .slider {
-    @apply appearance-none h-1.5 rounded-full bg-brand/15 outline-none cursor-pointer;
+    @apply appearance-none h-1 w-full rounded-full bg-slate-700 outline-none cursor-pointer;
   }
   .slider::-webkit-slider-thumb {
-    @apply appearance-none h-4 w-4 rounded-full bg-brand border-2 border-base cursor-pointer;
+    @apply appearance-none h-3 w-3 rounded-full bg-brand cursor-pointer;
   }
   .slider::-moz-range-thumb {
-    @apply h-4 w-4 rounded-full bg-brand border-2 border-base cursor-pointer;
-    border: 2px solid #070b10;
+    @apply h-3 w-3 rounded-full bg-brand cursor-pointer;
+    border: none;
   }
   .slider:disabled {
     @apply opacity-30 cursor-not-allowed;
