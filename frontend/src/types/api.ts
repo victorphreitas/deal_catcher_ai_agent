@@ -58,6 +58,11 @@ export interface NorthDataFilters {
   nd_min_real_estate_eur?: number;     // tangible recovery asset floor
   nd_max_earnings_cagr_pct?: number;   // e.g. -5 = only companies declining ≥ 5%
   nd_min_revenue_cagr_pct?: number;    // e.g. -20 = at least −20% revenue CAGR
+  // Outreach — mirrors Open Register outreach parameters
+  nd_generate_outreach?: boolean;
+  nd_outreach_language?: 'de' | 'en';
+  nd_min_crisis_score_for_outreach?: number;
+  nd_max_outreach_drafts?: number;
 }
 
 export interface OpenRegisterFilters {

@@ -441,6 +441,7 @@ class ReportGenerator:
         address_formatted: str = "",
         score: int = 0,
         net_income_display: str = "",
+        distress_context: str = "",
     ) -> Optional[str]:
         """
         Gera um rascunho de e-mail de Cold Outreach (Senior M&A Partner, strategischer Austausch).
@@ -462,6 +463,8 @@ class ReportGenerator:
             ),
         }
         prompt = OUTREACH_USER.format(**payload)
+        if distress_context:
+            prompt += distress_context
         messages = [("system", OUTREACH_SYSTEM), ("human", prompt)]
 
         # Gemini

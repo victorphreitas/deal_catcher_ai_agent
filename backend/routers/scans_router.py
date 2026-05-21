@@ -93,6 +93,12 @@ class ScanConfig(BaseModel):
     nd_max_earnings_cagr_pct: Optional[float] = None   # e.g. -5 = only companies declining ≥5%
     nd_min_revenue_cagr_pct: Optional[float] = None    # e.g. -20 = at least -20% revenue CAGR
 
+    # ── North Data Outreach — mirrors the Open Register outreach parameters ────
+    nd_generate_outreach: Optional[bool] = None
+    nd_outreach_language: Optional[Literal['de', 'en']] = None
+    nd_min_crisis_score_for_outreach: Optional[int] = Field(default=None, ge=0, le=100)
+    nd_max_outreach_drafts: Optional[int] = Field(default=None, ge=0)
+
 
 class ScanCreatedResponse(BaseModel):
     scan_id: str

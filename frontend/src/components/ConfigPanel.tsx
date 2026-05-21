@@ -68,6 +68,11 @@ const ND_DEFAULTS: NorthDataFilters = {
   nd_min_real_estate_eur:  undefined,
   nd_max_earnings_cagr_pct: undefined,
   nd_min_revenue_cagr_pct:  undefined,
+  // Outreach
+  nd_generate_outreach:             false,
+  nd_outreach_language:             'de' as const,
+  nd_min_crisis_score_for_outreach: 50,
+  nd_max_outreach_drafts:           10,
 };
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
@@ -175,6 +180,11 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
       if (ndFilters.nd_min_real_estate_eur != null)   payload.nd_min_real_estate_eur   = ndFilters.nd_min_real_estate_eur;
       if (ndFilters.nd_max_earnings_cagr_pct != null) payload.nd_max_earnings_cagr_pct = ndFilters.nd_max_earnings_cagr_pct;
       if (ndFilters.nd_min_revenue_cagr_pct != null)  payload.nd_min_revenue_cagr_pct  = ndFilters.nd_min_revenue_cagr_pct;
+      // Outreach
+      if (ndFilters.nd_generate_outreach)                          payload.nd_generate_outreach             = ndFilters.nd_generate_outreach;
+      if (ndFilters.nd_outreach_language)                          payload.nd_outreach_language              = ndFilters.nd_outreach_language;
+      if (ndFilters.nd_min_crisis_score_for_outreach != null)      payload.nd_min_crisis_score_for_outreach = ndFilters.nd_min_crisis_score_for_outreach;
+      if (ndFilters.nd_max_outreach_drafts != null)                payload.nd_max_outreach_drafts           = ndFilters.nd_max_outreach_drafts;
       payload.nd_output_format = ndFilters.nd_output_format ?? 'narrative';
     }
     onStartScan(payload);
@@ -202,7 +212,8 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
               ndFilters.nd_min_employees != null || ndFilters.nd_max_employees != null ||
               ndFilters.nd_min_base_capital != null || ndFilters.nd_max_base_capital != null ||
               ndFilters.nd_max_equity_eur != null || ndFilters.nd_min_real_estate_eur != null ||
-              ndFilters.nd_max_earnings_cagr_pct != null || ndFilters.nd_min_revenue_cagr_pct != null);
+              ndFilters.nd_max_earnings_cagr_pct != null || ndFilters.nd_min_revenue_cagr_pct != null ||
+              ndFilters.nd_generate_outreach);
   }, [dataSource, orFilters, ndFilters]);
 
   if (loading) {
@@ -784,9 +795,10 @@ function NdAdvanced({
         />
       </DrawerCol>
 
-      {/* Col 5 — Output Format */}
-      <DrawerCol title="Output Format">
-        <div className="space-y-2">
+      {/* Col 5 — Output & Outreach */}
+      <DrawerCol title="Output &amp; Outreach">
+        {/* Format picker */}
+        <div className="space-y-1.5">
           {([
             ['narrative',   '📝 Narrative',   'Readable prose analysis per company'],
             ['json_strict', '{ } JSON Strict', 'Raw JSON with German text & resolution dates'],
@@ -807,6 +819,61 @@ function NdAdvanced({
               </div>
             </button>
           ))}
+        </div>
+
+        {/* Divider */}
+        <div className="border-t border-slate-800 pt-3 mt-1 space-y-3">
+          <p className="text-[9px] font-bold tracking-widest uppercase text-slate-600">
+            Cold Outreach
+          </p>
+
+          <AdvToggle
+            label="Generate Cold Outreach Drafts"
+            checked={ndFilters.nd_generate_outreach ?? false}
+            onChange={v => setNd('nd_generate_outreach', v)}
+          />
+
+          <AdvField label={`Min Crisis Score — ${ndFilters.nd_min_crisis_score_for_outreach ?? 50}`}>
+            <input
+              type="range" min={0} max={100} step={5}
+              value={ndFilters.nd_min_crisis_score_for_outreach ?? 50}
+              onChange={e => setNd('nd_min_crisis_score_for_outreach', Number(e.target.value))}
+              className="slider"
+              disabled={!ndFilters.nd_generate_outreach}
+            />
+            <div className="flex justify-between text-[9px] text-slate-600 mt-0.5">
+              <span>0</span><span>100</span>
+            </div>
+          </AdvField>
+
+          <AdvField label="Max Drafts">
+            <input
+              type="number" className="adv-input"
+              min={1} step={1}
+              value={ndFilters.nd_max_outreach_drafts ?? 10}
+              onChange={e => setNd('nd_max_outreach_drafts', Number(e.target.value))}
+              disabled={!ndFilters.nd_generate_outreach}
+            />
+          </AdvField>
+
+          <AdvField label="Draft Language">
+            <div className="flex gap-1">
+              {(['de', 'en'] as const).map(lang => (
+                <button
+                  key={lang} type="button"
+                  disabled={!ndFilters.nd_generate_outreach}
+                  onClick={() => setNd('nd_outreach_language', lang)}
+                  className={`flex-1 py-1 rounded text-[10px] font-semibold border uppercase
+                              transition-colors disabled:opacity-40
+                              ${(ndFilters.nd_outreach_language ?? 'de') === lang
+                                ? 'bg-brand/20 border-brand/40 text-brand'
+                                : 'bg-transparent border-slate-700 text-slate-500 hover:text-slate-300'}`}
+                >
+                  {lang === 'de' ? '🇩🇪 DE' : '🇬🇧 EN'}
+                </button>
+              ))}
+            </div>
+          </AdvField>
         </div>
       </DrawerCol>
     </div>

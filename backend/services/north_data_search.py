@@ -25,6 +25,7 @@ from sqlalchemy import func, or_, select
 from backend.database import SessionLocal
 from backend.models.north_data import NorthDataCompany
 from backend.services.event_bus import event_bus
+from src.llm_brain import ReportGenerator
 
 logger = logging.getLogger(__name__)
 
@@ -201,6 +202,53 @@ def _infer_category(score: int) -> str:
     if score >= 30:
         return "Strained"
     return "Stable"
+
+
+def _build_nd_distress_context(result: dict) -> str:
+    """
+    Build a German-language distress context block appended to the outreach prompt
+    so the LLM can explicitly reference §19 InsO, D/E ratio, CAGR, and asset
+    recovery values when personalising the cold-outreach email.
+    Returns an empty string when no distress metrics are available.
+    """
+    lines: list[str] = ["\n\nM&A-Distress-Kennzahlen (North Data — für Akquisitionsthese):"]
+
+    equity = result.get("equity_eur")
+    if equity is not None:
+        flag = " ⚠ §19 InsO: Insolvenzantragspflicht" if equity < 0 else ""
+        lines.append(f"  Eigenkapital: {_fmt(equity)}{flag}")
+
+    liab = result.get("liabilities_eur")
+    if liab is not None:
+        lines.append(f"  Verbindlichkeiten: {_fmt(liab)}")
+        if equity is not None and equity != 0:
+            lines.append(f"  Verschuldungsgrad (D/E): {liab / equity:.1f}×")
+
+    ecagr = result.get("earnings_cagr_pct")
+    if ecagr is not None:
+        lines.append(f"  Gewinn-CAGR: {ecagr:+.1f}%")
+
+    rcagr = result.get("revenue_cagr_pct")
+    if rcagr is not None:
+        lines.append(f"  Umsatz-CAGR: {rcagr:+.1f}%")
+
+    cash = result.get("cash_on_hand_eur")
+    if cash is not None:
+        lines.append(f"  Kassenbestand: {_fmt(cash)}")
+
+    re_val = result.get("real_estate_eur")
+    if re_val is not None:
+        lines.append(f"  Immobilienvermögen: {_fmt(re_val)}")
+
+    if len(lines) == 1:
+        return ""
+
+    lines.append(
+        "\nVerwende diese Kennzahlen, um die Akquisitionsthese im E-Mail zu begründen "
+        "(z. B. §19-InsO-Pflicht, Asset-Recovery-Potenzial, CAGR-Rückgang). "
+        "Bleibe dabei professionell und vertraulich."
+    )
+    return "\n".join(lines)
 
 
 # ── Three-pillar M&A distress scoring ────────────────────────────────────────
@@ -824,11 +872,60 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
             emit("done", {"total": 0})
             return
 
+        # ── Outreach configuration ────────────────────────────────────────
+        nd_generate_outreach      = bool(filters.get("nd_generate_outreach"))
+        nd_language               = str(filters.get("nd_outreach_language") or "de")
+        nd_min_score_for_outreach = int(filters.get("nd_min_crisis_score_for_outreach") or 0)
+        nd_max_drafts             = int(filters.get("nd_max_outreach_drafts") or 10)
+
+        # Initialise the LLM chain once per scan (lazy; skipped when outreach disabled).
+        outreach_chain: ReportGenerator | None = None
+        if nd_generate_outreach:
+            emit("step", {"message": "Initialising outreach LLM chain…"})
+            outreach_chain = ReportGenerator()
+
+        outreach_count = 0
+
         # ── Stream results ────────────────────────────────────────────────
         output_fmt = filters.get("nd_output_format") or "narrative"
         for rank, row in enumerate(rows, 1):
             try:
-                emit("company_analyzed", _normalize(row, rank, output_fmt))
+                result = _normalize(row, rank, output_fmt)
+
+                # ── Outreach draft (conditional) ──────────────────────────
+                if (
+                    outreach_chain is not None
+                    and outreach_count < nd_max_drafts
+                    and result["score"] >= nd_min_score_for_outreach
+                ):
+                    try:
+                        distress_ctx = _build_nd_distress_context(result)
+                        draft = outreach_chain.generate_outreach_draft(
+                            company_name=result["name"],
+                            management_names=result["management_names"],
+                            is_profit_hidden=result["is_profit_hidden"],
+                            language=nd_language,
+                            industry=row.industry_segment or "",
+                            address_formatted=result["address_formatted"],
+                            score=result["score"],
+                            net_income_display=result["last_year_net_income_formatted"],
+                            distress_context=distress_ctx,
+                        )
+                        if draft:
+                            result["has_outreach_draft"] = True
+                            result["outreach_draft"] = draft
+                            outreach_count += 1
+                            logger.info(
+                                "Outreach draft #%d generated for %s (score=%d)",
+                                outreach_count, row.name, result["score"],
+                            )
+                    except Exception as exc:
+                        logger.warning(
+                            "Outreach draft failed for row id=%s (%s): %s",
+                            row.id, row.name, exc,
+                        )
+
+                emit("company_analyzed", result)
             except Exception as exc:
                 logger.warning("Normalization failed for row id=%s: %s", row.id, exc)
 
