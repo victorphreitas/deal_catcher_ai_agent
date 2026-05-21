@@ -10,8 +10,8 @@ Endpoints:
   GET   /api/admin/infra         API provider meta + rate limits
   GET   /api/admin/credits       full credit ledger with computed fields
   PATCH /api/admin/credits       calibrate total_credits + manual_offset
-  GET   /api/admin/whitelist     list of authorized signup emails
-  PUT   /api/admin/whitelist     replace entire whitelist
+  GET   /api/admin/whitelist     list of authorized signup emails (DB-backed)
+  PUT   /api/admin/whitelist     replace entire whitelist (DB-backed)
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from backend.database import get_db
+from backend.database import engine as _db_engine, get_db
 from backend.dependencies import get_current_user, require_admin
 from backend.services.etl_service import process_north_data_csv
 from src.api_meta import last_seen_age, rate_status, read_credit_ledger, read_meta
@@ -213,7 +213,7 @@ async def patch_credits(
 async def get_whitelist(
     _admin: UserRecord = Depends(require_admin),
 ) -> WhitelistResponse:
-    emails = read_whitelist()
+    emails = read_whitelist(engine=_db_engine)
     return WhitelistResponse(emails=emails, count=len(emails))
 
 
@@ -231,8 +231,8 @@ async def put_whitelist(
     Replaces the entire whitelist.  write_whitelist() normalises to lowercase,
     deduplicates, and sorts before persisting — identical to the legacy form.
     """
-    write_whitelist(body.emails)
-    emails = read_whitelist()
+    write_whitelist(body.emails, engine=_db_engine, added_by=_admin.email)
+    emails = read_whitelist(engine=_db_engine)
     return WhitelistResponse(emails=emails, count=len(emails))
 
 

@@ -5,23 +5,23 @@ Exposes only the user-configurable scan parameters (those the Streamlit UI
 previously read from os.getenv() and wrote via safe_set_key()).  Secrets
 (API keys, RESEND_API_KEY, etc.) are never returned or accepted here.
 
-Auth note: these endpoints are currently open for Phase A.1 development.
-           Phase A.2 will add: user: UserRecord = Depends(get_current_user)
-           to every mutating endpoint.
+Auth: GET requires any authenticated user; PATCH requires admin.
 """
 from __future__ import annotations
 
 from typing import Annotated, Literal, Optional
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field, field_validator
 
+from backend.dependencies import get_current_user, require_admin
 from backend.services.config_service import (
     read_env_bool,
     read_env_int,
     read_env_str,
     write_config,
 )
+from src.auth_service import UserRecord
 
 router = APIRouter(tags=["config"])
 
@@ -133,11 +133,13 @@ def _read_current_config() -> ConfigResponse:
     response_model=ConfigResponse,
     summary="Read current scan configuration",
 )
-async def get_config() -> ConfigResponse:
+async def get_config(
+    _user: UserRecord = Depends(get_current_user),
+) -> ConfigResponse:
     """Return all user-configurable parameters as currently stored in .env.
 
-    Reads live from os.environ so values updated by PATCH or by a parallel
-    Streamlit session are immediately reflected.
+    Reads live from os.environ so values updated by PATCH are immediately
+    reflected without a server restart.
     """
     return _read_current_config()
 
@@ -148,14 +150,15 @@ async def get_config() -> ConfigResponse:
     summary="Update scan configuration",
     status_code=status.HTTP_200_OK,
 )
-async def patch_config(update: ConfigUpdate) -> ConfigResponse:
-    """Partially update scan configuration.
+async def patch_config(
+    update: ConfigUpdate,
+    _admin: UserRecord = Depends(require_admin),
+) -> ConfigResponse:
+    """Partially update scan configuration (admin only).
 
     Only fields explicitly provided in the request body are written to .env.
     Omitted fields are left unchanged.  Returns the full config after applying
     the update so the client does not need a second GET.
-
-    TODO (Phase A.2): add  user: UserRecord = Depends(get_current_user)
     """
     # Build a {ENV_KEY: python_value} dict of only the provided fields.
     provided: dict[str, object] = {

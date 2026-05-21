@@ -18,10 +18,11 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from jose import JWTError, jwt
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 
 from backend.config import settings
 from backend.dependencies import ALGORITHM, COOKIE_NAME, get_auth_service, get_current_user
+from backend.limiter import limiter
 from src.auth_service import SESSION_TTL_SECONDS, AuthService, UserRecord
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -32,12 +33,12 @@ _SECURE = settings.app_base_url.startswith("https://")
 # ── Pydantic schemas ──────────────────────────────────────────────────────────
 
 class SignUpRequest(BaseModel):
-    email: str
+    email: EmailStr
     password: str
 
 
 class SignInRequest(BaseModel):
-    email: str
+    email: EmailStr
     password: str
 
 
@@ -70,13 +71,12 @@ def _user_response(user: UserRecord) -> UserResponse:
     return UserResponse(
         id=user.id,
         email=user.email,
-        is_admin=user.email == settings.admin_email,
+        is_admin=user.is_admin,
     )
 
 
 def _make_jwt(user_id: int, email: str, session_token: str) -> str:
-    # exp matches the SQLite session TTL so revocation remains the SQLite layer's job.
-    # A shorter JWT TTL requires updating the refresh endpoint to decode with verify_exp=False.
+    # JWT exp mirrors the DB session TTL; revocation is authoritative at the DB layer.
     payload = {
         "sub": str(user_id),
         "email": email,
@@ -94,7 +94,7 @@ def _set_cookie(response: Response, token: str) -> None:
         httponly=True,
         secure=_SECURE,
         samesite="lax",
-        max_age=SESSION_TTL_SECONDS,   # mirrors SQLite session TTL (10 years)
+        max_age=SESSION_TTL_SECONDS,   # 30 days — extended on each /refresh call
     )
 
 
@@ -110,7 +110,9 @@ def _clear_cookie(response: Response) -> None:
     status_code=status.HTTP_201_CREATED,
     summary="Register a new account",
 )
+@limiter.limit("5/minute")
 async def signup(
+    request: Request,
     body: SignUpRequest,
     response: Response,
     auth: AuthService = Depends(get_auth_service),
@@ -135,7 +137,9 @@ async def signup(
     response_model=UserResponse,
     summary="Authenticate an existing account",
 )
+@limiter.limit("10/minute")
 async def signin(
+    request: Request,
     body: SignInRequest,
     response: Response,
     auth: AuthService = Depends(get_auth_service),
@@ -188,7 +192,7 @@ async def refresh(
     response: Response,
     user: UserRecord = Depends(get_current_user),
 ) -> UserResponse:
-    # get_current_user already validated JWT + SQLite session.
+    # get_current_user already validated JWT + DB session.
     # Re-decode to extract session_token without another DB round-trip.
     raw = request.cookies[COOKIE_NAME]
     payload = jwt.decode(raw, _jwt_secret(), algorithms=[ALGORITHM])

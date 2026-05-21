@@ -1,11 +1,13 @@
 """
 Authentication Database — Deal Catcher AI Agent
 PostgreSQL (via SQLAlchemy Core) · Table API, no ORM.
-Tables: users · sessions · reset_tokens
+Tables: users · sessions · reset_tokens · whitelisted_emails
 
-Engine is a module-level singleton — safe to import from multiple threads.
-The auth tables and the North Data ORM tables live in the same PostgreSQL
-database but are managed independently (Core vs ORM, shared connection pool).
+The auth tables and the North Data ORM tables share the same PostgreSQL
+database.  When running via the FastAPI server, init_db() accepts the shared
+ORM engine from backend/database.py so there is exactly one connection pool.
+The standalone get_engine() factory is retained for migration scripts and
+out-of-process tools that run without the FastAPI app.
 """
 from __future__ import annotations
 
@@ -50,10 +52,11 @@ users_table = Table(
     Column("email",         String(255),  unique=True, nullable=False, index=True),
     Column("password_hash", String(255),  nullable=False),
     Column("created_at",    Integer,      nullable=False),   # Unix timestamp
-    Column("is_active",     Boolean,      default=True, nullable=False),
+    Column("is_active",     Boolean,      default=True,  nullable=False),
+    Column("is_admin",      Boolean,      default=False, nullable=False),
 )
 
-# ── sessions (long-lived — ~10 years) ────────────────────────────────────────
+# ── sessions (long-lived — 30 days, sliding window via /auth/refresh) ────────
 sessions_table = Table(
     "sessions",
     metadata,
@@ -77,6 +80,16 @@ reset_tokens_table = Table(
     Column("used",       Boolean,     default=False, nullable=False),
 )
 
+# ── whitelisted_emails ────────────────────────────────────────────────────────
+whitelisted_emails_table = Table(
+    "whitelisted_emails",
+    metadata,
+    Column("id",       Integer,     primary_key=True, autoincrement=True),
+    Column("email",    String(255), unique=True, nullable=False, index=True),
+    Column("added_at", Integer,     nullable=False),   # Unix timestamp
+    Column("added_by", String(255), nullable=True),    # email of admin who added it
+)
+
 # ── Engine singleton ─────────────────────────────────────────────────────────
 _engine: Engine | None = None
 
@@ -95,13 +108,16 @@ def get_engine() -> Engine:
     return _engine
 
 
-def init_db() -> Engine:
+def init_db(engine: Engine | None = None) -> Engine:
     """
-    Create auth tables if they don't exist (idempotent via CREATE IF NOT EXISTS).
-    Safe to call on every app start — SQLAlchemy checks table existence first.
-    Returns the engine for use by AuthService.
+    Create auth tables if they don't exist (idempotent — checkfirst=True).
+    Safe to call on every app start.  Returns the engine for use by AuthService.
+
+    engine: pass the shared ORM engine from backend/database.py to avoid a
+            second connection pool.  If omitted, the internal singleton is used
+            (standalone scripts, tests, migrations).
     """
-    engine = get_engine()
-    metadata.create_all(engine)
-    logger.info("Auth tables initialised (PostgreSQL @ %s).", _DATABASE_URL.split("@")[-1])
-    return engine
+    resolved = engine if engine is not None else get_engine()
+    metadata.create_all(resolved)
+    logger.info("Auth tables initialised.")
+    return resolved

@@ -38,7 +38,9 @@ class Settings(BaseSettings):
     )
 
     # ── Admin ─────────────────────────────────────────────────────────────────
-    admin_email: str = "victorphreitas@gmail.com"
+    # validate_default=True ensures the validator fires even when ADMIN_EMAIL
+    # is absent from .env and the field would silently fall back to "".
+    admin_email: str = Field(default="", validate_default=True)
 
     # ── LLM providers ────────────────────────────────────────────────────────
     google_api_key: str = ""
@@ -77,6 +79,17 @@ class Settings(BaseSettings):
 
     # ── Application ──────────────────────────────────────────────────────────
     app_base_url: str = "https://agent.dealcatcherai.com"
+
+    @field_validator("admin_email")
+    @classmethod
+    def _require_admin_email(cls, v: str) -> str:
+        v = v.strip().lower()
+        if not v or "@" not in v:
+            raise ValueError(
+                "ADMIN_EMAIL must be set in .env and must be a valid email address.\n"
+                "Example: ADMIN_EMAIL=admin@yourdomain.com"
+            )
+        return v
 
     @field_validator("outreach_draft_language")
     @classmethod

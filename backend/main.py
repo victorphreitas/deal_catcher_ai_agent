@@ -10,7 +10,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
 
+from backend.limiter import limiter
 from backend.routers import admin_router, auth_router, config_router, scans_router
 
 
@@ -50,8 +54,9 @@ async def lifespan(app: FastAPI):  # type: ignore[type-arg]
     import backend.models  # noqa: F401 — registers all ORM models with Base
     from src.auth_db import init_db as _init_auth_db
 
-    # Create auth tables (users, sessions, reset_tokens) — idempotent.
-    _init_auth_db()
+    # Create auth tables (users, sessions, reset_tokens) using the shared engine
+    # so auth and North Data queries share a single connection pool.
+    _init_auth_db(engine=engine)
     # Create ORM tables (north_data_companies, …) — idempotent.
     Base.metadata.create_all(bind=engine)
 
@@ -75,6 +80,19 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
 )
 
+# ── Rate limiting ─────────────────────────────────────────────────────────────
+# app.state.limiter must be set before any request is processed.
+# The exception handler converts RateLimitExceeded → HTTP 429 JSON response.
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)  # type: ignore[arg-type]
+
+
+# ── Middleware stack ──────────────────────────────────────────────────────────
+# add_middleware() wraps in LIFO order — last call added = outermost layer.
+# Desired request flow: CORS → SlowAPI → route handlers.
+# SlowAPI is added first (inner); CORS is added second (outer) so that even
+# 429 responses carry the correct Access-Control-Allow-Origin header.
+app.add_middleware(SlowAPIMiddleware)
 
 # ── CORS ─────────────────────────────────────────────────────────────────────
 # Origins:
@@ -93,7 +111,7 @@ app.add_middleware(
     ],
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
-    allow_headers=["*"],
+    allow_headers=["Content-Type", "Authorization", "X-Scan-ID", "X-Requested-With"],
     expose_headers=["X-Scan-ID"],   # will be used by the SSE scan endpoint (Phase A.3)
 )
 

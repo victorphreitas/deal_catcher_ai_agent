@@ -1,9 +1,9 @@
 """
 FastAPI dependencies — shared across all routers.
 
-get_current_user: validates dc_api_token cookie (JWT + SQLite session check).
-require_admin:    requires user.email == settings.admin_email.
-get_auth_service: singleton AuthService backed by the project's auth.db.
+get_current_user: validates dc_api_token cookie (JWT + DB session check).
+require_admin:    requires user.is_admin == True (DB column, not env-var).
+get_auth_service: singleton AuthService using the shared ORM engine.
 """
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from fastapi import Depends, HTTPException, Request, status
 from jose import JWTError, jwt
 
 from backend.config import settings
+from backend.database import engine as _db_engine
 from src.auth_db import init_db
 from src.auth_service import AuthService, UserRecord
 
@@ -23,7 +24,8 @@ COOKIE_NAME = "dc_api_token"   # distinct from Streamlit's dc_session_token
 
 @lru_cache(maxsize=1)
 def _build_auth_service() -> AuthService:
-    return AuthService(engine=init_db())
+    # Pass the shared ORM engine so auth and North Data queries share one pool.
+    return AuthService(engine=init_db(engine=_db_engine))
 
 
 def get_auth_service() -> AuthService:
@@ -70,8 +72,8 @@ async def get_current_user(
 async def require_admin(
     user: UserRecord = Depends(get_current_user),
 ) -> UserRecord:
-    """Restrict endpoint to the admin email configured in settings."""
-    if user.email != settings.admin_email:
+    """Restrict endpoint to users with is_admin=True in the database."""
+    if not user.is_admin:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Admin access required.",

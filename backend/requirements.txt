@@ -9,3 +9,5 @@ python-multipart>=0.0.12    # required by FastAPI for form data (auth endpoints,
 python-jose[cryptography]>=3.3.0  # JWT for Phase A.2 auth
 psycopg2-binary>=2.9        # PostgreSQL driver (binary wheel — no libpq-dev needed in Docker)
 pandas>=2.0                 # CSV parsing for North Data ETL pipeline
+slowapi>=0.1.9              # rate limiting for auth endpoints
+email-validator>=2.1.0      # required by pydantic EmailStr on signup/signin schemas

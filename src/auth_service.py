@@ -1,17 +1,16 @@
 """
 Authentication Service — Deal Catcher AI Agent
 Handles: sign-up · sign-in · session validation · password recovery
-Security: bcrypt (rounds=12) · secrets.token_urlsafe · HMAC-safe comparison
+Security: bcrypt (rounds=12) · secrets.token_urlsafe · SHA-256 hashed reset tokens
 """
 from __future__ import annotations
 
-import json
+import hashlib
 import logging
 import os
 import secrets
 import time
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Optional
 
 import bcrypt
@@ -19,44 +18,66 @@ import resend
 from sqlalchemy import delete, insert, select, update
 from sqlalchemy.engine import Engine
 
-from .auth_db import init_db, reset_tokens_table, sessions_table, users_table
+from .auth_db import (
+    get_engine,
+    init_db,
+    reset_tokens_table,
+    sessions_table,
+    users_table,
+    whitelisted_emails_table,
+)
 
 logger = logging.getLogger(__name__)
 
+
 # ── Whitelist ─────────────────────────────────────────────────────────────────
-_WHITELIST_PATH = Path(__file__).resolve().parent.parent / "data" / "whitelist.json"
 
-
-def read_whitelist() -> list[str]:
+def read_whitelist(engine: Engine | None = None) -> list[str]:
     """
-    Return the list of authorized emails from data/whitelist.json.
-    All emails are normalized to lowercase. Returns [] if file is absent.
+    Return the list of authorized emails from the whitelisted_emails DB table.
+    All emails are normalized to lowercase. Returns [] on any error.
     """
-    if not _WHITELIST_PATH.exists():
-        return []
+    resolved = engine or get_engine()
     try:
-        data = json.loads(_WHITELIST_PATH.read_text(encoding="utf-8"))
-        if isinstance(data, list):
-            return [e.lower().strip() for e in data if isinstance(e, str) and e.strip()]
-        return []
-    except (json.JSONDecodeError, OSError):
+        with resolved.connect() as conn:
+            rows = conn.execute(
+                select(whitelisted_emails_table.c.email).order_by(
+                    whitelisted_emails_table.c.email
+                )
+            ).fetchall()
+        return [row[0].lower().strip() for row in rows]
+    except Exception as exc:
+        logger.error("read_whitelist DB error: %s", exc)
         return []
 
 
-def write_whitelist(emails: list[str]) -> None:
+def write_whitelist(
+    emails: list[str],
+    engine: Engine | None = None,
+    added_by: str = "admin",
+) -> None:
     """
-    Atomically write the whitelist to data/whitelist.json.
-    Normalizes to lowercase, deduplicates, and sorts.
+    Atomically replace the whitelist in the DB.
+    Normalizes to lowercase, deduplicates. Old rows are deleted before insert.
     """
     normalized = sorted({e.lower().strip() for e in emails if e.strip()})
-    _WHITELIST_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp = _WHITELIST_PATH.with_suffix(".tmp")
-    tmp.write_text(json.dumps(normalized, indent=2, ensure_ascii=False), encoding="utf-8")
-    tmp.replace(_WHITELIST_PATH)
+    resolved = engine or get_engine()
+    now = int(time.time())
+
+    with resolved.begin() as conn:
+        conn.execute(delete(whitelisted_emails_table))
+        if normalized:
+            conn.execute(
+                insert(whitelisted_emails_table),
+                [
+                    {"email": email, "added_at": now, "added_by": added_by}
+                    for email in normalized
+                ],
+            )
 
 
 # ── Constants ────────────────────────────────────────────────────────────────
-SESSION_TTL_SECONDS = 60 * 60 * 24 * 3650   # 10 years — "remember me forever"
+SESSION_TTL_SECONDS = 60 * 60 * 24 * 30     # 30 days — refresh on mount extends sliding window
 RESET_TTL_SECONDS   = 60 * 15               # 15 minutes
 BCRYPT_ROUNDS       = 12
 TOKEN_BYTES         = 64                     # 512-bit session token
@@ -68,6 +89,7 @@ class UserRecord:
     email: str
     created_at: int
     is_active: bool
+    is_admin: bool = False
 
 
 @dataclass
@@ -124,14 +146,11 @@ class AuthService:
         """
         email = email.lower().strip()
 
-        if not email or "@" not in email:
-            return False, "Please enter a valid email address.", None
-
-        if len(password) < 8:
-            return False, "Password must be at least 8 characters.", None
+        if len(password) < 12:
+            return False, "Password must be at least 12 characters.", None
 
         # ── Whitelist bouncer ─────────────────────────────────────────────────
-        whitelist = read_whitelist()
+        whitelist = read_whitelist(engine=self._engine)
         if whitelist and email not in whitelist:
             logger.warning("Blocked registration attempt from unlisted email: %s", email)
             return (
@@ -242,6 +261,7 @@ class AuthService:
             email=user["email"],
             created_at=user["created_at"],
             is_active=user["is_active"],
+            is_admin=user.get("is_admin", False),
         )
 
     def _revoke_session(self, token: str) -> None:
@@ -279,14 +299,15 @@ class AuthService:
                 )
             )
 
-        token = self._new_token()
+        raw_token = self._new_token()
+        token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
         now = self._now()
         expires_at = now + RESET_TTL_SECONDS
 
         with self._engine.begin() as conn:
             conn.execute(
                 insert(reset_tokens_table).values(
-                    token=token,
+                    token=token_hash,   # store hash — raw token only ever lives in the email
                     email=email,
                     created_at=now,
                     expires_at=expires_at,
@@ -294,7 +315,7 @@ class AuthService:
                 )
             )
 
-        self._send_reset_email(email, token)
+        self._send_reset_email(email, raw_token)   # send the raw token in the reset link
         logger.info("Password reset requested for: %s", email)
 
     def complete_password_reset(self, token: str, new_password: str) -> tuple[bool, str]:
@@ -302,12 +323,16 @@ class AuthService:
         Validate reset token and set new password.
         Token is single-use and expires in 15 minutes.
         """
-        if len(new_password) < 8:
-            return False, "Password must be at least 8 characters."
+        if len(new_password) < 12:
+            return False, "Password must be at least 12 characters."
+
+        # Hash the caller-supplied token before any DB interaction so the raw
+        # value is never compared directly to what's stored.
+        token_hash = hashlib.sha256(token.encode()).hexdigest()
 
         with self._engine.connect() as conn:
             row = conn.execute(
-                select(reset_tokens_table).where(reset_tokens_table.c.token == token)
+                select(reset_tokens_table).where(reset_tokens_table.c.token == token_hash)
             ).fetchone()
 
         if not row:
@@ -331,7 +356,7 @@ class AuthService:
             )
             conn.execute(
                 update(reset_tokens_table)
-                .where(reset_tokens_table.c.token == token)
+                .where(reset_tokens_table.c.token == token_hash)
                 .values(used=True)
             )
 
