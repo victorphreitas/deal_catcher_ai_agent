@@ -19,6 +19,18 @@ function scoreTextColor(score: number): string {
   return 'text-crisis-stable';
 }
 
+function fmtEur(val: number): string {
+  const abs = Math.abs(val);
+  const sign = val < 0 ? '−' : '';
+  if (abs >= 1_000_000) return `${sign}€${(abs / 1_000_000).toFixed(1)}M`;
+  if (abs >= 1_000)     return `${sign}€${(abs / 1_000).toFixed(0)}k`;
+  return `${sign}€${abs.toFixed(0)}`;
+}
+
+function fmtPct(val: number): string {
+  return `${val >= 0 ? '+' : ''}${val.toFixed(1)}%`;
+}
+
 function scoreBadgeClass(category: string): string {
   const c = category.toLowerCase();
   if (c.includes('acute'))    return 'text-crisis-acute   bg-crisis-acute/10   border-crisis-acute/30';
@@ -81,9 +93,12 @@ export function CompanyCard({ company: c }: Props) {
 
         {/* Crisis score */}
         <div className="flex flex-col items-center justify-center py-2">
-          <span className={`text-xl font-extrabold tabular-nums leading-none ${scoreTextColor(c.score)}`}>
-            {c.score}
-          </span>
+          <div className="flex items-baseline gap-px">
+            <span className={`text-xl font-extrabold tabular-nums leading-none ${scoreTextColor(c.score)}`}>
+              {c.score}
+            </span>
+            <span className="text-[9px] text-slate-600 font-mono">/100</span>
+          </div>
           <div
             className={`mt-1 h-0.5 rounded-full ${scoreTextColor(c.score)
               .replace('text-', 'bg-').replace('/80', '').replace('/70', '')}`}
@@ -126,6 +141,51 @@ export function CompanyCard({ company: c }: Props) {
       {/* ── Expanded detail panel ─────────────────────────────────────────── */}
       {expanded && (
         <div className="border-b border-slate-800 bg-slate-900/40 animate-fade-in">
+
+          {/* ── Distress Metrics Bar — shown when North Data distress columns present ── */}
+          {(c.equity_eur != null || c.earnings_cagr_pct != null ||
+            c.revenue_cagr_pct != null || c.real_estate_eur != null) && (
+            <div className="px-8 pt-5 pb-0">
+              <p className="text-[9px] font-bold tracking-widest uppercase text-slate-600 mb-2">
+                M&amp;A Distress Core
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+                <DistressMetric
+                  label="Equity"
+                  value={c.equity_eur != null ? fmtEur(c.equity_eur) : 'N/A'}
+                  negative={c.equity_eur != null && c.equity_eur < 0}
+                  badge={c.equity_eur != null && c.equity_eur < 0 ? '§19 InsO' : undefined}
+                />
+                <DistressMetric
+                  label="Liabilities"
+                  value={c.liabilities_eur != null ? fmtEur(c.liabilities_eur) : 'N/A'}
+                />
+                <DistressMetric
+                  label="Cash on Hand"
+                  value={c.cash_on_hand_eur != null ? fmtEur(c.cash_on_hand_eur) : 'N/A'}
+                  negative={c.cash_on_hand_eur != null && c.cash_on_hand_eur < 50_000}
+                />
+                <DistressMetric
+                  label="Earnings CAGR"
+                  value={c.earnings_cagr_pct != null ? fmtPct(c.earnings_cagr_pct) : 'N/A'}
+                  negative={c.earnings_cagr_pct != null && c.earnings_cagr_pct < -5}
+                  positive={c.earnings_cagr_pct != null && c.earnings_cagr_pct >= 0}
+                />
+                <DistressMetric
+                  label="Revenue CAGR"
+                  value={c.revenue_cagr_pct != null ? fmtPct(c.revenue_cagr_pct) : 'N/A'}
+                  negative={c.revenue_cagr_pct != null && c.revenue_cagr_pct < -5}
+                  positive={c.revenue_cagr_pct != null && c.revenue_cagr_pct >= 0}
+                />
+                <DistressMetric
+                  label="Real Estate"
+                  value={c.real_estate_eur != null ? fmtEur(c.real_estate_eur) : 'N/A'}
+                  positive={c.real_estate_eur != null && c.real_estate_eur > 0}
+                />
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-2 gap-8 px-8 py-6">
 
             {/* ── Left column ──────────────────────────────────────────── */}
@@ -236,7 +296,7 @@ export function CompanyCard({ company: c }: Props) {
               {/* Ratio overview */}
               {c.ratio_overview && (
                 <div>
-                  <SectionLabel>Ratio Overview (t, t‑1, t‑2)</SectionLabel>
+                  <SectionLabel>Ratio Overview</SectionLabel>
                   <pre className="text-[10px] font-mono text-slate-500 whitespace-pre-wrap leading-relaxed
                                   bg-slate-950/60 rounded px-3 py-2 border border-slate-800">
                     {c.ratio_overview}
@@ -261,6 +321,45 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
     <p className="text-[9px] font-bold tracking-widest uppercase text-slate-600 mb-2">
       {children}
     </p>
+  );
+}
+
+function DistressMetric({
+  label, value, negative, positive, badge,
+}: {
+  label: string;
+  value: string;
+  negative?: boolean;
+  positive?: boolean;
+  badge?: string;
+}) {
+  const valueColor = negative
+    ? 'text-crisis-acute'
+    : positive
+      ? 'text-crisis-stable'
+      : 'text-slate-300';
+
+  return (
+    <div className={`rounded border px-3 py-2 ${
+      negative
+        ? 'border-crisis-acute/30 bg-crisis-acute/5'
+        : positive
+          ? 'border-crisis-stable/20 bg-crisis-stable/5'
+          : 'border-slate-800 bg-slate-950/40'
+    }`}>
+      <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-600 mb-0.5">{label}</p>
+      <div className="flex items-center gap-1.5">
+        <span className={`text-[13px] font-bold font-mono tabular-nums leading-none ${valueColor}`}>
+          {value}
+        </span>
+        {badge && (
+          <span className="text-[8px] font-bold tracking-wide uppercase px-1 py-0.5 rounded
+                           bg-crisis-acute/20 text-crisis-acute border border-crisis-acute/30">
+            {badge}
+          </span>
+        )}
+      </div>
+    </div>
   );
 }
 

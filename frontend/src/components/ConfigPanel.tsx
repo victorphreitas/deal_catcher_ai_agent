@@ -44,16 +44,30 @@ const OR_DEFAULTS: OpenRegisterFilters = {
 };
 
 const ND_DEFAULTS: NorthDataFilters = {
-  nd_min_revenue:     undefined,
-  nd_max_revenue:     undefined,
-  nd_location_city:   '',
-  nd_industry_segment:'',
-  nd_keyword_subject: '',
-  nd_company_status:  '',
-  nd_legal_form:      '',
-  nd_founded_before:  undefined,
-  nd_distress_only:   false,
-  nd_output_format:   'narrative',
+  nd_min_revenue:      undefined,
+  nd_max_revenue:      undefined,
+  nd_min_earnings:     undefined,
+  nd_max_earnings:     undefined,
+  nd_location_city:    '',
+  nd_industry_segment: '',
+  nd_industry_prefix:  '',
+  nd_keyword_subject:  '',
+  nd_company_status:   '',
+  nd_legal_form:       '',
+  nd_founded_before:   undefined,
+  nd_distress_only:    false,
+  nd_output_format:    'narrative',
+  nd_min_total_assets: undefined,
+  nd_max_total_assets: undefined,
+  nd_min_employees:    undefined,
+  nd_max_employees:    undefined,
+  nd_min_base_capital: undefined,
+  nd_max_base_capital: undefined,
+  // Distress Core
+  nd_max_equity_eur:       undefined,
+  nd_min_real_estate_eur:  undefined,
+  nd_max_earnings_cagr_pct: undefined,
+  nd_min_revenue_cagr_pct:  undefined,
 };
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
@@ -138,15 +152,29 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
       if (orFilters.or_legal_form)              payload.or_legal_form      = orFilters.or_legal_form;
       if (orFilters.or_founded_before != null)  payload.or_founded_before  = orFilters.or_founded_before;
     } else {
-      if (ndFilters.nd_min_revenue != null)     payload.nd_min_revenue      = ndFilters.nd_min_revenue;
-      if (ndFilters.nd_max_revenue != null)     payload.nd_max_revenue      = ndFilters.nd_max_revenue;
-      if (ndFilters.nd_location_city)           payload.nd_location_city    = ndFilters.nd_location_city;
-      if (ndFilters.nd_industry_segment)        payload.nd_industry_segment = ndFilters.nd_industry_segment;
-      if (ndFilters.nd_keyword_subject)         payload.nd_keyword_subject  = ndFilters.nd_keyword_subject;
-      if (ndFilters.nd_company_status)          payload.nd_company_status   = ndFilters.nd_company_status;
-      if (ndFilters.nd_legal_form)              payload.nd_legal_form       = ndFilters.nd_legal_form;
-      if (ndFilters.nd_founded_before != null)  payload.nd_founded_before   = ndFilters.nd_founded_before;
-      if (ndFilters.nd_distress_only)           payload.nd_distress_only    = ndFilters.nd_distress_only;
+      if (ndFilters.nd_min_revenue != null)      payload.nd_min_revenue      = ndFilters.nd_min_revenue;
+      if (ndFilters.nd_max_revenue != null)      payload.nd_max_revenue      = ndFilters.nd_max_revenue;
+      if (ndFilters.nd_min_earnings != null)     payload.nd_min_earnings     = ndFilters.nd_min_earnings;
+      if (ndFilters.nd_max_earnings != null)     payload.nd_max_earnings     = ndFilters.nd_max_earnings;
+      if (ndFilters.nd_location_city)            payload.nd_location_city    = ndFilters.nd_location_city;
+      if (ndFilters.nd_industry_segment)         payload.nd_industry_segment = ndFilters.nd_industry_segment;
+      if (ndFilters.nd_industry_prefix)          payload.nd_industry_prefix  = ndFilters.nd_industry_prefix;
+      if (ndFilters.nd_keyword_subject)          payload.nd_keyword_subject  = ndFilters.nd_keyword_subject;
+      if (ndFilters.nd_company_status)           payload.nd_company_status   = ndFilters.nd_company_status;
+      if (ndFilters.nd_legal_form)               payload.nd_legal_form       = ndFilters.nd_legal_form;
+      if (ndFilters.nd_founded_before != null)   payload.nd_founded_before   = ndFilters.nd_founded_before;
+      if (ndFilters.nd_distress_only)            payload.nd_distress_only    = ndFilters.nd_distress_only;
+      if (ndFilters.nd_min_total_assets != null) payload.nd_min_total_assets = ndFilters.nd_min_total_assets;
+      if (ndFilters.nd_max_total_assets != null) payload.nd_max_total_assets = ndFilters.nd_max_total_assets;
+      if (ndFilters.nd_min_employees != null)    payload.nd_min_employees    = ndFilters.nd_min_employees;
+      if (ndFilters.nd_max_employees != null)    payload.nd_max_employees    = ndFilters.nd_max_employees;
+      if (ndFilters.nd_min_base_capital != null) payload.nd_min_base_capital = ndFilters.nd_min_base_capital;
+      if (ndFilters.nd_max_base_capital != null) payload.nd_max_base_capital = ndFilters.nd_max_base_capital;
+      // Distress Core — Golden Metrics
+      if (ndFilters.nd_max_equity_eur != null)        payload.nd_max_equity_eur        = ndFilters.nd_max_equity_eur;
+      if (ndFilters.nd_min_real_estate_eur != null)   payload.nd_min_real_estate_eur   = ndFilters.nd_min_real_estate_eur;
+      if (ndFilters.nd_max_earnings_cagr_pct != null) payload.nd_max_earnings_cagr_pct = ndFilters.nd_max_earnings_cagr_pct;
+      if (ndFilters.nd_min_revenue_cagr_pct != null)  payload.nd_min_revenue_cagr_pct  = ndFilters.nd_min_revenue_cagr_pct;
       payload.nd_output_format = ndFilters.nd_output_format ?? 'narrative';
     }
     onStartScan(payload);
@@ -165,9 +193,16 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
                 orFilters.or_founded_before != null);
     }
     return !!(ndFilters.nd_min_revenue != null || ndFilters.nd_max_revenue != null ||
+              ndFilters.nd_min_earnings != null || ndFilters.nd_max_earnings != null ||
               ndFilters.nd_location_city || ndFilters.nd_industry_segment ||
-              ndFilters.nd_company_status || ndFilters.nd_legal_form ||
-              ndFilters.nd_founded_before != null || ndFilters.nd_distress_only);
+              ndFilters.nd_industry_prefix || ndFilters.nd_company_status ||
+              ndFilters.nd_legal_form || ndFilters.nd_founded_before != null ||
+              ndFilters.nd_distress_only ||
+              ndFilters.nd_min_total_assets != null || ndFilters.nd_max_total_assets != null ||
+              ndFilters.nd_min_employees != null || ndFilters.nd_max_employees != null ||
+              ndFilters.nd_min_base_capital != null || ndFilters.nd_max_base_capital != null ||
+              ndFilters.nd_max_equity_eur != null || ndFilters.nd_min_real_estate_eur != null ||
+              ndFilters.nd_max_earnings_cagr_pct != null || ndFilters.nd_min_revenue_cagr_pct != null);
   }, [dataSource, orFilters, ndFilters]);
 
   if (loading) {
@@ -511,17 +546,16 @@ function NdAdvanced({
   setNd: <K extends keyof NorthDataFilters>(k: K, v: NorthDataFilters[K]) => void;
 }) {
   return (
-    <div className="grid grid-cols-4 gap-px bg-slate-800">
-      {/* Col 1 — Revenue */}
-      <DrawerCol title="Revenue">
+    <div className="grid grid-cols-5 gap-px bg-slate-800">
+
+      {/* Col 1 — Revenue, Earnings & Equity */}
+      <DrawerCol title="Revenue, Earnings &amp; Equity">
         <AdvField label="Min Revenue (EUR)">
           <input
             type="number" className="adv-input"
             min={0} step={100_000} placeholder="e.g. 500000"
             value={ndFilters.nd_min_revenue ?? ''}
-            onChange={e =>
-              setNd('nd_min_revenue', e.target.value ? Number(e.target.value) : undefined)
-            }
+            onChange={e => setNd('nd_min_revenue', e.target.value ? Number(e.target.value) : undefined)}
           />
         </AdvField>
         <AdvField label="Max Revenue (EUR)">
@@ -529,14 +563,58 @@ function NdAdvanced({
             type="number" className="adv-input"
             min={0} step={100_000} placeholder="e.g. 5000000"
             value={ndFilters.nd_max_revenue ?? ''}
-            onChange={e =>
-              setNd('nd_max_revenue', e.target.value ? Number(e.target.value) : undefined)
-            }
+            onChange={e => setNd('nd_max_revenue', e.target.value ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+        <AdvField label="Min Earnings (EUR)">
+          <input
+            type="number" className="adv-input"
+            step={10_000} placeholder="e.g. -500000"
+            value={ndFilters.nd_min_earnings ?? ''}
+            onChange={e => setNd('nd_min_earnings', e.target.value ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+        <AdvField label="Max Earnings (EUR)">
+          <input
+            type="number" className="adv-input"
+            step={10_000} placeholder="e.g. 0"
+            value={ndFilters.nd_max_earnings ?? ''}
+            onChange={e => setNd('nd_max_earnings', e.target.value ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+        <AdvField
+          label="Max Equity (EUR)"
+          tooltip="Set to 0 to find §19 InsO negative equity companies"
+        >
+          <input
+            type="number" className="adv-input"
+            step={10_000} placeholder="e.g. 0"
+            value={ndFilters.nd_max_equity_eur ?? ''}
+            onChange={e => setNd('nd_max_equity_eur', e.target.value !== '' ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+        <AdvField label="Max Earnings CAGR (%)">
+          <input
+            type="number" className="adv-input"
+            step={1} placeholder="e.g. -5"
+            value={ndFilters.nd_max_earnings_cagr_pct ?? ''}
+            onChange={e => setNd('nd_max_earnings_cagr_pct', e.target.value !== '' ? Number(e.target.value) : undefined)}
+          />
+          <p className="mt-1 text-[9px] text-slate-600 leading-snug">
+            Filter for declining earnings — e.g. −5 = CAGR ≤ −5%
+          </p>
+        </AdvField>
+        <AdvField label="Min Revenue CAGR (%)">
+          <input
+            type="number" className="adv-input"
+            step={1} placeholder="e.g. -20"
+            value={ndFilters.nd_min_revenue_cagr_pct ?? ''}
+            onChange={e => setNd('nd_min_revenue_cagr_pct', e.target.value !== '' ? Number(e.target.value) : undefined)}
           />
         </AdvField>
       </DrawerCol>
 
-      {/* Col 2 — Location */}
+      {/* Col 2 — Location & Industry */}
       <DrawerCol title="Location &amp; Industry">
         <AdvField label="City">
           <input
@@ -546,7 +624,19 @@ function NdAdvanced({
             onChange={e => setNd('nd_location_city', e.target.value)}
           />
         </AdvField>
-        <AdvField label="Industry Segment">
+        <AdvField label="NACE Code Prefix">
+          <input
+            type="text" className="adv-input"
+            placeholder="e.g. 47  or  10.41"
+            value={ndFilters.nd_industry_prefix ?? ''}
+            onChange={e => setNd('nd_industry_prefix', e.target.value)}
+          />
+          <p className="mt-1 text-[9px] text-slate-600 leading-snug">
+            Prefix-matches the WZ/NACE industry code — e.g. "47" = all retail,
+            "49.4" = freight transport.
+          </p>
+        </AdvField>
+        <AdvField label="Industry Keyword">
           <input
             type="text" className="adv-input"
             placeholder="Tanklager, Logistik…"
@@ -556,7 +646,70 @@ function NdAdvanced({
         </AdvField>
       </DrawerCol>
 
-      {/* Col 3 — Company Profile */}
+      {/* Col 3 — Company Size & Capital */}
+      <DrawerCol title="Company Size &amp; Capital">
+        <AdvField label="Min Total Assets (EUR)">
+          <input
+            type="number" className="adv-input"
+            min={0} step={100_000} placeholder="e.g. 1000000"
+            value={ndFilters.nd_min_total_assets ?? ''}
+            onChange={e => setNd('nd_min_total_assets', e.target.value ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+        <AdvField label="Max Total Assets (EUR)">
+          <input
+            type="number" className="adv-input"
+            min={0} step={100_000} placeholder="e.g. 50000000"
+            value={ndFilters.nd_max_total_assets ?? ''}
+            onChange={e => setNd('nd_max_total_assets', e.target.value ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+        <AdvField label="Min Employees">
+          <input
+            type="number" className="adv-input"
+            min={0} step={1} placeholder="e.g. 10"
+            value={ndFilters.nd_min_employees ?? ''}
+            onChange={e => setNd('nd_min_employees', e.target.value ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+        <AdvField label="Max Employees">
+          <input
+            type="number" className="adv-input"
+            min={0} step={1} placeholder="e.g. 250"
+            value={ndFilters.nd_max_employees ?? ''}
+            onChange={e => setNd('nd_max_employees', e.target.value ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+        <AdvField label="Min Base Capital (EUR)">
+          <input
+            type="number" className="adv-input"
+            min={0} step={25_000} placeholder="e.g. 25000"
+            value={ndFilters.nd_min_base_capital ?? ''}
+            onChange={e => setNd('nd_min_base_capital', e.target.value ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+        <AdvField label="Max Base Capital (EUR)">
+          <input
+            type="number" className="adv-input"
+            min={0} step={25_000} placeholder="e.g. 500000"
+            value={ndFilters.nd_max_base_capital ?? ''}
+            onChange={e => setNd('nd_max_base_capital', e.target.value ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+        <AdvField
+          label="Min Real Estate (EUR)"
+          tooltip="Find companies with tangible recovery assets"
+        >
+          <input
+            type="number" className="adv-input"
+            min={0} step={100_000} placeholder="e.g. 500000"
+            value={ndFilters.nd_min_real_estate_eur ?? ''}
+            onChange={e => setNd('nd_min_real_estate_eur', e.target.value ? Number(e.target.value) : undefined)}
+          />
+        </AdvField>
+      </DrawerCol>
+
+      {/* Col 4 — Company Profile */}
       <DrawerCol title="Company Profile">
         <AdvField label="Company Status">
           <select
@@ -578,12 +731,39 @@ function NdAdvanced({
             onChange={e => setNd('nd_legal_form', e.target.value)}
           >
             <option value="">— Any form —</option>
-            <option value="GmbH">GmbH</option>
-            <option value="GmbH & Co. KG">GmbH &amp; Co. KG</option>
-            <option value="AG">AG</option>
-            <option value="UG">UG (haftungsbeschränkt)</option>
-            <option value="KG">KG</option>
-            <option value="OHG">OHG</option>
+            <optgroup label="Common">
+              <option value="GmbH">GmbH</option>
+              <option value="GmbH & Co. KG">GmbH &amp; Co. KG</option>
+              <option value="AG">AG</option>
+              <option value="UG">UG (haftungsbeschränkt)</option>
+              <option value="KG">KG</option>
+              <option value="OHG">OHG</option>
+              <option value="GbR">GbR</option>
+              <option value="e.K.">e.K.</option>
+            </optgroup>
+            <optgroup label="Non-Profit / Charitable">
+              <option value="gGmbH">gGmbH</option>
+              <option value="gAG">gAG</option>
+              <option value="gUG">gUG (haftungsbeschränkt)</option>
+              <option value="gSE">gSE</option>
+              <option value="e.V.">e.V.</option>
+              <option value="eG">eG</option>
+            </optgroup>
+            <optgroup label="Specialized">
+              <option value="eGbR">eGbR</option>
+              <option value="KGaA">KGaA</option>
+              <option value="InvAG">InvAG</option>
+              <option value="REITG">REITG</option>
+              <option value="PartG">PartG</option>
+              <option value="PartG mbB">PartG mbB</option>
+              <option value="SE">SE</option>
+              <option value="EWIV">EWIV</option>
+            </optgroup>
+            <optgroup label="Public Law">
+              <option value="AöR">AöR</option>
+              <option value="KöR">KöR</option>
+              <option value="ZweckV">ZweckV</option>
+            </optgroup>
           </select>
         </AdvField>
         <AdvField label="Founded Before (Year)">
@@ -604,12 +784,12 @@ function NdAdvanced({
         />
       </DrawerCol>
 
-      {/* Col 4 — Output Format */}
+      {/* Col 5 — Output Format */}
       <DrawerCol title="Output Format">
         <div className="space-y-2">
           {([
-            ['narrative',   '📝 Narrative',   'Logistics Play — readable prose analysis'],
-            ['json_strict', '{ } JSON Strict', 'Energy Play — raw JSON with German text & resolution dates'],
+            ['narrative',   '📝 Narrative',   'Readable prose analysis per company'],
+            ['json_strict', '{ } JSON Strict', 'Raw JSON with German text & resolution dates'],
           ] as const).map(([val, label, hint]) => (
             <button
               key={val}
@@ -645,10 +825,24 @@ function DrawerCol({ title, children }: { title: string; children: React.ReactNo
   );
 }
 
-function AdvField({ label, children }: { label: string; children: React.ReactNode }) {
+function AdvField({
+  label, children, tooltip,
+}: {
+  label: string; children: React.ReactNode; tooltip?: string;
+}) {
   return (
     <div>
-      <label className="block text-[10px] font-semibold text-slate-400 mb-1">{label}</label>
+      <label className="flex items-center gap-1 text-[10px] font-semibold text-slate-400 mb-1">
+        {label}
+        {tooltip && (
+          <span
+            title={tooltip}
+            className="cursor-help text-[9px] text-slate-600 hover:text-brand transition-colors"
+          >
+            ⓘ
+          </span>
+        )}
+      </label>
       {children}
     </div>
   );

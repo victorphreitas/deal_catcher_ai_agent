@@ -20,7 +20,7 @@ import urllib.parse
 from datetime import datetime, timezone
 
 import resend
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 
 from backend.database import SessionLocal
 from backend.models.north_data import NorthDataCompany
@@ -203,11 +203,124 @@ def _infer_category(score: int) -> str:
     return "Stable"
 
 
+# ── Three-pillar M&A distress scoring ────────────────────────────────────────
+
+def _compute_nd_crisis_score(row: NorthDataCompany) -> tuple[int, str]:
+    """
+    Three-pillar M&A distress score (0–100). Higher = more distressed AND
+    better acquisition target (positive liquidation value).
+
+    Pillar 1 — Cash Bleeding     (0–35 pts): earnings/revenue CAGR + cash burn
+    Pillar 2 — Insolvency Risk   (0–45 pts): D/E ratio + §19 InsO (negative equity)
+    Pillar 3 — Asset Recovery    (0–20 pts): net liquidation value + real estate quality
+    """
+    p1 = p2 = p3 = 0
+
+    ecagr  = _f(row.earnings_cagr_pct)
+    rcagr  = _f(row.revenue_cagr_pct)
+    cash   = _f(row.cash_on_hand_eur)
+    ni     = _f(row.earnings_eur_y0)
+    rev    = _f(row.revenue_eur_y0)
+    equity = _f(row.equity_eur)
+    liab   = _f(row.liabilities_eur)
+    assets = _f(row.total_assets_eur_y0)
+    pension = _f(row.pension_provisions_eur)
+    re_val  = _f(row.real_estate_eur)
+
+    # ── Pillar 1: Cash Bleeding ───────────────────────────────────────────────
+    if ecagr is not None:
+        if ecagr <= -20:
+            p1 += 25
+        elif ecagr <= -10:
+            p1 += 18
+        elif ecagr <= -5:
+            p1 += 12
+        elif ecagr < 0:
+            p1 += 6
+    elif ni is not None and ni < 0:
+        p1 += 8  # fallback: current-year net loss when CAGR unavailable
+
+    if rcagr is not None:
+        if rcagr <= -10:
+            p1 += 10
+        elif rcagr <= -5:
+            p1 += 6
+        elif rcagr < 0:
+            p1 += 3
+
+    # Low cash is a leading insolvency indicator
+    if cash is not None:
+        if rev is not None and rev > 0 and cash / rev < 0.02:
+            p1 += 7   # cash < 2% of revenue — critical
+        elif rev is not None and rev > 0 and cash / rev < 0.05:
+            p1 += 4
+        elif cash < 50_000:
+            p1 += 7   # absolute low cash when no revenue baseline
+
+    p1 = min(35, p1)
+
+    # ── Pillar 2: Insolvency Risk ─────────────────────────────────────────────
+    if equity is not None and equity < 0:
+        # §19 InsO: negative equity = legal obligation to file for insolvency
+        p2 = 45
+    elif equity is not None and equity == 0:
+        p2 = 30
+    elif equity is not None and equity > 0 and liab is not None:
+        de = liab / equity
+        if de >= 10:
+            p2 = 40
+        elif de >= 5:
+            p2 = 30
+        elif de >= 3:
+            p2 = 20
+        elif de >= 1.5:
+            p2 = 10
+        else:
+            p2 = 5
+    elif liab is not None and assets is not None and assets > 0:
+        # No equity column — use liabilities/assets as proxy
+        leverage = liab / assets
+        if leverage >= 0.9:
+            p2 = 35
+        elif leverage >= 0.7:
+            p2 = 20
+        elif leverage >= 0.5:
+            p2 = 10
+
+    p2 = min(45, p2)
+
+    # ── Pillar 3: Asset Recovery Potential ───────────────────────────────────
+    if assets is not None and liab is not None:
+        net = assets - liab
+        if pension is not None:
+            net -= pension  # hidden liability reduces recovery
+
+        if net > 0:
+            p3 = 10  # positive liquidation value — acquisition has floor value
+            if re_val is not None and assets > 0 and re_val / assets >= 0.2:
+                p3 += 10  # substantial real estate (≥20% of assets) — high-quality collateral
+            elif re_val is not None and re_val > 0:
+                p3 += 5
+
+    p3 = min(20, p3)
+
+    score = min(100, max(0, p1 + p2 + p3))
+    return score, _infer_category(score)
+
+
 # ── Normalization helpers ─────────────────────────────────────────────────────
 
 def _signals(row: NorthDataCompany) -> list[str]:
-    # ── Missing Annual Report anomaly — always slot 0 when triggered ──────────
     critical: list[str] = []
+
+    # §19 InsO: negative equity — highest-priority signal, always slot 0
+    equity = _f(row.equity_eur)
+    if equity is not None and equity < 0:
+        critical.append(
+            f"⚠ §19 InsO: Negative equity ({_fmt(equity)}) — legal insolvency filing obligation"
+        )
+
+    # Missing annual report anomaly
     age_days = _report_age_days(row.last_financial_report_date)
     if age_days is not None and age_days > 540:
         years = age_days // 365
@@ -216,61 +329,109 @@ def _signals(row: NorthDataCompany) -> list[str]:
             f"(>{years} yr, {age_days} days since last filing — last: {row.last_financial_report_date})"
         )
 
-    # ── Standard financial distress signals (capped so total list stays ≤ 5) ──
     out: list[str] = []
-    ni, ni1 = _f(row.earnings_eur_y0), _f(row.earnings_eur_y1)
-    rv, rv1 = _f(row.revenue_eur_y0),  _f(row.revenue_eur_y1)
-    assets  = _f(row.total_assets_eur_y0)
-    cap     = _f(row.base_capital_eur)
+    ecagr  = _f(row.earnings_cagr_pct)
+    rcagr  = _f(row.revenue_cagr_pct)
+    liab   = _f(row.liabilities_eur)
+    cash   = _f(row.cash_on_hand_eur)
+    ni     = _f(row.earnings_eur_y0)
+    rev    = _f(row.revenue_eur_y0)
 
-    if ni is not None and ni < 0:
+    if ecagr is not None and ecagr < 0:
+        out.append(f"Earnings CAGR: {ecagr:+.1f}% — multi-year earnings decline")
+    elif ni is not None and ni < 0:
         out.append(f"Net loss of {_fmt(ni)} in most recent reporting year")
-    if ni is not None and ni1 is not None and ni < ni1:
-        out.append(f"Earnings declined {_fmt(ni1)} → {_fmt(ni)}")
-    if rv is not None and rv1 is not None and rv1 != 0 and rv < rv1 * 0.9:
-        out.append(f"Revenue contracted {abs((rv1 - rv) / rv1 * 100):.1f}% YoY")
-    if assets is not None and cap is not None and cap > 0 and assets < cap * 1.5:
-        out.append("Total assets close to base capital — possible equity erosion")
+
+    if rcagr is not None and rcagr < 0:
+        out.append(f"Revenue CAGR: {rcagr:+.1f}% — sustained revenue contraction")
+
+    if equity is not None and equity > 0 and liab is not None:
+        de = liab / equity
+        if de >= 5:
+            out.append(f"High D/E ratio: {de:.1f}× — significant leverage risk")
+
+    if cash is not None and rev is not None and rev > 0 and cash / rev < 0.02:
+        out.append(f"Critical cash position: {_fmt(cash)} (<2% of revenue)")
+    elif cash is not None and cash < 50_000:
+        out.append(f"Very low cash on hand: {_fmt(cash)}")
+
+    if rev is not None and rev < 0:
+        out.append(f"Negative revenue reported: {_fmt(rev)}")
     if row.status and row.status.lower() in ("liquidation", "deleted", "insolvent", "insolvenz"):
         out.append(f"Adverse registry status: {row.status}")
 
-    # Critical signals occupy the front; financial signals fill remaining slots up to 5.
     combined = critical + out[: max(0, 5 - len(critical))]
     return combined if combined else ["Financial data available — see ratio overview for full metrics"]
 
 
 def _diagnoses(row: NorthDataCompany) -> dict[str, str]:
-    ni, ni1, ni2 = _f(row.earnings_eur_y0), _f(row.earnings_eur_y1), _f(row.earnings_eur_y2)
-    assets = _f(row.total_assets_eur_y0)
-    cap    = _f(row.base_capital_eur)
-    rev    = _f(row.revenue_eur_y0)
-    emp    = row.employee_number_y0
-    emp1   = row.employee_number_y1
+    ni      = _f(row.earnings_eur_y0)
+    assets  = _f(row.total_assets_eur_y0)
+    cap     = _f(row.base_capital_eur)
+    rev     = _f(row.revenue_eur_y0)
+    emp     = row.employee_number_y0
+    equity  = _f(row.equity_eur)
+    liab    = _f(row.liabilities_eur)
+    pension = _f(row.pension_provisions_eur)
+    re_val  = _f(row.real_estate_eur)
+    ecagr   = _f(row.earnings_cagr_pct)
+    rcagr   = _f(row.revenue_cagr_pct)
+    cash    = _f(row.cash_on_hand_eur)
 
-    solvency = f"Base capital: {_fmt(cap) if cap is not None else 'not disclosed'}."
-    if assets is not None and cap and cap != 0:
-        solvency += f" Assets / capital: {assets / cap:.1f}×."
+    # Solvency: equity + D/E ratio + §19 InsO flag
+    if equity is not None:
+        if equity < 0:
+            solvency = f"§19 InsO territory: equity {_fmt(equity)}."
+        else:
+            solvency = f"Equity: {_fmt(equity)}."
+        if liab is not None:
+            if equity < 0:
+                solvency += f" D/E undefined (negative equity). Liabilities: {_fmt(liab)}."
+            elif equity != 0:
+                solvency += f" D/E ratio: {liab / equity:.1f}×. Liabilities: {_fmt(liab)}."
+            else:
+                solvency += f" Liabilities: {_fmt(liab)}."
+    else:
+        solvency = f"Base capital: {_fmt(cap) if cap is not None else 'not disclosed'}."
+        if assets is not None and cap and cap != 0:
+            solvency += f" Assets / capital: {assets / cap:.1f}×."
 
-    liquidity = f"Revenue (Y0): {_fmt(rev) if rev is not None else 'not disclosed'}."
-    if assets and rev and assets != 0:
-        liquidity += f" Asset turnover: {rev / assets:.2f}×."
+    # Liquidity: cash on hand + revenue
+    if cash is not None:
+        liquidity = f"Cash on hand: {_fmt(cash)}."
+        if rev is not None and rev > 0:
+            liquidity += f" Cash/Revenue: {cash / rev * 100:.1f}%."
+    else:
+        liquidity = f"Revenue: {_fmt(rev) if rev is not None else 'not disclosed'}."
+        if assets and rev and assets != 0:
+            liquidity += f" Asset turnover: {rev / assets:.2f}×."
 
-    trend = " · ".join(
-        f"{y}: {_fmt(v)}"
-        for y, v in [(row.financial_year_y0, ni), (row.financial_year_y1, ni1), (row.financial_year_y2, ni2)]
-        if y and v is not None
-    )
-    refinancing = f"Earnings trend: {trend or 'insufficient data'}"
+    # Refinancing: multi-year CAGR trend (now available from distress columns)
+    if ecagr is not None or rcagr is not None:
+        parts = [f"Earnings ({row.financial_year_y0 or 'latest'}): {_fmt(ni) if ni is not None else 'not disclosed'}."]
+        if ecagr is not None:
+            parts.append(f"Earnings CAGR: {ecagr:+.1f}%.")
+        if rcagr is not None:
+            parts.append(f"Revenue CAGR: {rcagr:+.1f}%.")
+        refinancing = " ".join(parts)
+    else:
+        refinancing = (
+            f"Earnings ({row.financial_year_y0 or 'latest'}): {_fmt(ni) if ni is not None else 'not disclosed'}."
+            " CAGR data not available in this export."
+        )
 
     wc = f"Employees: {emp:,}" if emp is not None else "Employees: not disclosed"
-    if emp is not None and emp1 is not None and emp1 > 0:
-        delta = (emp - emp1) / emp1 * 100
-        direction = "stable" if abs(delta) < 5 else ("expanding" if delta > 0 else "contracting")
-        wc += f" ({direction}, {delta:+.1f}% YoY)"
 
-    bs = f"Balance sheet year: {row.financial_year_y0 or 'N/A'}."
+    # Balance sheet: net liquidation value with pension penalty
+    bs = f"Financials date: {row.financial_year_y0 or 'N/A'}."
     if assets is not None:
         bs += f" Total assets: {_fmt(assets)}."
+    if assets is not None and liab is not None:
+        net = assets - liab - (pension or 0)
+        label = "Net liquidation value (after pensions)" if pension else "Net assets"
+        bs += f" {label}: {_fmt(net)}."
+    if re_val is not None:
+        bs += f" Real estate: {_fmt(re_val)}."
     bs += f" Legal form: {row.legal_form or 'not disclosed'}."
 
     return {
@@ -283,20 +444,31 @@ def _diagnoses(row: NorthDataCompany) -> dict[str, str]:
 
 
 def _ratio_overview(row: NorthDataCompany) -> str:
-    lines: list[str] = []
-    for yr, assets, rev, earn in [
-        (row.financial_year_y0, row.total_assets_eur_y0, row.revenue_eur_y0, row.earnings_eur_y0),
-        (row.financial_year_y1, row.total_assets_eur_y1, row.revenue_eur_y1, row.earnings_eur_y1),
-        (row.financial_year_y2, row.total_assets_eur_y2, row.revenue_eur_y2, row.earnings_eur_y2),
-    ]:
-        if not yr:
-            continue
-        lines.append(
-            f"{yr}  Assets: {_fmt(_f(assets))}  "
-            f"Revenue: {_fmt(_f(rev))}  "
-            f"Earnings: {_fmt(_f(earn))}"
-        )
-    return "\n".join(lines)
+    yr = row.financial_year_y0
+    if not yr:
+        return "Financial period not disclosed"
+
+    ecagr  = _f(row.earnings_cagr_pct)
+    rcagr  = _f(row.revenue_cagr_pct)
+    equity = _f(row.equity_eur)
+    liab   = _f(row.liabilities_eur)
+
+    parts = [
+        f"{yr}",
+        f"Assets: {_fmt(_f(row.total_assets_eur_y0))}",
+        f"Revenue: {_fmt(_f(row.revenue_eur_y0))}",
+        f"Earnings: {_fmt(_f(row.earnings_eur_y0))}",
+    ]
+    if ecagr is not None:
+        parts.append(f"Earnings CAGR: {ecagr:+.1f}%")
+    if rcagr is not None:
+        parts.append(f"Revenue CAGR: {rcagr:+.1f}%")
+    if equity is not None:
+        parts.append(f"Equity: {_fmt(equity)}")
+    if equity is not None and liab is not None and equity != 0:
+        parts.append(f"D/E: {liab / equity:.1f}×")
+
+    return "  |  ".join(parts)
 
 
 # ── json_strict payload builder ───────────────────────────────────────────────
@@ -312,18 +484,21 @@ def _executive_json_strict(
     containing raw German text fields, resolution/founding dates, and all
     financial data as unformatted numbers for downstream processing.
     """
+    equity = _f(row.equity_eur)
+    liab   = _f(row.liabilities_eur)
+    de_ratio: float | None = None
+    if equity is not None and liab is not None and equity != 0:
+        de_ratio = round(liab / equity, 2)
+
     payload: dict = {
         # ── Corporate identity (German text preserved verbatim) ───────────
-        "unternehmensgegenstand": row.subject,           # exact German business purpose
+        "unternehmensgegenstand": row.subject,
         "rechtsform":             row.legal_form,
         "status":                 row.status,
-        # ── Dates (founding + resolution) ────────────────────────────────
+        # ── Founding ─────────────────────────────────────────────────────
         "gruendungsjahr":         row.founded_year,
-        "gruendungsdatum":        row.founded_date,
-        "liquidationsdatum":      row.liquidation_date,  # resolution date
         # ── Registry ─────────────────────────────────────────────────────
         "handelsregisternummer":  row.register_id,
-        "registerart":            row.register_type,
         "registergericht":        row.register_court,
         # ── Location ─────────────────────────────────────────────────────
         "ort":                    row.city,
@@ -332,16 +507,22 @@ def _executive_json_strict(
         # ── Sector ───────────────────────────────────────────────────────
         "branchencode":           row.industry_code,
         "branchensegment":        row.industry_segment,
-        # ── Financials Y0 (raw numbers — no EUR formatting) ───────────────
+        # ── Financials snapshot (raw numbers) ─────────────────────────────
         "finanzjahr":             row.financial_year_y0,
         "umsatz_eur":             _f(row.revenue_eur_y0),
         "ergebnis_eur":           _f(row.earnings_eur_y0),
         "bilanzsumme_eur":        _f(row.total_assets_eur_y0),
         "stammkapital_eur":       _f(row.base_capital_eur),
         "mitarbeiter":            row.employee_number_y0,
-        # ── Prior year deltas ─────────────────────────────────────────────
-        "vorjahr_umsatz_eur":     _f(row.revenue_eur_y1),
-        "vorjahr_ergebnis_eur":   _f(row.earnings_eur_y1),
+        # ── M&A Distress Core — P0/P1 metrics ────────────────────────────
+        "eigenkapital_eur":           equity,
+        "verbindlichkeiten_eur":      liab,
+        "fremdkapitalquotient":       de_ratio,       # D/E ratio; negative = §19 InsO territory
+        "kassenbestand_eur":          _f(row.cash_on_hand_eur),
+        "pensionsrueckstellungen_eur":_f(row.pension_provisions_eur),
+        "immobilien_eur":             _f(row.real_estate_eur),
+        "gewinn_cagr_pct":            _f(row.earnings_cagr_pct),
+        "umsatz_cagr_pct":            _f(row.revenue_cagr_pct),
         # ── Risk ─────────────────────────────────────────────────────────
         "krisenscore":            score,
         "risikoklasse":           category,
@@ -363,13 +544,23 @@ def _normalize(row: NorthDataCompany, rank: int, fmt: str = "narrative") -> dict
     Map a NorthDataCompany ORM row to the CompanyResult SSE payload shape.
     Every field that CompanyCard renders must be populated (even if empty string).
     """
-    ni      = _f(row.earnings_eur_y0)
-    score_f = _f(row.crisis_score)
-    score   = int(score_f) if score_f is not None else 0
-    category = row.crisis_category or _infer_category(score)
+    ni = _f(row.earnings_eur_y0)
 
-    # ── Bundesland — use CSV-sourced state column; derive from PLZ if absent ──
-    bundesland: str | None = row.state or _derive_bundesland(row.postal_code)
+    # Live-compute the crisis score from the distress columns if any are present.
+    # Fall back to a DB-stored pre-computed score only when all distress columns are NULL.
+    _has_distress_data = any(
+        _f(v) is not None
+        for v in [row.equity_eur, row.liabilities_eur, row.earnings_cagr_pct, row.revenue_cagr_pct]
+    )
+    if _has_distress_data:
+        score, category = _compute_nd_crisis_score(row)
+    else:
+        score_f  = _f(row.crisis_score)
+        score    = int(score_f) if score_f is not None else 0
+        category = row.crisis_category or _infer_category(score)
+
+    # ── Bundesland — derive from PLZ (state column removed; not in 49-col CSV) ──
+    bundesland: str | None = _derive_bundesland(row.postal_code)
 
     addr_parts = [p for p in [
         row.street,
@@ -402,7 +593,8 @@ def _normalize(row: NorthDataCompany, rank: int, fmt: str = "narrative") -> dict
     ]
 
     # ── Registry URL — deep-link into handelsregister.de ─────────────────────
-    registry_url = _build_registry_url(row.register_type, row.register_id, row.register_court)
+    # register_type column removed; _build_registry_url parses type from register_id if needed.
+    registry_url = _build_registry_url(None, row.register_id, row.register_court)
 
     next_steps: list[str] = []
     if registry_url:
@@ -444,17 +636,39 @@ def _normalize(row: NorthDataCompany, rank: int, fmt: str = "narrative") -> dict
         "linkedin_url": None,
         "has_outreach_draft": False,
         "outreach_draft":     "",
+        # M&A Distress Core — raw values for frontend highlighting
+        "equity_eur":        _f(row.equity_eur),
+        "liabilities_eur":   _f(row.liabilities_eur),
+        "real_estate_eur":   _f(row.real_estate_eur),
+        "earnings_cagr_pct": _f(row.earnings_cagr_pct),
+        "revenue_cagr_pct":  _f(row.revenue_cagr_pct),
+        "cash_on_hand_eur":  _f(row.cash_on_hand_eur),
     }
 
 
 # ── Cache-miss admin alert ────────────────────────────────────────────────────
 
 _FILTER_LABELS: dict[str, str] = {
-    "nd_min_revenue":      "Min Revenue (EUR)",
-    "nd_max_revenue":      "Max Revenue (EUR)",
-    "nd_location_city":    "City / Region",
-    "nd_industry_segment": "Industry Segment",
-    "nd_keyword_subject":  "Keyword (Subject)",
+    "nd_min_revenue":        "Min Revenue (EUR)",
+    "nd_max_revenue":        "Max Revenue (EUR)",
+    "nd_location_city":      "City / Region",
+    "nd_industry_segment":   "Industry Segment",
+    "nd_keyword_subject":    "Keyword (Subject)",
+    "nd_min_total_assets":   "Min Total Assets (EUR)",
+    "nd_max_total_assets":   "Max Total Assets (EUR)",
+    "nd_min_employees":      "Min Employees",
+    "nd_max_employees":      "Max Employees",
+    "nd_min_base_capital":   "Min Base Capital (EUR)",
+    "nd_max_base_capital":   "Max Base Capital (EUR)",
+    "nd_industry_prefix":    "Industry Code Prefix (NACE)",
+    "nd_min_revenue_cagr":   "Min Revenue CAGR",
+    "nd_min_earnings_cagr":  "Min Earnings CAGR",
+    "nd_min_earnings":            "Min Earnings (EUR)",
+    "nd_max_earnings":            "Max Earnings (EUR)",
+    "nd_max_equity_eur":          "Max Equity (EUR) — §19 InsO filter",
+    "nd_min_real_estate_eur":     "Min Real Estate (EUR)",
+    "nd_max_earnings_cagr_pct":   "Max Earnings CAGR (%)",
+    "nd_min_revenue_cagr_pct":    "Min Revenue CAGR (%)",
 }
 
 
@@ -551,11 +765,45 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
             q = q.where(NorthDataCompany.founded_year <= int(filters["nd_founded_before"]))
         if filters.get("nd_distress_only"):
             q = q.where(NorthDataCompany.earnings_eur_y0 <= 0)
+        if filters.get("nd_min_total_assets") is not None:
+            q = q.where(NorthDataCompany.total_assets_eur_y0 >= float(filters["nd_min_total_assets"]))
+        if filters.get("nd_max_total_assets") is not None:
+            q = q.where(NorthDataCompany.total_assets_eur_y0 <= float(filters["nd_max_total_assets"]))
+        if filters.get("nd_min_employees") is not None:
+            q = q.where(NorthDataCompany.employee_number_y0 >= int(filters["nd_min_employees"]))
+        if filters.get("nd_max_employees") is not None:
+            q = q.where(NorthDataCompany.employee_number_y0 <= int(filters["nd_max_employees"]))
+        if filters.get("nd_min_base_capital") is not None:
+            q = q.where(NorthDataCompany.base_capital_eur >= float(filters["nd_min_base_capital"]))
+        if filters.get("nd_max_base_capital") is not None:
+            q = q.where(NorthDataCompany.base_capital_eur <= float(filters["nd_max_base_capital"]))
+        if filters.get("nd_industry_prefix"):
+            q = q.where(NorthDataCompany.industry_code.ilike(f"{filters['nd_industry_prefix']}%"))
+        if filters.get("nd_min_revenue_cagr") is not None:
+            q = q.where(NorthDataCompany.revenue_cagr_pct >= float(filters["nd_min_revenue_cagr"]))
+        if filters.get("nd_min_earnings_cagr") is not None:
+            q = q.where(NorthDataCompany.earnings_cagr_pct >= float(filters["nd_min_earnings_cagr"]))
+        if filters.get("nd_min_earnings") is not None:
+            q = q.where(NorthDataCompany.earnings_eur_y0 >= float(filters["nd_min_earnings"]))
+        if filters.get("nd_max_earnings") is not None:
+            q = q.where(NorthDataCompany.earnings_eur_y0 <= float(filters["nd_max_earnings"]))
+        # ── Distress Core — Golden Metrics ────────────────────────────────
+        if filters.get("nd_max_equity_eur") is not None:
+            q = q.where(NorthDataCompany.equity_eur <= float(filters["nd_max_equity_eur"]))
+        if filters.get("nd_min_real_estate_eur") is not None:
+            q = q.where(NorthDataCompany.real_estate_eur >= float(filters["nd_min_real_estate_eur"]))
+        if filters.get("nd_max_earnings_cagr_pct") is not None:
+            q = q.where(NorthDataCompany.earnings_cagr_pct <= float(filters["nd_max_earnings_cagr_pct"]))
+        if filters.get("nd_min_revenue_cagr_pct") is not None:
+            q = q.where(NorthDataCompany.revenue_cagr_pct >= float(filters["nd_min_revenue_cagr_pct"]))
 
-        # Prefer rows with pre-computed crisis scores; surface most distressed earnings next
+        # Sort priority: negative equity (§19 InsO) first → pre-computed score desc →
+        # most negative earnings (worst cash bleeder) → most negative CAGR
         q = q.order_by(
+            NorthDataCompany.equity_eur.asc().nullslast(),          # negative equity rises to top
             NorthDataCompany.crisis_score.desc().nullslast(),
             NorthDataCompany.earnings_eur_y0.asc().nullslast(),
+            NorthDataCompany.earnings_cagr_pct.asc().nullslast(),
         ).limit(_MAX_RESULTS)
 
         rows = db.execute(q).scalars().all()

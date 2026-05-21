@@ -69,6 +69,30 @@ class ScanConfig(BaseModel):
     nd_distress_only: Optional[bool] = None
     nd_output_format: Optional[Literal['narrative', 'json_strict']] = None
 
+    # ── North Data Phase 1 — newly exposed DB columns ─────────────────────────
+    nd_min_total_assets: Optional[float] = Field(default=None, ge=0)
+    nd_max_total_assets: Optional[float] = Field(default=None, ge=0)
+    nd_min_employees: Optional[int] = Field(default=None, ge=0)
+    nd_max_employees: Optional[int] = Field(default=None, ge=0)
+    nd_min_base_capital: Optional[float] = Field(default=None, ge=0)
+    nd_max_base_capital: Optional[float] = Field(default=None, ge=0)
+    # NACE code prefix match on industry_code column (e.g. "47." → all retail)
+    nd_industry_prefix: Optional[str] = None
+    # CAGR thresholds — stored as plain percentage numbers (e.g. -15.3 = -15.3%).
+    nd_min_revenue_cagr: Optional[float] = None
+    nd_min_earnings_cagr: Optional[float] = None
+    # ── North Data Distress Core — Golden Metrics ──────────────────────────────
+    # Direct earnings range filter on earnings_eur_y0
+    nd_min_earnings: Optional[float] = None
+    nd_max_earnings: Optional[float] = None
+    # Equity filter — set nd_max_equity_eur=0 to surface §19 InsO (negative equity) companies
+    nd_max_equity_eur: Optional[float] = None
+    # Real estate — tangible recovery asset; set a minimum to ensure collateral floor
+    nd_min_real_estate_eur: Optional[float] = Field(default=None, ge=0)
+    # CAGR upper/lower bounds using pre-computed North Data columns (plain % values)
+    nd_max_earnings_cagr_pct: Optional[float] = None   # e.g. -5 = only companies declining ≥5%
+    nd_min_revenue_cagr_pct: Optional[float] = None    # e.g. -20 = at least -20% revenue CAGR
+
 
 class ScanCreatedResponse(BaseModel):
     scan_id: str

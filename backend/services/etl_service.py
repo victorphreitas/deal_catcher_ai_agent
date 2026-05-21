@@ -47,18 +47,13 @@ _CSV_COL_MAP: dict[str, str] = {
     "Court of registration":      "register_court",
     "Register ID":                "register_id",
     "Company register number":    "register_id",
-    "Register type":              "register_type",
     "Status":                     "status",
 
     # ── B: Location ───────────────────────────────────────────────────────
     "Country":                    "country",
-    "State":                      "state",
     "City":                       "city",
     "Postal code":                "postal_code",
     "Street":                     "street",
-    "Address supplement":         "address_supplement",
-    "Address 2":                  "address_supplement",
-    "Address":                    "address_raw",
 
     # ── C: Contact ────────────────────────────────────────────────────────
     "Website":                    "website",
@@ -66,16 +61,12 @@ _CSV_COL_MAP: dict[str, str] = {
     "Phone":                      "phone",
 
     # ── D: Business identity ─────────────────────────────────────────────
-    "Industry code":              "industry_code",
-    "WZ code":                    "industry_code",
-    "Industry segment":           "industry_segment",
+    # "Industry segment (UKSIC)" is the exact header North Data exports.
+    "Industry segment (UKSIC)":   "industry_segment",
     "Subject":                    "subject",
     "Business purpose":           "subject",
     "Founded year":               "founded_year",
     "Year of foundation":         "founded_year",
-    "Founded":                    "founded_date",
-    "Foundation date":            "founded_date",
-    "Liquidation date":           "liquidation_date",
     "North Data ID":              "northdata_id",
     "ID":                         "northdata_id",
 
@@ -84,56 +75,65 @@ _CSV_COL_MAP: dict[str, str] = {
     "Share capital EUR":          "base_capital_eur",
     "Base capital EUR":           "base_capital_eur",
 
-    # ── F: Financials Y0 (most recent) ───────────────────────────────────
-    "Balance sheet year":         "financial_year_y0",
+    # ── F: Financials — single-year snapshot ─────────────────────────────
+    # "Financials date" is the exact header in the 49-column CSV export.
+    "Financials date":            "financial_year_y0",
     "Total assets EUR":           "total_assets_eur_y0",
     "Revenue EUR":                "revenue_eur_y0",
     "Earnings EUR":               "earnings_eur_y0",
     "Taxes EUR":                  "taxes_eur_y0",
     "Employee number":            "employee_number_y0",
 
-    # ── G: Financials Y1 (pandas adds .1 suffix for duplicate col names) ──
-    "Balance sheet year.1":       "financial_year_y1",
-    "Total assets EUR.1":         "total_assets_eur_y1",
-    "Revenue EUR.1":              "revenue_eur_y1",
-    "Earnings EUR.1":             "earnings_eur_y1",
-    "Taxes EUR.1":                "taxes_eur_y1",
-    "Employee number.1":          "employee_number_y1",
+    # ── G: M&A Distress Core ─────────────────────────────────────────────
+    "Equity EUR":                 "equity_eur",
+    "Liabilities EUR":            "liabilities_eur",
+    "Cash on hand EUR":           "cash_on_hand_eur",
+    "Pension provisions EUR":     "pension_provisions_eur",
+    "Real estate EUR":            "real_estate_eur",
+    # North Data exports CAGR as a plain percentage number (e.g. -15.3 means -15.3%).
+    # A % suffix may appear in some export variants — _coerce_pct strips it safely.
+    "Earnings CAGR %":            "earnings_cagr_pct",
+    "Revenue CAGR %":             "revenue_cagr_pct",
 
-    # ── H: Financials Y2 ─────────────────────────────────────────────────
-    "Balance sheet year.2":       "financial_year_y2",
-    "Total assets EUR.2":         "total_assets_eur_y2",
-    "Revenue EUR.2":              "revenue_eur_y2",
-    "Earnings EUR.2":             "earnings_eur_y2",
-    "Taxes EUR.2":                "taxes_eur_y2",
-    "Employee number.2":          "employee_number_y2",
-
-    # ── I: People ─────────────────────────────────────────────────────────
+    # ── H: People ─────────────────────────────────────────────────────────
     "Management":                 "management_names",
     "Shareholders":               "shareholder_names",
 
-    # ── J: North Data metadata ────────────────────────────────────────────
+    # ── I: North Data metadata ────────────────────────────────────────────
     "Last financial report":      "last_financial_report_date",
     "Last change":                "last_change_date",
     "Data quality":               "data_quality_score",
-    "Ticker":                     "ticker_symbol",
-    "ISIN":                       "isin",
 }
 
 # Columns that must be coerced to numeric (float) before insert.
-# These come from the CSV as strings with optional EUR symbols / commas.
+# These come from the CSV as strings with optional EUR symbols / commas /
+# German thousand-separator dots.  _coerce_numeric handles all of those.
 _NUMERIC_COLS = {
     "base_capital_eur",
-    "total_assets_eur_y0", "total_assets_eur_y1", "total_assets_eur_y2",
-    "revenue_eur_y0",      "revenue_eur_y1",       "revenue_eur_y2",
-    "earnings_eur_y0",     "earnings_eur_y1",      "earnings_eur_y2",
-    "taxes_eur_y0",        "taxes_eur_y1",          "taxes_eur_y2",
+    "total_assets_eur_y0",
+    "revenue_eur_y0",
+    "earnings_eur_y0",
+    "taxes_eur_y0",
     "data_quality_score",
+    # M&A Distress Core (P0/P1) — large monetary values, same formatting rules
+    "equity_eur",
+    "liabilities_eur",
+    "cash_on_hand_eur",
+    "pension_provisions_eur",
+    "real_estate_eur",
+}
+
+# CAGR columns exported as plain percentage numbers (e.g. -15.30 or "-15,30").
+# They use a different coercion path: _coerce_pct strips the % sign without
+# removing dots as thousand separators (CAGR values are always small numbers).
+_PCT_COLS = {
+    "earnings_cagr_pct",
+    "revenue_cagr_pct",
 }
 
 # Columns that must be coerced to integer.
 _INT_COLS = {
-    "employee_number_y0", "employee_number_y1", "employee_number_y2",
+    "employee_number_y0",
     "founded_year",
 }
 
@@ -162,6 +162,9 @@ def _coerce_numeric(series: pd.Series) -> pd.Series:
     """
     Strip EUR symbols, thousand separators, and whitespace, then cast to float.
     Unparseable values become NaN (→ None after nan_to_none).
+
+    German number format: 1.234.567,89 → dots are thousand separators, comma is decimal.
+    Pipeline: strip dots → replace comma with dot → pd.to_numeric.
     """
     return (
         series
@@ -170,6 +173,31 @@ def _coerce_numeric(series: pd.Series) -> pd.Series:
         .str.replace(r"[€$\s]",  "", regex=True)
         .str.replace(r"\.",      "",  regex=True)   # strip German thousand-separator dot
         .str.replace(",",        ".", regex=False)   # German decimal comma → dot
+        .pipe(pd.to_numeric, errors="coerce")
+    )
+
+
+def _coerce_pct(series: pd.Series) -> pd.Series:
+    """
+    Coerce a percentage column (e.g. "Earnings CAGR %") to a plain float.
+
+    Unlike _coerce_numeric, does NOT strip dots — CAGR values are small numbers
+    (typically –999 to +999) where the dot is always a decimal point, never a
+    German thousand separator.  Only the % sign, whitespace, and an optional
+    German decimal comma are handled.
+
+    Examples:
+        "-15.30"  → -15.30
+        "-15,30"  → -15.30  (German decimal comma)
+        "-15.30%" → -15.30  (% suffix stripped)
+        "n/a"     → NaN     → None
+    """
+    return (
+        series
+        .astype(str)
+        .str.strip()
+        .str.replace(r"[%\s]", "", regex=True)
+        .str.replace(",",      ".", regex=False)   # German decimal comma → dot
         .pipe(pd.to_numeric, errors="coerce")
     )
 
@@ -248,6 +276,10 @@ def process_north_data_csv(
     for col in _NUMERIC_COLS:
         if col in df.columns:
             df[col] = _coerce_numeric(df[col])
+
+    for col in _PCT_COLS:
+        if col in df.columns:
+            df[col] = _coerce_pct(df[col])
 
     for col in _INT_COLS:
         if col in df.columns:

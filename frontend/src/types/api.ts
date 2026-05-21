@@ -41,6 +41,23 @@ export interface NorthDataFilters {
   nd_founded_before?: number;
   nd_distress_only?: boolean;
   nd_output_format?: NdOutputFormat;
+  // Phase 1 — newly exposed DB columns
+  nd_min_total_assets?: number;
+  nd_max_total_assets?: number;
+  nd_min_employees?: number;
+  nd_max_employees?: number;
+  nd_min_base_capital?: number;
+  nd_max_base_capital?: number;
+  nd_industry_prefix?: string;
+  nd_min_revenue_cagr?: number;
+  nd_min_earnings_cagr?: number;
+  nd_min_earnings?: number;
+  nd_max_earnings?: number;
+  // Distress Core — Golden Metrics filters
+  nd_max_equity_eur?: number;          // ≤ 0 surfaces §19 InsO negative-equity companies
+  nd_min_real_estate_eur?: number;     // tangible recovery asset floor
+  nd_max_earnings_cagr_pct?: number;   // e.g. -5 = only companies declining ≥ 5%
+  nd_min_revenue_cagr_pct?: number;    // e.g. -20 = at least −20% revenue CAGR
 }
 
 export interface OpenRegisterFilters {
@@ -89,4 +106,11 @@ export interface CompanyResult {
   linkedin_url: string | null;
   has_outreach_draft: boolean;
   outreach_draft: string;
+  // M&A Distress Core — present on North Data results, absent on Open Register results
+  equity_eur?: number | null;
+  liabilities_eur?: number | null;
+  real_estate_eur?: number | null;
+  earnings_cagr_pct?: number | null;
+  revenue_cagr_pct?: number | null;
+  cash_on_hand_eur?: number | null;
 }
