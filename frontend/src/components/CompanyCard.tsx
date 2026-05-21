@@ -305,7 +305,13 @@ export function CompanyCard({ company: c }: Props) {
               )}
 
               {/* Outreach draft */}
-              {c.outreach_draft && <OutreachDraft draft={c.outreach_draft} />}
+              {c.outreach_draft && (
+                <OutreachDraft
+                  draft={c.outreach_draft}
+                  companyEmail={c.email}
+                  companyName={c.name}
+                />
+              )}
             </div>
           </div>
         </div>
@@ -386,9 +392,23 @@ function ContactItem({
   );
 }
 
-function OutreachDraft({ draft }: { draft: string }) {
+function OutreachDraft({
+  draft,
+  companyEmail,
+  companyName,
+}: {
+  draft: string;
+  companyEmail: string | null;
+  companyName: string;
+}) {
   const [open, setOpen]     = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const canSend = Boolean(companyEmail?.trim());
+
+  const mailtoHref = canSend
+    ? `mailto:${companyEmail}?subject=${encodeURIComponent(`M&A Inquiry: ${companyName}`)}&body=${encodeURIComponent(draft)}`
+    : undefined;
 
   function handleCopy() {
     navigator.clipboard.writeText(draft).then(() => {
@@ -399,6 +419,7 @@ function OutreachDraft({ draft }: { draft: string }) {
 
   return (
     <div className="rounded-md border border-brand/20 bg-brand/5">
+      {/* Accordion header */}
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
@@ -416,14 +437,52 @@ function OutreachDraft({ draft }: { draft: string }) {
                           bg-slate-950/70 rounded border border-slate-800 p-3 max-h-64 overflow-y-auto">
             {draft}
           </pre>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="mt-2 px-3 py-1.5 rounded border border-brand/25 text-[10px] font-semibold
-                       text-brand hover:bg-brand/10 transition-colors"
-          >
-            {copied ? '✓ Copied' : 'Copy to clipboard'}
-          </button>
+
+          {/* Action row */}
+          <div className="mt-2 flex items-center gap-2 flex-wrap">
+
+            {/* Copy */}
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="px-3 py-1.5 rounded border border-brand/25 text-[10px] font-semibold
+                         text-brand hover:bg-brand/10 transition-colors"
+            >
+              {copied ? '✓ Copied' : 'Copy to clipboard'}
+            </button>
+
+            {/* Open in email client */}
+            <div className="relative group">
+              {canSend ? (
+                <a
+                  href={mailtoHref}
+                  className="px-3 py-1.5 rounded border border-brand/40 bg-brand/10
+                             text-[10px] font-semibold text-brand hover:bg-brand/20
+                             transition-colors inline-block"
+                >
+                  ↗ Open in Email Client
+                </a>
+              ) : (
+                <span
+                  className="px-3 py-1.5 rounded border border-slate-700
+                             text-[10px] font-semibold text-slate-600
+                             cursor-not-allowed inline-block"
+                >
+                  ↗ Open in Email Client
+                </span>
+              )}
+
+              {/* Tooltip — only when email is missing */}
+              {!canSend && (
+                <div className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5
+                                whitespace-nowrap rounded bg-slate-900 border border-slate-700
+                                px-2 py-1 text-[10px] text-slate-400
+                                opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                  No email address available for this target
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </div>

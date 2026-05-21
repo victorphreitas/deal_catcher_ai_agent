@@ -393,13 +393,18 @@ def run_scan_task(scan_id: str, config: dict) -> None:
         )
 
         if send_email and email_to:
+            email_min_score: int = (
+                config["email_min_crisis_score"]
+                if "email_min_crisis_score" in config and config["email_min_crisis_score"] is not None
+                else _read_int_env("EMAIL_MIN_CRISIS_SCORE", 30)
+            )
             max_net_income_eur: int = (
                 config.get("max_net_income_eur")
                 or _read_int_env("MAX_NET_INCOME_EUR", 1_000_000)
             )
             filtered = [
                 r for r in results
-                if r.score >= 30
+                if r.score >= email_min_score
                 and (
                     r.last_year_net_income_eur is None
                     or r.last_year_net_income_eur <= max_net_income_eur
@@ -415,7 +420,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
                     emit("step", {"message": f"Email dispatch failed: {exc}"})
             else:
                 emit("step", {
-                    "message": "Email not sent: no companies meet criteria (Score ≥ 30 & net-income filter)."
+                    "message": f"Email not sent: no companies meet criteria (Score ≥ {email_min_score} & net-income filter)."
                 })
 
         # ── 11. Done ──────────────────────────────────────────────────────────

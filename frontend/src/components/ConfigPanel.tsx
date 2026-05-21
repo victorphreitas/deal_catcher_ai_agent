@@ -33,6 +33,7 @@ const DEFAULTS: ApiConfig = {
   outreach_draft_language: 'de',
   send_email:             false,
   email_to:               '',
+  email_min_crisis_score: 30,
 };
 
 const OR_DEFAULTS: OpenRegisterFilters = {
@@ -186,6 +187,10 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
       if (ndFilters.nd_min_crisis_score_for_outreach != null)      payload.nd_min_crisis_score_for_outreach = ndFilters.nd_min_crisis_score_for_outreach;
       if (ndFilters.nd_max_outreach_drafts != null)                payload.nd_max_outreach_drafts           = ndFilters.nd_max_outreach_drafts;
       payload.nd_output_format = ndFilters.nd_output_format ?? 'narrative';
+      // Delivery settings are shared config — pass them through for ND scans too
+      payload.send_email            = config.send_email;
+      payload.email_to              = config.email_to;
+      payload.email_min_crisis_score = config.email_min_crisis_score;
     }
     onStartScan(payload);
   }
@@ -343,6 +348,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
           ) : (
             <NdAdvanced
               ndFilters={ndFilters} setNd={setNd}
+              config={config} set={set}
             />
           )}
 
@@ -543,6 +549,21 @@ function OrAdvanced({
             disabled={!config.send_email}
           />
         </AdvField>
+        <AdvField label={`Min Crisis Score for Alert — ${config.email_min_crisis_score}`}>
+          <input
+            type="range" min={0} max={100} step={5}
+            value={config.email_min_crisis_score}
+            onChange={e => set('email_min_crisis_score', Number(e.target.value))}
+            className="slider"
+            disabled={!config.send_email}
+          />
+          <div className="flex justify-between text-[9px] text-slate-600 mt-0.5">
+            <span>0</span><span>100</span>
+          </div>
+          <p className="mt-1 text-[9px] text-slate-600 leading-snug">
+            Only companies scoring ≥ this threshold are included in the email.
+          </p>
+        </AdvField>
       </DrawerCol>
     </div>
   );
@@ -551,10 +572,12 @@ function OrAdvanced({
 // ── Advanced drawer — North Data ─────────────────────────────────────────────
 
 function NdAdvanced({
-  ndFilters, setNd,
+  ndFilters, setNd, config, set,
 }: {
   ndFilters: NorthDataFilters;
   setNd: <K extends keyof NorthDataFilters>(k: K, v: NorthDataFilters[K]) => void;
+  config: ApiConfig;
+  set: <K extends keyof ApiConfig>(k: K, v: ApiConfig[K]) => void;
 }) {
   return (
     <div className="grid grid-cols-5 gap-px bg-slate-800">
@@ -872,6 +895,42 @@ function NdAdvanced({
                   {lang === 'de' ? '🇩🇪 DE' : '🇬🇧 EN'}
                 </button>
               ))}
+            </div>
+          </AdvField>
+        </div>
+
+        {/* Report Delivery */}
+        <div className="border-t border-slate-800 pt-3 mt-1 space-y-3">
+          <p className="text-[9px] font-bold tracking-widest uppercase text-slate-600">
+            Report Delivery
+          </p>
+
+          <AdvToggle
+            label="Email Report on Completion"
+            checked={config.send_email}
+            onChange={v => set('send_email', v)}
+          />
+
+          <AdvField label="Recipient Email">
+            <input
+              type="email" className="adv-input"
+              placeholder="you@example.com"
+              value={config.email_to}
+              onChange={e => set('email_to', e.target.value)}
+              disabled={!config.send_email}
+            />
+          </AdvField>
+
+          <AdvField label={`Min Crisis Score for Alert — ${config.email_min_crisis_score}`}>
+            <input
+              type="range" min={0} max={100} step={5}
+              value={config.email_min_crisis_score}
+              onChange={e => set('email_min_crisis_score', Number(e.target.value))}
+              className="slider"
+              disabled={!config.send_email}
+            />
+            <div className="flex justify-between text-[9px] text-slate-600 mt-0.5">
+              <span>0</span><span>100</span>
             </div>
           </AdvField>
         </div>

@@ -79,6 +79,9 @@ class Settings(BaseSettings):
 
     # ── Application ──────────────────────────────────────────────────────────
     app_base_url: str = "https://agent.dealcatcherai.com"
+    # "development" → sandbox mode (outreach emails re-routed to admin inbox)
+    # "production"  → emails sent to real recipients
+    environment: str = Field(default="development")
 
     @field_validator("admin_email")
     @classmethod
@@ -90,6 +93,12 @@ class Settings(BaseSettings):
                 "Example: ADMIN_EMAIL=admin@yourdomain.com"
             )
         return v
+
+    @field_validator("environment")
+    @classmethod
+    def _validate_environment(cls, v: str) -> str:
+        v = v.strip().lower()
+        return v if v in ("development", "production") else "development"
 
     @field_validator("outreach_draft_language")
     @classmethod

@@ -286,21 +286,32 @@ def send_executive_report(results: list, recipient_email: str) -> None:
     """
     Envia relatório executivo em HTML via Resend REST API.
     Usa RESEND_API_KEY e EMAIL_FROM do ambiente.
+
+    In development (ENVIRONMENT != "production") the report is re-routed to
+    ADMIN_EMAIL with a sandbox prefix on the subject.
     """
-    api_key = (os.getenv("RESEND_API_KEY") or "").strip()
+    api_key   = (os.getenv("RESEND_API_KEY") or "").strip()
     from_addr = (os.getenv("EMAIL_FROM") or "").strip()
-    to_addr = (recipient_email or "").strip()
+    to_addr   = (recipient_email or "").strip()
 
     if not api_key:
         raise ValueError("RESEND_API_KEY deve estar definido no .env")
     if not to_addr:
         raise ValueError("recipient_email não pode ser vazio")
 
-    resend.api_key = api_key
+    # ── Development sandbox ───────────────────────────────────────────────────
+    env         = os.getenv("ENVIRONMENT", "development").strip().lower()
+    admin_email = os.getenv("ADMIN_EMAIL", "").strip()
+    subject     = "M&A Alert: Distressed Assets – Krisenerkennung Report"
 
+    if env != "production" and admin_email:
+        subject = f"[SANDBOX TARGET: {to_addr}] {subject}"
+        to_addr = admin_email
+
+    resend.api_key = api_key
     resend.Emails.send({
-        "from": from_addr or "Deal Catcher <onboarding@resend.dev>",
-        "to": [to_addr],
-        "subject": "M&A Alert: Distressed Assets – Krisenerkennung Report",
-        "html": _build_html(results),
+        "from":    from_addr or "Deal Catcher <onboarding@resend.dev>",
+        "to":      [to_addr],
+        "subject": subject,
+        "html":    _build_html(results),
     })

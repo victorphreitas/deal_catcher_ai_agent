@@ -57309,5 +57309,2034 @@
     ],
     "status": "inactive",
     "terminated_at": null
+  },
+  "DE-HRB-D3310-46030": {
+    "address": {
+      "city": "Nürnberg",
+      "country": "DE",
+      "formatted_value": "Lenkersheimer Str. 16a, 90431 Nürnberg",
+      "postal_code": "90431",
+      "start_date": "2026-05-13",
+      "street": "Lenkersheimer Str. 16a"
+    },
+    "addresses": [
+      {
+        "city": "Erlangen",
+        "country": "DE",
+        "formatted_value": "Erlangen",
+        "start_date": "2002-09-24"
+      },
+      {
+        "city": "Erlangen",
+        "country": "DE",
+        "formatted_value": "Sonnenstr. 8, 91058 Erlangen",
+        "postal_code": "91058",
+        "start_date": "2009-05-27",
+        "street": "Sonnenstr. 8"
+      },
+      {
+        "city": "Nürnberg",
+        "country": "DE",
+        "formatted_value": "Lenkersheimer Str. 16a, 90431 Nürnberg",
+        "postal_code": "90431",
+        "start_date": "2026-05-13",
+        "street": "Lenkersheimer Str. 16a"
+      }
+    ],
+    "capital": {
+      "amount": 25000,
+      "currency": "EUR",
+      "start_date": "2002-09-24"
+    },
+    "capitals": [
+      {
+        "amount": 25000,
+        "currency": "EUR",
+        "start_date": "2002-09-24"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2002-02-01",
+        "id": "37154751-b2b5-49fb-bf50-e09629431317",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2026-04-22",
+        "id": "b01196de-b790-450e-9716-59befe619b60",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2002-02-01",
+        "id": "470285b5-31e8-4732-b159-52e9ba720d0e",
+        "latest": false,
+        "type": "shareholder_list"
+      }
+    ],
+    "id": "DE-HRB-D3310-46030",
+    "incorporated_at": "2002-03-06",
+    "indicators": [
+      {
+        "balance_sheet_total": 81987362,
+        "capital_reserves": null,
+        "cash": 34536542,
+        "date": "2023-12-31",
+        "employees": 5,
+        "equity": 49706787,
+        "liabilities": 12641075,
+        "materials": null,
+        "net_income": 5895218,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 70934824,
+        "capital_reserves": null,
+        "cash": 31074550,
+        "date": "2022-12-31",
+        "employees": 6,
+        "equity": 43811569,
+        "liabilities": 10774315,
+        "materials": null,
+        "net_income": 2990592,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 59782751,
+        "capital_reserves": null,
+        "cash": 13372094,
+        "date": "2021-12-31",
+        "employees": 8,
+        "equity": 40820977,
+        "liabilities": 6466774,
+        "materials": null,
+        "net_income": 3687549,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 56229337,
+        "capital_reserves": null,
+        "cash": 11983168,
+        "date": "2020-12-31",
+        "employees": 10,
+        "equity": 37133428,
+        "liabilities": 6758109,
+        "materials": null,
+        "net_income": 3880052,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 49464795,
+        "capital_reserves": null,
+        "cash": 10762962,
+        "date": "2019-12-31",
+        "employees": 11,
+        "equity": 33253376,
+        "liabilities": 6798419,
+        "materials": null,
+        "net_income": 4975254,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 46027851,
+        "capital_reserves": null,
+        "cash": 11016604,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 28278122,
+        "liabilities": 8129729,
+        "materials": null,
+        "net_income": -3855116,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 56072823,
+        "capital_reserves": null,
+        "cash": 26983224,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 32173238,
+        "liabilities": 4590685,
+        "materials": null,
+        "net_income": 4439944,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 47524602,
+        "capital_reserves": null,
+        "cash": 10502020,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 27733294,
+        "liabilities": 11208224,
+        "materials": null,
+        "net_income": 1050034,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 39320436,
+        "capital_reserves": null,
+        "cash": 4890853,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": 20948860,
+        "liabilities": 4503576,
+        "materials": null,
+        "net_income": -2344060,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "71.12"
+        },
+        {
+          "code": "25.53"
+        },
+        {
+          "code": "78.20"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "LFt Concept GmbH",
+      "start_date": "2002-09-24"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "LFt Concept GmbH",
+        "start_date": "2002-09-24"
+      }
+    ],
+    "notarized_at": "2002-02-01",
+    "purpose": {
+      "purpose": "Dienstleistung in den Bereichen Konstruktion und Elektrotechnik. Technische Entwicklung von Produkten der Feinwerktechnik, Anfertigung von Studien, Projektierung elektrotechnischer Anlagen und Erstellung technischer Dokumentation. Fertigung von Prototypen und Nullserien. Produkte der Medizintechnik und Automobiltechnik. Gewerbsmäßige Überlassung von Arbeitnehmern. Die Gesellschaft darf gleichartige oder ähnliche Unternehmen erwerben, sich an solchen beteiligen oder solche vertreten und sämtliche Geschäfte betreiben, die geeignet sind, den Zweck der Gesellschaft zu fördern. Die Gesellschaft darf auch Zweigniederlassungen gründen.",
+      "start_date": "2026-05-13"
+    },
+    "purposes": [
+      {
+        "purpose": "Gegenstand des Unternehmens ist: Dienstleistung in den Bereichen Konstruktion und Elektrotechnik. Technische Entwicklung von Produkten der Feinwerktechnik, Anfertigung von Studien, Projektierung elektrotechnischer Anlagen und Erstellung technischer Dokumentation.",
+        "start_date": "2002-09-24"
+      },
+      {
+        "purpose": "Dienstleistung in den Bereichen Konstruktion und Elektrotechnik. Technische Entwicklung von Prdukten der Feinwerkttechnik, Anfertigung von Studien, Projektierung elektrotechnischer Anlagen und Erstellung technischer Dokumentation. Fertigung von Prototypen und Nullserien. Produkte der Medizintechnik und Automobiltechnik. Gewerbsmäßige Überlassung von Arbeitnehmern. Die Gesellschaft darf gleichartige oder ähnliche Unternehmen erwerben, sich an solchen beteiligen oder solche vertreten und sämtliche Geschäfte betreiben, die geeignet sind, den Zweck der Gesellschaft zu fördern. Die Gesellschaft darf auch Zweigniederlassungen gründen.",
+        "start_date": "2004-01-09"
+      },
+      {
+        "purpose": "Dienstleistung in den Bereichen Konstruktion und Elektrotechnik. Technische Entwicklung von Produkten der Feinwerktechnik, Anfertigung von Studien, Projektierung elektrotechnischer Anlagen und Erstellung technischer Dokumentation. Fertigung von Prototypen und Nullserien. Produkte der Medizintechnik und Automobiltechnik. Gewerbsmäßige Überlassung von Arbeitnehmern. Die Gesellschaft darf gleichartige oder ähnliche Unternehmen erwerben, sich an solchen beteiligen oder solche vertreten und sämtliche Geschäfte betreiben, die geeignet sind, den Zweck der Gesellschaft zu fördern. Die Gesellschaft darf auch Zweigniederlassungen gründen.",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-D3310-46030",
+      "register_court": "Nürnberg",
+      "register_number": "46030",
+      "register_type": "HRB",
+      "start_date": "2026-05-13"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-M1105-8814",
+        "register_court": "Fürth",
+        "register_number": "8814",
+        "register_type": "HRB",
+        "start_date": "2002-09-24"
+      },
+      {
+        "company_id": "DE-HRB-D3310-46030",
+        "register_court": "Nürnberg",
+        "register_number": "46030",
+        "register_type": "HRB",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": null,
+        "id": "d75ac108-6900-4d64-a4e8-93f675c82b83",
+        "legal_person": null,
+        "name": "Frank Latwesen",
+        "natural_person": {
+          "city": "Erlangen",
+          "date_of_birth": "1970-11-20",
+          "first_name": "Frank",
+          "last_name": "Latwesen"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2002-09-24",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "0a2b31b7-a13d-4e7f-b51d-5dd933aa6236",
+        "legal_person": null,
+        "name": "Reinhard Felch",
+        "natural_person": {
+          "city": "Nürnberg",
+          "date_of_birth": "1960-01-06",
+          "first_name": "Reinhard",
+          "last_name": "Felch"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2002-09-24",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-D3310-46030/1778720468.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTTUDLPWDQ%2F20260521%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260521T211758Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEQaDGV1LWNlbnRyYWwtMSJHMEUCIGL0FGfNNvqWbFDQxix4tqZhblvobgmeuZ3K1sSWCDCyAiEAoG%2BPtyMKdwL%2FLFjhlSsqTQ1TFtEFTb7jKmLgU4Frd9cq8AMIDRABGgwzMzM5MTY3NzA1MzUiDJcGGkN2p6Znpz2RvSrNA3uiqyaklHcsOaBQJMNHusZD0duZxpHB2%2BQeMzCtdDxGMtq5MEP1TpNS%2FjfrBIvm%2F6T3xOA%2FwUivWC4D3qLJaduFZSg3gGxrJ0x25oPJ51yURBcvbv2pGeCd%2FzdT6%2FvOUyEYnH%2FKquknkJGMwRkTpxZGUJ2uPqRYEN24ySkKuVckucEFHKugYabRo6Z92AwMfKI4BPyZTOKvIBLpfDraKM%2FNle6E%2FxM1YJWzEoDX0gTDJV7eI1yI7M0zv707AeeTAx11hFYleZgne%2BlE6%2BywVJBtjRKMD5EambTkP2Duf5qHjshI%2F0GDsFFfgY7C0QNk7urN6Lb3X0H1NDEY%2Bvcs46%2BX0PmmFQqJW6G4QxY2KmYBsPB3qb6AvInWpFF%2FX6%2BDUap1YfWk5%2BPQ%2BlFbrW3UM%2FhgrPSDS2mkeM%2FzRvsK%2BEulY9TpmZg26jd%2F6X6E4pi1SFCjD8PzsdJmosjBOVOKDJO5V36KjEDfngnwzvIqJavlUijrVMXyCHiUlWAh223U5AExQ55OucmFkxhvm%2FpZtHiCiBHhzkLobxrG%2BM8wywa9XkCyr1D14Fez4CQ9Yv1oyGFxcqrE7GrehsOD8sXMNAcQ88wbmaqDzZfsDD4wMLnSvdAGOqUBC3mlkTfuhgWxq2hAwDn5Ge15sRV7wCXwAHqYdrGwFf8W7rTFzCVqEhLEHvxfFeeUN391H9tNg19mYJmawC%2FNXw8YDbehNNJeM1CWWiuq2ysZljemdam%2BljIYj37kamGixlL52GGiVzv64VhIJTOAwmN%2BF1rT5VBymBEAkLF4o9bqC9v8FwqQlF6Jt96RnuVZfB8W%2Fm0KWPfRj9ekmBeXoAhLcSne&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3Dchronological_printout.pdf&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=a9a04ab193335cc2919313d0746e7b7dfeb62647163e4af4ec2f2888ec37842c"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-R1102-25373": {
+    "address": {
+      "city": "Dormagen",
+      "country": "DE",
+      "formatted_value": "Flensburger Straße 1, 41540 Dormagen",
+      "postal_code": "41540",
+      "start_date": "2026-05-13",
+      "street": "Flensburger Straße 1"
+    },
+    "addresses": [
+      {
+        "city": "Köln",
+        "country": "DE",
+        "formatted_value": "Schubertstraße 13, 50858 Köln",
+        "postal_code": "50858",
+        "start_date": "2011-11-17",
+        "street": "Schubertstraße 13"
+      },
+      {
+        "city": "Köln",
+        "country": "DE",
+        "formatted_value": "Oskar-Schindler-Straße 11, 50769 Köln",
+        "postal_code": "50769",
+        "start_date": "2014-02-26",
+        "street": "Oskar-Schindler-Straße 11"
+      },
+      {
+        "city": "Dormagen",
+        "country": "DE",
+        "formatted_value": "Flensburger Straße 1, 41540 Dormagen",
+        "postal_code": "41540",
+        "start_date": "2026-05-13",
+        "street": "Flensburger Straße 1"
+      }
+    ],
+    "capital": {
+      "amount": 30000,
+      "currency": "EUR",
+      "start_date": "2017-10-19"
+    },
+    "capitals": [
+      {
+        "amount": 27000,
+        "currency": "EUR",
+        "start_date": "2011-11-17"
+      },
+      {
+        "amount": 30000,
+        "currency": "EUR",
+        "start_date": "2017-10-19"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2023-02-13",
+        "id": "acd52cd9-a552-47ed-a7f5-252f87d127bd",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2023-02-08",
+        "id": "0cf04ffe-a88e-44b7-bb86-3838528c3130",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2017-11-15",
+        "id": "4daf00be-6119-4531-a82e-2bceef1b11ab",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2017-10-25",
+        "id": "a9a0513b-5c2a-4afe-821b-6e4620df72ee",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2016-09-26",
+        "id": "d7f08462-203f-4a0d-b41e-9eeb2215e5ac",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2017-10-17",
+        "id": "034f1729-eda7-4d77-b194-d2a88ce1d31d",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2011-11-17",
+        "id": "de57aa3b-1406-4a31-806a-58b5393d522c",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2011-08-25",
+        "id": "8efe3ec2-472d-4418-9323-6ab1f0d64ff6",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2026-03-24",
+        "id": "686c9a7a-d058-4f9e-942e-4f18536cf91b",
+        "latest": true,
+        "type": "articles_of_association"
+      }
+    ],
+    "id": "DE-HRB-R1102-25373",
+    "incorporated_at": "2011-11-17",
+    "indicators": [
+      {
+        "balance_sheet_total": 100517458,
+        "capital_reserves": null,
+        "cash": 322418,
+        "date": "2023-12-31",
+        "employees": 0,
+        "equity": 923714,
+        "liabilities": 98982369,
+        "materials": null,
+        "net_income": -2183271,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 8482078,
+        "capital_reserves": null,
+        "cash": 8247788,
+        "date": "2022-12-31",
+        "employees": 0,
+        "equity": 3106985,
+        "liabilities": 4529075,
+        "materials": null,
+        "net_income": -67862,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "70.10"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "KART Holding Verwaltungs GmbH",
+      "start_date": "2011-11-17"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "KART Holding Verwaltungs GmbH",
+        "start_date": "2011-11-17"
+      }
+    ],
+    "notarized_at": "2011-08-25",
+    "purpose": {
+      "purpose": "Verwaltung von Unternehmen und Unternehmensbeteiligungen, insbesondere Beteiligung als persönlich haftende Gesellschafterin und Übernahme der Geschäftsführung von Handelsgesellschaften, namentlich der KART Holding GmbH & Co. KG mit Sitz in Köln.",
+      "start_date": "2026-05-13"
+    },
+    "purposes": [
+      {
+        "purpose": "der Erwerb und die Verwaltung von Unternehmen und Unternehmensbeteiligungen, insbesondere die Beteiligung als persönlich haftende Gesellschafterin und Übernahme der Geschäftsführung von Handelsgesellschaften, namentlich der KART Holding GmbH & Co. KG mit Sitz in Köln.",
+        "start_date": "2011-11-17"
+      },
+      {
+        "purpose": "Verwaltung von Unternehmen und Unternehmensbeteiligungen, insbesondere Beteiligung als persönlich haftende Gesellschafterin und Übernahme der Geschäftsführung von Handelsgesellschaften, namentlich der KART Holding GmbH & Co. KG mit Sitz in Köln.",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-R1102-25373",
+      "register_court": "Neuss",
+      "register_number": "25373",
+      "register_type": "HRB",
+      "start_date": "2026-05-13"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-R3306-73976",
+        "register_court": "Köln",
+        "register_number": "73976",
+        "register_type": "HRB",
+        "start_date": "2011-11-17"
+      },
+      {
+        "company_id": "DE-HRB-R1102-25373",
+        "register_court": "Neuss",
+        "register_number": "25373",
+        "register_type": "HRB",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2016-06-08",
+        "id": "1106d003-5fa8-499f-87cc-aa0496f134d8",
+        "legal_person": null,
+        "name": "Klaus Egid Kirschner",
+        "natural_person": {
+          "city": "Köln",
+          "date_of_birth": "1967-12-19",
+          "first_name": "Klaus Egid",
+          "last_name": "Kirschner"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2011-11-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2016-06-08",
+        "id": "d0ac07d0-6770-49af-9e2d-9bcfea253214",
+        "legal_person": null,
+        "name": "André Beelmann",
+        "natural_person": {
+          "city": "Münster",
+          "date_of_birth": "1977-09-22",
+          "first_name": "André",
+          "last_name": "Beelmann"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2011-11-17",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "28a066f6-5b44-48c7-a685-8e51fde37050",
+        "legal_person": null,
+        "name": "Sebastian Boekholt",
+        "natural_person": {
+          "city": "Köln",
+          "date_of_birth": "1985-07-09",
+          "first_name": "Sebastian",
+          "last_name": "Boekholt"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2016-06-08",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2022-11-03",
+        "id": "1106d003-5fa8-499f-87cc-aa0496f134d8",
+        "legal_person": null,
+        "name": "Klaus Kirschner",
+        "natural_person": {
+          "city": "Köln",
+          "date_of_birth": "1967-12-19",
+          "first_name": "Klaus",
+          "last_name": "Kirschner"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2017-09-21",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2026-05-13",
+        "id": "d0ac07d0-6770-49af-9e2d-9bcfea253214",
+        "legal_person": null,
+        "name": "André Beelmann",
+        "natural_person": {
+          "city": "Münster",
+          "date_of_birth": "1977-09-22",
+          "first_name": "André",
+          "last_name": "Beelmann"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2022-11-03",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "d0ac07d0-6770-49af-9e2d-9bcfea253214",
+        "legal_person": null,
+        "name": "André Beelmann",
+        "natural_person": {
+          "city": "Münster",
+          "date_of_birth": "1977-09-22",
+          "first_name": "André",
+          "last_name": "Beelmann"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2026-05-13",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-R1102-25373/1778720467.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTTUDLPWDQ%2F20260521%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260521T211759Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEQaDGV1LWNlbnRyYWwtMSJHMEUCIGL0FGfNNvqWbFDQxix4tqZhblvobgmeuZ3K1sSWCDCyAiEAoG%2BPtyMKdwL%2FLFjhlSsqTQ1TFtEFTb7jKmLgU4Frd9cq8AMIDRABGgwzMzM5MTY3NzA1MzUiDJcGGkN2p6Znpz2RvSrNA3uiqyaklHcsOaBQJMNHusZD0duZxpHB2%2BQeMzCtdDxGMtq5MEP1TpNS%2FjfrBIvm%2F6T3xOA%2FwUivWC4D3qLJaduFZSg3gGxrJ0x25oPJ51yURBcvbv2pGeCd%2FzdT6%2FvOUyEYnH%2FKquknkJGMwRkTpxZGUJ2uPqRYEN24ySkKuVckucEFHKugYabRo6Z92AwMfKI4BPyZTOKvIBLpfDraKM%2FNle6E%2FxM1YJWzEoDX0gTDJV7eI1yI7M0zv707AeeTAx11hFYleZgne%2BlE6%2BywVJBtjRKMD5EambTkP2Duf5qHjshI%2F0GDsFFfgY7C0QNk7urN6Lb3X0H1NDEY%2Bvcs46%2BX0PmmFQqJW6G4QxY2KmYBsPB3qb6AvInWpFF%2FX6%2BDUap1YfWk5%2BPQ%2BlFbrW3UM%2FhgrPSDS2mkeM%2FzRvsK%2BEulY9TpmZg26jd%2F6X6E4pi1SFCjD8PzsdJmosjBOVOKDJO5V36KjEDfngnwzvIqJavlUijrVMXyCHiUlWAh223U5AExQ55OucmFkxhvm%2FpZtHiCiBHhzkLobxrG%2BM8wywa9XkCyr1D14Fez4CQ9Yv1oyGFxcqrE7GrehsOD8sXMNAcQ88wbmaqDzZfsDD4wMLnSvdAGOqUBC3mlkTfuhgWxq2hAwDn5Ge15sRV7wCXwAHqYdrGwFf8W7rTFzCVqEhLEHvxfFeeUN391H9tNg19mYJmawC%2FNXw8YDbehNNJeM1CWWiuq2ysZljemdam%2BljIYj37kamGixlL52GGiVzv64VhIJTOAwmN%2BF1rT5VBymBEAkLF4o9bqC9v8FwqQlF6Jt96RnuVZfB8W%2Fm0KWPfRj9ekmBeXoAhLcSne&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3Dchronological_printout.pdf&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=f1c606ac9271011e5bb2ae44b013a84bc1fd8eeccb0dc185d9273b33f68384d7"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-D2601-312528": {
+    "address": {
+      "city": "Gilching",
+      "country": "DE",
+      "formatted_value": "Griesbergstraße 1 D, 82205 Gilching",
+      "postal_code": "82205",
+      "start_date": "2026-05-13",
+      "street": "Griesbergstraße 1 D"
+    },
+    "addresses": [
+      {
+        "city": "Leipzig",
+        "country": "DE",
+        "formatted_value": "Leipzig",
+        "start_date": "2002-04-24"
+      },
+      {
+        "city": "Leipzig",
+        "country": "DE",
+        "formatted_value": "Motteler Straße 7, 04155 Leipzig",
+        "postal_code": "04155",
+        "start_date": "2011-07-28",
+        "street": "Motteler Straße 7"
+      },
+      {
+        "city": "Gilching",
+        "country": "DE",
+        "formatted_value": "Griesbergstraße 1 D, 82205 Gilching",
+        "postal_code": "82205",
+        "start_date": "2026-05-13",
+        "street": "Griesbergstraße 1 D"
+      }
+    ],
+    "capital": {
+      "amount": 80000,
+      "currency": "DEM",
+      "start_date": "2002-04-24"
+    },
+    "capitals": [
+      {
+        "amount": 80000,
+        "currency": "DEM",
+        "start_date": "2002-04-24"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2026-04-13",
+        "id": "91f289e0-9273-478b-abaf-3c9f309b701e",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2026-04-13",
+        "id": "6c7fb04f-8376-4f23-841a-d4b60a5781bd",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2026-05-05",
+        "id": "a979741a-2d99-4142-8a31-ba3f212b7571",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2026-03-24",
+        "id": "c45af582-2459-4d43-a90a-dbb7e5e48507",
+        "latest": false,
+        "type": "shareholder_list"
+      }
+    ],
+    "id": "DE-HRB-D2601-312528",
+    "incorporated_at": "2002-04-24",
+    "indicators": [
+      {
+        "balance_sheet_total": 17510728,
+        "capital_reserves": null,
+        "cash": 3826155,
+        "date": "2023-12-31",
+        "employees": null,
+        "equity": 4052252,
+        "liabilities": 10800704,
+        "materials": null,
+        "net_income": 1707035,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 15449934,
+        "capital_reserves": null,
+        "cash": 95973,
+        "date": "2022-12-31",
+        "employees": null,
+        "equity": 2345217,
+        "liabilities": 10207709,
+        "materials": null,
+        "net_income": -4519497,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 17983376,
+        "capital_reserves": null,
+        "cash": 467706,
+        "date": "2019-12-31",
+        "employees": null,
+        "equity": 378664,
+        "liabilities": 15310420,
+        "materials": null,
+        "net_income": -3705709,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 15364663,
+        "capital_reserves": null,
+        "cash": 821844,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 4084373,
+        "liabilities": 9059898,
+        "materials": null,
+        "net_income": -2967648,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 13584420,
+        "capital_reserves": null,
+        "cash": 945897,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 7031866,
+        "liabilities": 4245789,
+        "materials": null,
+        "net_income": -8010995,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 18369058,
+        "capital_reserves": null,
+        "cash": 1012079,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 15042861,
+        "liabilities": 495884,
+        "materials": null,
+        "net_income": 4369904,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 14644808,
+        "capital_reserves": null,
+        "cash": 2296498,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": 10672957,
+        "liabilities": 883803,
+        "materials": null,
+        "net_income": -5493853,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "46.42"
+        },
+        {
+          "code": "47.55"
+        },
+        {
+          "code": "43.32"
+        },
+        {
+          "code": "41.00"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "Raum & Textil Beratungs-, Planungs- und Vertriebs-GmbH",
+      "start_date": "2002-04-24"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "Raum & Textil Beratungs-, Planungs- und Vertriebs-GmbH",
+        "start_date": "2002-04-24"
+      }
+    ],
+    "notarized_at": "1987-05-21",
+    "purpose": {
+      "purpose": "Groß- und Einzelhandel von Heimtextilien und Inneneinrichtung; Generalunternehmertätigkeit; Beratung und Planung im Innenausbau; Altbausanierung und Altbaurenovierung; Import und Export von Heimtextilien und verwandte Tätigkeiten.",
+      "start_date": "2026-05-13"
+    },
+    "purposes": [
+      {
+        "purpose": "Groß- und Einzelhandel mit Heimtextilien und Inneneinrichtung, Generalunternehmertätigkeit, Beratung und Planung im Innenausbau, Altbausanierung und Altbaurenovierung, Import und Export von Heimtextilien und verwandte Tätigkeiten.",
+        "start_date": "2002-04-24"
+      },
+      {
+        "purpose": "Groß- und Einzelhandel von Heimtextilien und Inneneinrichtung; Generalunternehmertätigkeit; Beratung und Planung im Innenausbau; Altbausanierung und Altbaurenovierung; Import und Export von Heimtextilien und verwandte Tätigkeiten.",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-D2601-312528",
+      "register_court": "München",
+      "register_number": "312528",
+      "register_type": "HRB",
+      "start_date": "2026-05-13"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-U1308-10673",
+        "register_court": "Leipzig",
+        "register_number": "10673",
+        "register_type": "HRB",
+        "start_date": "2002-04-24"
+      },
+      {
+        "company_id": "DE-HRB-D2601-312528",
+        "register_court": "München",
+        "register_number": "312528",
+        "register_type": "HRB",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2026-04-27",
+        "id": null,
+        "legal_person": null,
+        "name": "Anette Sander",
+        "natural_person": {
+          "city": "Leipzig",
+          "date_of_birth": null,
+          "first_name": "Anette",
+          "last_name": "Sander"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2002-04-24",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "e5c0dbe8-9f5e-4810-a959-947399024413",
+        "legal_person": null,
+        "name": "Jochen Tenerowicz",
+        "natural_person": {
+          "city": "Gilching",
+          "date_of_birth": "1950-05-21",
+          "first_name": "Jochen",
+          "last_name": "Tenerowicz"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2026-04-27",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-D2601-312528/1778716876.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTTUDLPWDQ%2F20260521%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260521T211800Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEQaDGV1LWNlbnRyYWwtMSJHMEUCIGL0FGfNNvqWbFDQxix4tqZhblvobgmeuZ3K1sSWCDCyAiEAoG%2BPtyMKdwL%2FLFjhlSsqTQ1TFtEFTb7jKmLgU4Frd9cq8AMIDRABGgwzMzM5MTY3NzA1MzUiDJcGGkN2p6Znpz2RvSrNA3uiqyaklHcsOaBQJMNHusZD0duZxpHB2%2BQeMzCtdDxGMtq5MEP1TpNS%2FjfrBIvm%2F6T3xOA%2FwUivWC4D3qLJaduFZSg3gGxrJ0x25oPJ51yURBcvbv2pGeCd%2FzdT6%2FvOUyEYnH%2FKquknkJGMwRkTpxZGUJ2uPqRYEN24ySkKuVckucEFHKugYabRo6Z92AwMfKI4BPyZTOKvIBLpfDraKM%2FNle6E%2FxM1YJWzEoDX0gTDJV7eI1yI7M0zv707AeeTAx11hFYleZgne%2BlE6%2BywVJBtjRKMD5EambTkP2Duf5qHjshI%2F0GDsFFfgY7C0QNk7urN6Lb3X0H1NDEY%2Bvcs46%2BX0PmmFQqJW6G4QxY2KmYBsPB3qb6AvInWpFF%2FX6%2BDUap1YfWk5%2BPQ%2BlFbrW3UM%2FhgrPSDS2mkeM%2FzRvsK%2BEulY9TpmZg26jd%2F6X6E4pi1SFCjD8PzsdJmosjBOVOKDJO5V36KjEDfngnwzvIqJavlUijrVMXyCHiUlWAh223U5AExQ55OucmFkxhvm%2FpZtHiCiBHhzkLobxrG%2BM8wywa9XkCyr1D14Fez4CQ9Yv1oyGFxcqrE7GrehsOD8sXMNAcQ88wbmaqDzZfsDD4wMLnSvdAGOqUBC3mlkTfuhgWxq2hAwDn5Ge15sRV7wCXwAHqYdrGwFf8W7rTFzCVqEhLEHvxfFeeUN391H9tNg19mYJmawC%2FNXw8YDbehNNJeM1CWWiuq2ysZljemdam%2BljIYj37kamGixlL52GGiVzv64VhIJTOAwmN%2BF1rT5VBymBEAkLF4o9bqC9v8FwqQlF6Jt96RnuVZfB8W%2Fm0KWPfRj9ekmBeXoAhLcSne&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3Dchronological_printout.pdf&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=5a880dbd0885bc05595f95a5cbb06fe99c42fa0099987190b59f305c5871a4f2"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-X1721-27567_HL": {
+    "address": {
+      "city": "Ahrensburg",
+      "country": "DE",
+      "formatted_value": "Hamburger Straße 23, 22926 Ahrensburg",
+      "postal_code": "22926",
+      "start_date": "2026-05-13",
+      "street": "Hamburger Straße 23"
+    },
+    "addresses": [
+      {
+        "city": "Berlin",
+        "country": "DE",
+        "formatted_value": "Am Zirkus 18, 10117 Berlin",
+        "postal_code": "10117",
+        "start_date": "2021-11-29",
+        "street": "Am Zirkus 18"
+      },
+      {
+        "city": "Hamburg",
+        "country": "DE",
+        "formatted_value": "Klärchenstraße 10, 22299 Hamburg",
+        "postal_code": "22299",
+        "start_date": "2021-12-29",
+        "street": "Klärchenstraße 10"
+      },
+      {
+        "city": "Hamburg",
+        "country": "DE",
+        "formatted_value": "Hamburg",
+        "start_date": "2022-08-10"
+      },
+      {
+        "city": "Hamburg",
+        "country": "DE",
+        "extra": "Dr. Vera Schreiter",
+        "formatted_value": "Neumünstersche Straße 38, 20251 Hamburg",
+        "postal_code": "20251",
+        "start_date": "2022-08-05",
+        "street": "Neumünstersche Straße 38"
+      },
+      {
+        "city": "Ahrensburg",
+        "country": "DE",
+        "formatted_value": "Hamburger Straße 23, 22926 Ahrensburg",
+        "postal_code": "22926",
+        "start_date": "2026-05-13",
+        "street": "Hamburger Straße 23"
+      }
+    ],
+    "capital": {
+      "amount": 500,
+      "currency": "EUR",
+      "start_date": "2021-11-29"
+    },
+    "capitals": [
+      {
+        "amount": 500,
+        "currency": "EUR",
+        "start_date": "2021-11-29"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2021-11-30",
+        "id": "90bc91de-c315-45a1-a9d3-ccec03a61682",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2021-09-22",
+        "id": "b93dd434-1232-4f4f-9195-254873f0b394",
+        "latest": true,
+        "type": "sample_protocol"
+      },
+      {
+        "date": "2022-08-02",
+        "id": "dcf422e8-5f7c-45c1-a4ce-99e999fc883c",
+        "latest": true,
+        "type": "articles_of_association"
+      }
+    ],
+    "id": "DE-HRB-X1721-27567_HL",
+    "incorporated_at": "2021-11-29",
+    "indicators": [
+      {
+        "balance_sheet_total": 8529155,
+        "capital_reserves": null,
+        "cash": 155082,
+        "date": "2023-12-31",
+        "employees": 0,
+        "equity": 0,
+        "liabilities": 8419155,
+        "materials": null,
+        "net_income": -133550,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 7879155,
+        "capital_reserves": null,
+        "cash": 96,
+        "date": "2022-12-31",
+        "employees": null,
+        "equity": 0,
+        "liabilities": 7769155,
+        "materials": null,
+        "net_income": null,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "64.21"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "AREV Venture UG (haftungsbeschränkt)",
+      "start_date": "2021-11-29"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "AREV Venture UG (haftungsbeschränkt)",
+        "start_date": "2021-11-29"
+      }
+    ],
+    "notarized_at": "2021-09-22",
+    "purpose": {
+      "purpose": "Gegenstand des Unternehmens ist der Erwerb, Halten, Verwalten und Verwerten von Beteiligungen und Vermögensanlagen aller Art, ausschließlich im eigenen Namen und auf eigene Rechnung, nicht für Dritte, sowie damit verbundene Geschäfte, soweit hierfür keine behördliche Genehmigung erforderlich ist.",
+      "start_date": "2022-08-05"
+    },
+    "purposes": [
+      {
+        "purpose": "Erwerb, Halten, Verwalten und Verwerten von Beteiligungen und Vermögensanlagen aller Art, ausschließlich im eigenen Namen und auf eigene Rechnung, nicht für Dritte, sowie damit verbundene Geschäfte, soweit hierfür keine behördliche Genehmigung erforderlich ist",
+        "start_date": "2021-11-29"
+      },
+      {
+        "purpose": "Gegenstand des Unternehmens ist der Erwerb, Halten, Verwalten und Verwerten von Beteiligungen und Vermögensanlagen aller Art, ausschließlich im eigenen Namen und auf eigene Rechnung, nicht für Dritte, sowie damit verbundene Geschäfte, soweit hierfür keine behördliche Genehmigung erforderlich ist.",
+        "start_date": "2022-08-05"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-X1721-27567_HL",
+      "register_court": "Lübeck",
+      "register_number": "27567",
+      "register_type": "HRB",
+      "start_date": "2026-05-13"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-F1103-236163",
+        "register_court": "Berlin (Charlottenburg)",
+        "register_number": "236163",
+        "register_type": "HRB",
+        "start_date": "2021-11-29"
+      },
+      {
+        "company_id": "DE-HRB-K1101-176571",
+        "register_court": "Hamburg",
+        "register_number": "176571",
+        "register_type": "HRB",
+        "start_date": "2022-08-05"
+      },
+      {
+        "company_id": "DE-HRB-X1721-27567_HL",
+        "register_court": "Lübeck",
+        "register_number": "27567",
+        "register_type": "HRB",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": null,
+        "id": "055b81f8-71cc-4de6-9b07-eadbc233629e",
+        "legal_person": null,
+        "name": "Vera Schreiter",
+        "natural_person": {
+          "city": "Hamburg",
+          "date_of_birth": "1983-04-29",
+          "first_name": "Vera",
+          "last_name": "Schreiter"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2021-11-29",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-X1721-27567_HL/1778713283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTTUDLPWDQ%2F20260521%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260521T211800Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEQaDGV1LWNlbnRyYWwtMSJHMEUCIGL0FGfNNvqWbFDQxix4tqZhblvobgmeuZ3K1sSWCDCyAiEAoG%2BPtyMKdwL%2FLFjhlSsqTQ1TFtEFTb7jKmLgU4Frd9cq8AMIDRABGgwzMzM5MTY3NzA1MzUiDJcGGkN2p6Znpz2RvSrNA3uiqyaklHcsOaBQJMNHusZD0duZxpHB2%2BQeMzCtdDxGMtq5MEP1TpNS%2FjfrBIvm%2F6T3xOA%2FwUivWC4D3qLJaduFZSg3gGxrJ0x25oPJ51yURBcvbv2pGeCd%2FzdT6%2FvOUyEYnH%2FKquknkJGMwRkTpxZGUJ2uPqRYEN24ySkKuVckucEFHKugYabRo6Z92AwMfKI4BPyZTOKvIBLpfDraKM%2FNle6E%2FxM1YJWzEoDX0gTDJV7eI1yI7M0zv707AeeTAx11hFYleZgne%2BlE6%2BywVJBtjRKMD5EambTkP2Duf5qHjshI%2F0GDsFFfgY7C0QNk7urN6Lb3X0H1NDEY%2Bvcs46%2BX0PmmFQqJW6G4QxY2KmYBsPB3qb6AvInWpFF%2FX6%2BDUap1YfWk5%2BPQ%2BlFbrW3UM%2FhgrPSDS2mkeM%2FzRvsK%2BEulY9TpmZg26jd%2F6X6E4pi1SFCjD8PzsdJmosjBOVOKDJO5V36KjEDfngnwzvIqJavlUijrVMXyCHiUlWAh223U5AExQ55OucmFkxhvm%2FpZtHiCiBHhzkLobxrG%2BM8wywa9XkCyr1D14Fez4CQ9Yv1oyGFxcqrE7GrehsOD8sXMNAcQ88wbmaqDzZfsDD4wMLnSvdAGOqUBC3mlkTfuhgWxq2hAwDn5Ge15sRV7wCXwAHqYdrGwFf8W7rTFzCVqEhLEHvxfFeeUN391H9tNg19mYJmawC%2FNXw8YDbehNNJeM1CWWiuq2ysZljemdam%2BljIYj37kamGixlL52GGiVzv64VhIJTOAwmN%2BF1rT5VBymBEAkLF4o9bqC9v8FwqQlF6Jt96RnuVZfB8W%2Fm0KWPfRj9ekmBeXoAhLcSne&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3Dchronological_printout.pdf&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=7d16bae672138a788fb4cc4e22c652f77b41133bba6389da462828badcf4969e"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-Y1206-524663": {
+    "address": {
+      "city": "Ebeleben",
+      "country": "DE",
+      "formatted_value": "Teichdamm 2, 99713 Ebeleben",
+      "postal_code": "99713",
+      "start_date": "2026-05-13",
+      "street": "Teichdamm 2"
+    },
+    "addresses": [
+      {
+        "city": "Ingolstadt",
+        "country": "DE",
+        "formatted_value": "Ingolstadt",
+        "start_date": "2004-04-27"
+      },
+      {
+        "city": "Ingolstadt",
+        "country": "DE",
+        "formatted_value": "Jurastraße 21, 85049 Ingolstadt",
+        "postal_code": "85049",
+        "start_date": "2011-02-07",
+        "street": "Jurastraße 21"
+      },
+      {
+        "city": "Ebeleben",
+        "country": "DE",
+        "formatted_value": "Teichdamm 2, 99713 Ebeleben",
+        "postal_code": "99713",
+        "start_date": "2026-05-13",
+        "street": "Teichdamm 2"
+      }
+    ],
+    "capital": {
+      "amount": 25000,
+      "currency": "EUR",
+      "start_date": "2004-04-27"
+    },
+    "capitals": [
+      {
+        "amount": 25000,
+        "currency": "EUR",
+        "start_date": "2004-04-27"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2015-11-03",
+        "id": "6e202303-9742-47f6-ba64-3e43ff6b6e9d",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2026-05-13",
+        "id": "f2602e52-0e32-4ea2-a5d7-a8b03cc81c9f",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2000-02-15",
+        "id": "694698c3-5ca6-4e65-83d9-df7cdee2f380",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2000-02-15",
+        "id": "8963d42d-3cd5-4c32-a1b3-68d6eb7ae7de",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2025-12-11",
+        "id": "f78c2c86-9bf6-416f-949d-c79021ae5c3e",
+        "latest": true,
+        "type": "articles_of_association"
+      }
+    ],
+    "id": "DE-HRB-Y1206-524663",
+    "incorporated_at": "2000-03-10",
+    "indicators": [
+      {
+        "balance_sheet_total": 21703735,
+        "capital_reserves": null,
+        "cash": 8221125,
+        "date": "2022-12-31",
+        "employees": null,
+        "equity": 2766158,
+        "liabilities": 18475630,
+        "materials": null,
+        "net_income": -7931921,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 40119461,
+        "capital_reserves": null,
+        "cash": 17496726,
+        "date": "2021-12-31",
+        "employees": null,
+        "equity": 10698079,
+        "liabilities": 20211459,
+        "materials": null,
+        "net_income": -7341478,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 36911040,
+        "capital_reserves": null,
+        "cash": 25069585,
+        "date": "2020-12-31",
+        "employees": null,
+        "equity": 18039557,
+        "liabilities": 14529551,
+        "materials": null,
+        "net_income": 3101878,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 48021817,
+        "capital_reserves": null,
+        "cash": 36628696,
+        "date": "2019-12-31",
+        "employees": null,
+        "equity": 14937679,
+        "liabilities": 29331848,
+        "materials": null,
+        "net_income": 9487651,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 25395054,
+        "capital_reserves": null,
+        "cash": 13778774,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 5450028,
+        "liabilities": 18920379,
+        "materials": null,
+        "net_income": 9231275,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 38537413,
+        "capital_reserves": null,
+        "cash": 9066146,
+        "date": "2015-12-31",
+        "employees": null,
+        "equity": null,
+        "liabilities": 38123834,
+        "materials": null,
+        "net_income": 1733767,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "46.22"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "Diadem Deutschland GmbH",
+      "start_date": "2026-05-13"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "APP Dachgarten GmbH",
+        "start_date": "2004-04-27"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "Diadem Deutschland GmbH",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "notarized_at": "2000-02-10",
+    "purpose": {
+      "purpose": "der Im- und Export von und Handel mit Waren aller Art, soweit keine Genehmigungen hierzu erforderlich sind, insbesondere von Zubehör für die Gestaltung von Dachgärten.",
+      "start_date": "2026-05-13"
+    },
+    "purposes": [
+      {
+        "purpose": "Im- und Export von und Handel mit Waren aller Art, soweit keine Genehmigungen hierzu erforderlich sind, insbesondere von Zubehör für die Gestaltung von Dachgärten.",
+        "start_date": "2004-04-27"
+      },
+      {
+        "purpose": "der Im- und Export von und Handel mit Waren aller Art, soweit keine Genehmigungen hierzu erforderlich sind, insbesondere von Zubehör für die Gestaltung von Dachgärten.",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-Y1206-524663",
+      "register_court": "Jena",
+      "register_number": "524663",
+      "register_type": "HRB",
+      "start_date": "2026-05-13"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-D5701-2762",
+        "register_court": "Ingolstadt",
+        "register_number": "2762",
+        "register_type": "HRB",
+        "start_date": "2004-04-27"
+      },
+      {
+        "company_id": "DE-HRB-Y1206-524663",
+        "register_court": "Jena",
+        "register_number": "524663",
+        "register_type": "HRB",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": null,
+        "id": "3c176cb6-459d-441a-aca7-29da9a11f18a",
+        "legal_person": null,
+        "name": "Peter Csizmadia",
+        "natural_person": {
+          "city": "Ingolstadt",
+          "date_of_birth": "1968-12-30",
+          "first_name": "Peter",
+          "last_name": "Csizmadia"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2004-04-27",
+        "type": "natural_person"
+      },
+      {
+        "end_date": "2015-11-03",
+        "id": "4f736c5a-7aa0-4894-84b8-54aaf1ca73c1",
+        "legal_person": null,
+        "name": "Gabor Varga",
+        "natural_person": {
+          "city": "Györ",
+          "date_of_birth": "1968-10-31",
+          "first_name": "Gabor",
+          "last_name": "Varga"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2004-04-27",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-Y1206-524663/1778709660.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTTUDLPWDQ%2F20260521%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260521T211801Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEQaDGV1LWNlbnRyYWwtMSJHMEUCIGL0FGfNNvqWbFDQxix4tqZhblvobgmeuZ3K1sSWCDCyAiEAoG%2BPtyMKdwL%2FLFjhlSsqTQ1TFtEFTb7jKmLgU4Frd9cq8AMIDRABGgwzMzM5MTY3NzA1MzUiDJcGGkN2p6Znpz2RvSrNA3uiqyaklHcsOaBQJMNHusZD0duZxpHB2%2BQeMzCtdDxGMtq5MEP1TpNS%2FjfrBIvm%2F6T3xOA%2FwUivWC4D3qLJaduFZSg3gGxrJ0x25oPJ51yURBcvbv2pGeCd%2FzdT6%2FvOUyEYnH%2FKquknkJGMwRkTpxZGUJ2uPqRYEN24ySkKuVckucEFHKugYabRo6Z92AwMfKI4BPyZTOKvIBLpfDraKM%2FNle6E%2FxM1YJWzEoDX0gTDJV7eI1yI7M0zv707AeeTAx11hFYleZgne%2BlE6%2BywVJBtjRKMD5EambTkP2Duf5qHjshI%2F0GDsFFfgY7C0QNk7urN6Lb3X0H1NDEY%2Bvcs46%2BX0PmmFQqJW6G4QxY2KmYBsPB3qb6AvInWpFF%2FX6%2BDUap1YfWk5%2BPQ%2BlFbrW3UM%2FhgrPSDS2mkeM%2FzRvsK%2BEulY9TpmZg26jd%2F6X6E4pi1SFCjD8PzsdJmosjBOVOKDJO5V36KjEDfngnwzvIqJavlUijrVMXyCHiUlWAh223U5AExQ55OucmFkxhvm%2FpZtHiCiBHhzkLobxrG%2BM8wywa9XkCyr1D14Fez4CQ9Yv1oyGFxcqrE7GrehsOD8sXMNAcQ88wbmaqDzZfsDD4wMLnSvdAGOqUBC3mlkTfuhgWxq2hAwDn5Ge15sRV7wCXwAHqYdrGwFf8W7rTFzCVqEhLEHvxfFeeUN391H9tNg19mYJmawC%2FNXw8YDbehNNJeM1CWWiuq2ysZljemdam%2BljIYj37kamGixlL52GGiVzv64VhIJTOAwmN%2BF1rT5VBymBEAkLF4o9bqC9v8FwqQlF6Jt96RnuVZfB8W%2Fm0KWPfRj9ekmBeXoAhLcSne&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3Dchronological_printout.pdf&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=3612c0a0c5a95cbb1e66a6d224087857e9bf863018cb08d81f222296cad5ac0b"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-K1101-199127": {
+    "address": {
+      "city": "Hamburg",
+      "country": "DE",
+      "formatted_value": "Frankring 27 c, 22359 Hamburg",
+      "postal_code": "22359",
+      "start_date": "2026-05-13",
+      "street": "Frankring 27 c"
+    },
+    "addresses": [
+      {
+        "city": "Egestorf",
+        "country": "DE",
+        "formatted_value": "Garlstofer Straße 3, 21272 Egestorf",
+        "postal_code": "21272",
+        "start_date": "2015-07-16",
+        "street": "Garlstofer Straße 3"
+      },
+      {
+        "city": "Bad Schwartau",
+        "country": "DE",
+        "formatted_value": "Bad Schwartau",
+        "start_date": "2016-03-17"
+      },
+      {
+        "city": "Bad Schwartau",
+        "country": "DE",
+        "formatted_value": "Lübecker Straße 42, 23611 Bad Schwartau",
+        "postal_code": "23611",
+        "start_date": "2016-03-04",
+        "street": "Lübecker Straße 42"
+      },
+      {
+        "city": "Hamburg",
+        "country": "DE",
+        "formatted_value": "Frankring 27 c, 22359 Hamburg",
+        "postal_code": "22359",
+        "start_date": "2026-05-13",
+        "street": "Frankring 27 c"
+      }
+    ],
+    "capital": {
+      "amount": 25000,
+      "currency": "EUR",
+      "start_date": "2015-07-16"
+    },
+    "capitals": [
+      {
+        "amount": 25000,
+        "currency": "EUR",
+        "start_date": "2015-07-16"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2018-01-19",
+        "id": "9f61d2c9-22d0-4b3c-b239-01e1c8a37725",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2017-12-21",
+        "id": "32c3782d-7bf6-43ae-a3d5-36560b918636",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2018-01-05",
+        "id": "7d469730-e4aa-43c5-905c-5181ae7cceba",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2026-02-20",
+        "id": "ba91dbf7-d802-442c-b367-07bedf0fed4a",
+        "latest": true,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2016-03-11",
+        "id": "67fefdcb-91b6-4203-891c-fea24f00d06e",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2016-02-22",
+        "id": "e0380140-376d-4a12-a2dc-cd11872925db",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2015-07-16",
+        "id": "432ee78a-f537-429d-b4e2-34fd00ae988e",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2015-05-18",
+        "id": "1f221919-764b-4fb9-92e4-6e4f50bec518",
+        "latest": false,
+        "type": "articles_of_association"
+      }
+    ],
+    "id": "DE-HRB-K1101-199127",
+    "incorporated_at": "2015-07-16",
+    "indicators": [
+      {
+        "balance_sheet_total": 309097576,
+        "capital_reserves": null,
+        "cash": 0,
+        "date": "2024-12-31",
+        "employees": null,
+        "equity": 0,
+        "liabilities": 300484375,
+        "materials": null,
+        "net_income": -38680145,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 5554886,
+        "salaries": 18662837,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 275431701,
+        "capital_reserves": null,
+        "cash": 2434021,
+        "date": "2023-12-31",
+        "employees": null,
+        "equity": 0,
+        "liabilities": 248402929,
+        "materials": null,
+        "net_income": -34033045,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 4922000,
+        "salaries": 26365074,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 235158595,
+        "capital_reserves": null,
+        "cash": 2085131,
+        "date": "2022-12-31",
+        "employees": null,
+        "equity": 0,
+        "liabilities": 183222204,
+        "materials": null,
+        "net_income": -31665577,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 6321487,
+        "salaries": 24485052,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 226409250,
+        "capital_reserves": null,
+        "cash": 17618893,
+        "date": "2021-12-31",
+        "employees": null,
+        "equity": 0,
+        "liabilities": 161666735,
+        "materials": null,
+        "net_income": -27466147,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": 7860250,
+        "salaries": 17766764,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "32.50"
+        },
+        {
+          "code": "20.42"
+        },
+        {
+          "code": "74.99"
+        },
+        {
+          "code": "68.20"
+        },
+        {
+          "code": "77.40"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "curasonix GmbH",
+      "start_date": "2015-07-16"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "curasonix GmbH",
+        "start_date": "2015-07-16"
+      }
+    ],
+    "notarized_at": "2015-05-18",
+    "purpose": {
+      "purpose": "Gegenstand des Unternehmens ist die Entwicklung, Herstellung, Service und Verkauf und Handel von Medizin- und Kosmetikprodukten für die Human- und Veterinärmedizin, der Erwerb und Verkauf von Immobilien, lmmaterialgüterrechten, Vergabe von Lizenzen, Dienstleistungen an Medizin- und Kosmetikprodukten und deren Anwendung.",
+      "start_date": "2026-05-13"
+    },
+    "purposes": [
+      {
+        "purpose": "die Entwicklung, Herstellung, Service und Verkauf und Handel von Medizin- und Kosmetikprodukten für die Human- und Veterinärmedizin, der Erwerb und Verkauf von Immobilien, Immaterialgüterrechten, Vergabe von Lizenzen, Dienstleistungen an Medizin- und Kosmetikprodukten und deren Anwendung",
+        "start_date": "2015-07-16"
+      },
+      {
+        "purpose": "Gegenstand des Unternehmens ist die Entwicklung, Herstellung, Service und Verkauf und Handel von Medizin- und Kosmetikprodukten für die Human- und Veterinärmedizin, der Erwerb und Verkauf von Immobilien, lmmaterialgüterrechten, Vergabe von Lizenzen, Dienstleistungen an Medizin- und Kosmetikprodukten und deren Anwendung.",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-K1101-199127",
+      "register_court": "Hamburg",
+      "register_number": "199127",
+      "register_type": "HRB",
+      "start_date": "2026-05-13"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-P2507-205699",
+        "register_court": "Lüneburg",
+        "register_number": "205699",
+        "register_type": "HRB",
+        "start_date": "2015-07-16"
+      },
+      {
+        "company_id": "DE-HRB-X1721-15609_HL",
+        "register_court": "Lübeck",
+        "register_number": "15609",
+        "register_type": "HRB",
+        "start_date": "2016-03-04"
+      },
+      {
+        "company_id": "DE-HRB-K1101-199127",
+        "register_court": "Hamburg",
+        "register_number": "199127",
+        "register_type": "HRB",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": null,
+        "id": "347f56ce-b38c-4357-b00b-ba81cf4d0022",
+        "legal_person": null,
+        "name": "Jens-Christian Frohwitter",
+        "natural_person": {
+          "city": "Augsburg",
+          "date_of_birth": "1967-09-17",
+          "first_name": "Jens-Christian",
+          "last_name": "Frohwitter"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2015-07-16",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "d1199ea6-a82d-43f2-b938-c464fa3f4ab7",
+        "legal_person": null,
+        "name": "Axel Voß",
+        "natural_person": {
+          "city": "Bad Schwartau",
+          "date_of_birth": "1967-10-29",
+          "first_name": "Axel",
+          "last_name": "Voß"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2015-09-30",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-K1101-199127/1778706074.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTTUDLPWDQ%2F20260521%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260521T211802Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEQaDGV1LWNlbnRyYWwtMSJHMEUCIGL0FGfNNvqWbFDQxix4tqZhblvobgmeuZ3K1sSWCDCyAiEAoG%2BPtyMKdwL%2FLFjhlSsqTQ1TFtEFTb7jKmLgU4Frd9cq8AMIDRABGgwzMzM5MTY3NzA1MzUiDJcGGkN2p6Znpz2RvSrNA3uiqyaklHcsOaBQJMNHusZD0duZxpHB2%2BQeMzCtdDxGMtq5MEP1TpNS%2FjfrBIvm%2F6T3xOA%2FwUivWC4D3qLJaduFZSg3gGxrJ0x25oPJ51yURBcvbv2pGeCd%2FzdT6%2FvOUyEYnH%2FKquknkJGMwRkTpxZGUJ2uPqRYEN24ySkKuVckucEFHKugYabRo6Z92AwMfKI4BPyZTOKvIBLpfDraKM%2FNle6E%2FxM1YJWzEoDX0gTDJV7eI1yI7M0zv707AeeTAx11hFYleZgne%2BlE6%2BywVJBtjRKMD5EambTkP2Duf5qHjshI%2F0GDsFFfgY7C0QNk7urN6Lb3X0H1NDEY%2Bvcs46%2BX0PmmFQqJW6G4QxY2KmYBsPB3qb6AvInWpFF%2FX6%2BDUap1YfWk5%2BPQ%2BlFbrW3UM%2FhgrPSDS2mkeM%2FzRvsK%2BEulY9TpmZg26jd%2F6X6E4pi1SFCjD8PzsdJmosjBOVOKDJO5V36KjEDfngnwzvIqJavlUijrVMXyCHiUlWAh223U5AExQ55OucmFkxhvm%2FpZtHiCiBHhzkLobxrG%2BM8wywa9XkCyr1D14Fez4CQ9Yv1oyGFxcqrE7GrehsOD8sXMNAcQ88wbmaqDzZfsDD4wMLnSvdAGOqUBC3mlkTfuhgWxq2hAwDn5Ge15sRV7wCXwAHqYdrGwFf8W7rTFzCVqEhLEHvxfFeeUN391H9tNg19mYJmawC%2FNXw8YDbehNNJeM1CWWiuq2ysZljemdam%2BljIYj37kamGixlL52GGiVzv64VhIJTOAwmN%2BF1rT5VBymBEAkLF4o9bqC9v8FwqQlF6Jt96RnuVZfB8W%2Fm0KWPfRj9ekmBeXoAhLcSne&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3Dchronological_printout.pdf&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=7469fb31d477a09448337f9df3ace500f7ec485ee8afe74b7dea2cf31087e88c"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
+  },
+  "DE-HRB-M1405-11169": {
+    "address": {
+      "city": "Wölfersheim",
+      "country": "DE",
+      "formatted_value": "Dieselstraße 29, 61200 Wölfersheim",
+      "postal_code": "61200",
+      "start_date": "2026-05-13",
+      "street": "Dieselstraße 29"
+    },
+    "addresses": [
+      {
+        "city": "Barntrup",
+        "country": "DE",
+        "formatted_value": "Barntrup",
+        "start_date": "2008-10-16"
+      },
+      {
+        "city": "Barntrup",
+        "country": "DE",
+        "formatted_value": "Am Betonwerk 5, 32683 Barntrup",
+        "postal_code": "32683",
+        "start_date": "2009-11-16",
+        "street": "Am Betonwerk 5"
+      },
+      {
+        "city": "Barntrup",
+        "country": "DE",
+        "formatted_value": "Dieselstraße 1, 32683 Barntrup",
+        "postal_code": "32683",
+        "start_date": "2019-12-13",
+        "street": "Dieselstraße 1"
+      },
+      {
+        "city": "Wölfersheim",
+        "country": "DE",
+        "formatted_value": "Dieselstraße 29, 61200 Wölfersheim",
+        "postal_code": "61200",
+        "start_date": "2026-05-13",
+        "street": "Dieselstraße 29"
+      }
+    ],
+    "capital": {
+      "amount": 25500,
+      "currency": "EUR",
+      "start_date": "2008-10-16"
+    },
+    "capitals": [
+      {
+        "amount": 25500,
+        "currency": "EUR",
+        "start_date": "2008-10-16"
+      }
+    ],
+    "contact": null,
+    "documents": [
+      {
+        "date": "2019-07-12",
+        "id": "798e3ccb-8570-4908-9931-9918b2ed65f6",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2026-05-07",
+        "id": "d66cf8d4-d6ec-45b8-97af-1c5ca49b1bdf",
+        "latest": true,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2026-05-07",
+        "id": "81187ab5-3004-4c7b-a7b5-61ca77e0923d",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2019-11-14",
+        "id": "328fdf56-fb50-4e47-871d-5450c7e8ca10",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2008-10-13",
+        "id": "27d24dd1-523b-455b-a8f4-1ffc30569b56",
+        "latest": false,
+        "type": "shareholder_list"
+      },
+      {
+        "date": "2008-10-13",
+        "id": "19bd994e-f1c9-49c8-a7dc-318409c02bce",
+        "latest": false,
+        "type": "articles_of_association"
+      },
+      {
+        "date": "2026-05-04",
+        "id": "cfa4321d-42c0-4d12-a237-f393f3f2a8a0",
+        "latest": true,
+        "type": "articles_of_association"
+      }
+    ],
+    "id": "DE-HRB-M1405-11169",
+    "incorporated_at": "2008-10-16",
+    "indicators": [
+      {
+        "balance_sheet_total": 241064852,
+        "capital_reserves": 3500000,
+        "cash": 30198223,
+        "date": "2022-12-31",
+        "employees": 13,
+        "equity": 11724252,
+        "liabilities": 226788700,
+        "materials": null,
+        "net_income": 3116360,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 43716402,
+        "capital_reserves": 3500000,
+        "cash": 3431841,
+        "date": "2021-12-31",
+        "employees": null,
+        "equity": 8607892,
+        "liabilities": 32822361,
+        "materials": null,
+        "net_income": 6747891,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 44367246,
+        "capital_reserves": null,
+        "cash": 12921203,
+        "date": "2018-12-31",
+        "employees": null,
+        "equity": 16124946,
+        "liabilities": 25269301,
+        "materials": null,
+        "net_income": 3389095,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 40833141,
+        "capital_reserves": null,
+        "cash": 11655282,
+        "date": "2017-12-31",
+        "employees": null,
+        "equity": 12735851,
+        "liabilities": 25315400,
+        "materials": null,
+        "net_income": 2238670,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      },
+      {
+        "balance_sheet_total": 48869184,
+        "capital_reserves": null,
+        "cash": 10579038,
+        "date": "2016-12-31",
+        "employees": null,
+        "equity": 10497181,
+        "liabilities": 32222141,
+        "materials": null,
+        "net_income": 4658295,
+        "pension_provisions": null,
+        "real_estate": null,
+        "report_id": "00000000-0000-0000-0000-000000000000",
+        "revenue": null,
+        "salaries": null,
+        "taxes": null
+      }
+    ],
+    "industry_codes": {
+      "WZ2025": [
+        {
+          "code": "29.20"
+        },
+        {
+          "code": "95.31"
+        }
+      ]
+    },
+    "legal_form": "gmbh",
+    "name": {
+      "legal_form": "gmbh",
+      "name": "CSA ClimaVan Solutions Automotive GmbH",
+      "start_date": "2019-12-09"
+    },
+    "names": [
+      {
+        "legal_form": "gmbh",
+        "name": "CSA Commercial Service Automotive GmbH",
+        "start_date": "2008-10-16"
+      },
+      {
+        "legal_form": "gmbh",
+        "name": "CSA ClimaVan Solutions Automotive GmbH",
+        "start_date": "2019-12-09"
+      }
+    ],
+    "notarized_at": "2008-10-13",
+    "purpose": {
+      "purpose": "Konzeption, Konstruktion und der Ein- bzw. Ausbau sowie der Vertrieb von Ausbauten für Kraftfahrzeuge zum temperierten Transport von Gütern jeglicher Art einschließlich der dazugehörenden Zubehöre wie beispielhaft Ladungssicherung, Temperatur- und Fahrzeugüberwachung und dergleichen. Dazu gehören weiter alle damit in Zusammenhang stehenden Planungs-, Beratungs- und Qualifizierungs- sowie Validierungsdienstleistungen. Der Gesellschaft sind weiter alle damit unmittelbar oder mittelbar im Zusammenhang stehenden sowie nützlich erscheinenden Geschäfte gestattet. Dazu zählen unter anderem Wartungs- und Reparaturarbeiten.",
+      "start_date": "2019-12-09"
+    },
+    "purposes": [
+      {
+        "purpose": "Handel und Vertrieb von Waren aller Art, insbesondere von Zulieferteilen und Maschinen für die Lastkraftwagen- und Automobilindustrie und alle damit im Zusammenhang stehenden Geschäfte sowie die Vermittlung, Beratung und Planung bezüglich solcher und ähnlicher Handelsgeschäfte.",
+        "start_date": "2008-10-16"
+      },
+      {
+        "purpose": "Konzeption, Konstruktion und der Ein- bzw. Ausbau sowie der Vertrieb von Ausbauten für Kraftfahrzeuge zum temperierten Transport von Gütern jeglicher Art einschließlich der dazugehörenden Zubehöre wie beispielhaft Ladungssicherung, Temperatur- und Fahrzeugüberwachung und dergleichen. Dazu gehören weiter alle damit in Zusammenhang stehenden Planungs-, Beratungs- und Qualifizierungs- sowie Validierungsdienstleistungen. Der Gesellschaft sind weiter alle damit unmittelbar oder mittelbar im Zusammenhang stehenden sowie nützlich erscheinenden Geschäfte gestattet. Dazu zählen unter anderem Wartungs- und Reparaturarbeiten.",
+        "start_date": "2019-12-09"
+      }
+    ],
+    "register": {
+      "company_id": "DE-HRB-M1405-11169",
+      "register_court": "Friedberg",
+      "register_number": "11169",
+      "register_type": "HRB",
+      "start_date": "2026-05-13"
+    },
+    "registers": [
+      {
+        "company_id": "DE-HRB-R2307-6685",
+        "register_court": "Lemgo",
+        "register_number": "6685",
+        "register_type": "HRB",
+        "start_date": "2008-10-16"
+      },
+      {
+        "company_id": "DE-HRB-M1203-10334",
+        "register_court": "Königstein",
+        "register_number": "10334",
+        "register_type": "HRB",
+        "start_date": "2019-12-09"
+      },
+      {
+        "company_id": "DE-HRB-M1405-11169",
+        "register_court": "Friedberg",
+        "register_number": "11169",
+        "register_type": "HRB",
+        "start_date": "2026-05-13"
+      }
+    ],
+    "representation": [
+      {
+        "end_date": "2019-07-24",
+        "id": "e2ae08cf-4938-4641-ba8a-e0ee39434d63",
+        "legal_person": null,
+        "name": "Thomas Schmitz",
+        "natural_person": {
+          "city": "Schieder-Schwalenberg",
+          "date_of_birth": "1955-01-23",
+          "first_name": "Thomas",
+          "last_name": "Schmitz"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2008-10-16",
+        "type": "natural_person"
+      },
+      {
+        "end_date": null,
+        "id": "f198d5c0-c131-4f3f-82ea-01ec16f2d162",
+        "legal_person": null,
+        "name": "Claus Peter Grueneberg",
+        "natural_person": {
+          "city": "Kelkheim",
+          "date_of_birth": "1966-06-16",
+          "first_name": "Claus Peter",
+          "last_name": "Grueneberg"
+        },
+        "role": "DIRECTOR",
+        "start_date": "2019-07-24",
+        "type": "natural_person"
+      }
+    ],
+    "sources": [
+      {
+        "document_url": "https://cap-history-documents.s3.eu-central-1.amazonaws.com/DE-HRB-M1405-11169/1778702480.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAU3PX5SDTTUDLPWDQ%2F20260521%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260521T211802Z&X-Amz-Expires=1800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEQaDGV1LWNlbnRyYWwtMSJHMEUCIGL0FGfNNvqWbFDQxix4tqZhblvobgmeuZ3K1sSWCDCyAiEAoG%2BPtyMKdwL%2FLFjhlSsqTQ1TFtEFTb7jKmLgU4Frd9cq8AMIDRABGgwzMzM5MTY3NzA1MzUiDJcGGkN2p6Znpz2RvSrNA3uiqyaklHcsOaBQJMNHusZD0duZxpHB2%2BQeMzCtdDxGMtq5MEP1TpNS%2FjfrBIvm%2F6T3xOA%2FwUivWC4D3qLJaduFZSg3gGxrJ0x25oPJ51yURBcvbv2pGeCd%2FzdT6%2FvOUyEYnH%2FKquknkJGMwRkTpxZGUJ2uPqRYEN24ySkKuVckucEFHKugYabRo6Z92AwMfKI4BPyZTOKvIBLpfDraKM%2FNle6E%2FxM1YJWzEoDX0gTDJV7eI1yI7M0zv707AeeTAx11hFYleZgne%2BlE6%2BywVJBtjRKMD5EambTkP2Duf5qHjshI%2F0GDsFFfgY7C0QNk7urN6Lb3X0H1NDEY%2Bvcs46%2BX0PmmFQqJW6G4QxY2KmYBsPB3qb6AvInWpFF%2FX6%2BDUap1YfWk5%2BPQ%2BlFbrW3UM%2FhgrPSDS2mkeM%2FzRvsK%2BEulY9TpmZg26jd%2F6X6E4pi1SFCjD8PzsdJmosjBOVOKDJO5V36KjEDfngnwzvIqJavlUijrVMXyCHiUlWAh223U5AExQ55OucmFkxhvm%2FpZtHiCiBHhzkLobxrG%2BM8wywa9XkCyr1D14Fez4CQ9Yv1oyGFxcqrE7GrehsOD8sXMNAcQ88wbmaqDzZfsDD4wMLnSvdAGOqUBC3mlkTfuhgWxq2hAwDn5Ge15sRV7wCXwAHqYdrGwFf8W7rTFzCVqEhLEHvxfFeeUN391H9tNg19mYJmawC%2FNXw8YDbehNNJeM1CWWiuq2ysZljemdam%2BljIYj37kamGixlL52GGiVzv64VhIJTOAwmN%2BF1rT5VBymBEAkLF4o9bqC9v8FwqQlF6Jt96RnuVZfB8W%2Fm0KWPfRj9ekmBeXoAhLcSne&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3Dchronological_printout.pdf&response-content-type=application%2Fpdf&x-id=GetObject&X-Amz-Signature=82702debdce3920142b2dcb9a3fd293689b025c05948623b843677ac818f5621"
+      }
+    ],
+    "status": "active",
+    "terminated_at": null
   }
 }

@@ -48,6 +48,7 @@ class ScanConfig(BaseModel):
     outreach_draft_language: Optional[str] = None
     send_email: Optional[bool] = None
     email_to: Optional[str] = None
+    email_min_crisis_score: Optional[int] = Field(default=None, ge=0, le=100)
     page: Optional[int] = Field(default=None, ge=1)
 
     # ── Open Register API filter fields ──────────────────────────────────────

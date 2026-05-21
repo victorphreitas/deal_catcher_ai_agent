@@ -20,6 +20,7 @@ export interface ApiConfig {
   outreach_draft_language: 'de' | 'en';
   send_email: boolean;
   email_to: string;
+  email_min_crisis_score: number;
 }
 
 export type ApiConfigUpdate = Partial<ApiConfig>;

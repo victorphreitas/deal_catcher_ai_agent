@@ -661,6 +661,7 @@ def _normalize(row: NorthDataCompany, rank: int, fmt: str = "narrative") -> dict
         "rank":    rank,
         "company_id": str(row.northdata_id or row.register_id or row.id),
         "name":    row.name or "",
+        "company_name": row.name or "",   # alias for _build_html compatibility
         "score":   score,
         "category": category,
         "provider": "North Data DB",
@@ -885,6 +886,7 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
             outreach_chain = ReportGenerator()
 
         outreach_count = 0
+        all_results: list[dict] = []
 
         # ── Stream results ────────────────────────────────────────────────
         output_fmt = filters.get("nd_output_format") or "narrative"
@@ -925,9 +927,42 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
                             row.id, row.name, exc,
                         )
 
+                all_results.append(result)
                 emit("company_analyzed", result)
             except Exception as exc:
                 logger.warning("Normalization failed for row id=%s: %s", row.id, exc)
+
+        # ── Email dispatch ────────────────────────────────────────────────
+        nd_send_email: bool = bool(
+            filters.get("send_email") if "send_email" in filters
+            else os.getenv("SEND_EMAIL", "false").lower() == "true"
+        )
+        nd_email_to: str = (filters.get("email_to") or os.getenv("EMAIL_TO", "")).strip()
+
+        if nd_send_email and nd_email_to and all_results:
+            nd_email_min_score: int = int(
+                filters["email_min_crisis_score"]
+                if "email_min_crisis_score" in filters and filters["email_min_crisis_score"] is not None
+                else int(os.getenv("EMAIL_MIN_CRISIS_SCORE", "30"))
+            )
+            from types import SimpleNamespace
+            filtered_for_email = [
+                SimpleNamespace(**r)
+                for r in all_results
+                if r["score"] >= nd_email_min_score
+            ]
+            if filtered_for_email:
+                try:
+                    from src.email_service import send_executive_report
+                    send_executive_report(filtered_for_email, nd_email_to)
+                    emit("email_sent", {"recipient": nd_email_to, "count": len(filtered_for_email)})
+                except Exception as exc:
+                    logger.warning("Email failed for North Data scan %s: %s", scan_id, exc)
+                    emit("step", {"message": f"Email dispatch failed: {exc}"})
+            else:
+                emit("step", {
+                    "message": f"Email not sent: no companies meet criteria (Score ≥ {nd_email_min_score})."
+                })
 
         emit("done", {"total": len(rows)})
 

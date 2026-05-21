@@ -45,6 +45,7 @@ class ConfigResponse(BaseModel):
     # Tab 3 — Report Delivery
     send_email: bool
     email_to: str
+    email_min_crisis_score: int
 
 
 # ── Update schema ─────────────────────────────────────────────────────────────
@@ -69,6 +70,7 @@ class ConfigUpdate(BaseModel):
 
     send_email: Optional[bool] = None
     email_to: Optional[str] = None
+    email_min_crisis_score: Optional[Annotated[int, Field(ge=0, le=100)]] = None
 
     @field_validator("email_to")
     @classmethod
@@ -103,6 +105,7 @@ _FIELD_TO_ENV: dict[str, str] = {
     "outreach_draft_language": "OUTREACH_DRAFT_LANGUAGE",
     "send_email":             "SEND_EMAIL",
     "email_to":               "EMAIL_TO",
+    "email_min_crisis_score": "EMAIL_MIN_CRISIS_SCORE",
 }
 
 
@@ -123,6 +126,7 @@ def _read_current_config() -> ConfigResponse:
         outreach_draft_language=read_env_str("OUTREACH_DRAFT_LANGUAGE", "de"),  # type: ignore[arg-type]
         send_email=read_env_bool("SEND_EMAIL", False),
         email_to=read_env_str("EMAIL_TO", ""),
+        email_min_crisis_score=read_env_int("EMAIL_MIN_CRISIS_SCORE", 30),
     )
 
 
