@@ -10,9 +10,14 @@ Column mapping:
     NorthDataCompany ORM column name.  Update this dict whenever North Data
     changes their export format — everything else adapts automatically.
 
-Upsert key:
+Upsert key (step 5 — north_data_companies):
     row_hash = SHA-256 of "{register_id}::{register_court}"
     ON CONFLICT (row_hash) DO UPDATE — safe to re-ingest the same CSV.
+
+Snapshot key (step 6 — nd_financial_snapshots):
+    ON CONFLICT ON CONSTRAINT uq_nd_snapshot_company_year DO UPDATE
+    One row per company per financial year; financial columns refreshed on
+    re-ingest so North Data corrections propagate; ingested_at preserved.
 
 NaN handling:
     pandas NA / NaN / NaT values are converted to Python None before the
@@ -32,7 +37,7 @@ from sqlalchemy import func
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
-from backend.models.north_data import NorthDataCompany
+from backend.models.north_data import NdFinancialSnapshot, NorthDataCompany
 
 logger = logging.getLogger(__name__)
 
@@ -138,6 +143,29 @@ _INT_COLS = {
 }
 
 _BATCH_SIZE = 500   # rows per INSERT statement
+
+# ── Snapshot column mapping (north_data_companies → nd_financial_snapshots) ───
+# Maps _y0-suffixed source keys in the row dict to their unprefixed counterparts
+# in nd_financial_snapshots.  financial_year_y0 is handled explicitly (it becomes
+# the temporal key "financial_year") and is excluded from this dict.
+_SNAP_FINANCIAL_COLS: dict[str, str] = {
+    "total_assets_eur_y0": "total_assets_eur",
+    "revenue_eur_y0":      "revenue_eur",
+    "earnings_eur_y0":     "earnings_eur",
+    "taxes_eur_y0":        "taxes_eur",
+    "employee_number_y0":  "employee_number",
+}
+
+# Distress-core columns whose names are identical in both tables — copied as-is.
+_SNAP_PASSTHROUGH_COLS: frozenset[str] = frozenset({
+    "equity_eur",
+    "liabilities_eur",
+    "cash_on_hand_eur",
+    "pension_provisions_eur",
+    "real_estate_eur",
+    "earnings_cagr_pct",
+    "revenue_cagr_pct",
+})
 
 
 # ── Result type ───────────────────────────────────────────────────────────────
@@ -348,5 +376,62 @@ def process_north_data_csv(
         db.rollback()
         result.error = f"Database write failed: {exc}"
         logger.exception("ETL: DB write error for %s", filename)
+
+    # ── 6. Append snapshot to historical log ──────────────────────────────────
+    # Build snapshot rows from the same source dicts used by step 5.
+    # Rows where financial_year_y0 is absent cannot be time-anchored — skipped.
+    snap_rows: list[dict] = []
+    for row in rows:
+        fy = row.get("financial_year_y0")
+        if not fy:
+            continue
+        snap: dict[str, Any] = {
+            "register_id":    row.get("register_id"),
+            "register_court": row.get("register_court"),
+            "northdata_id":   row.get("northdata_id"),
+            "company_name":   row["name"],
+            "financial_year": fy,
+            "source_file":    row["source_file"],
+            "ingested_at":    row["ingested_at"],
+        }
+        for src_col, dst_col in _SNAP_FINANCIAL_COLS.items():
+            snap[dst_col] = row.get(src_col)
+        for col in _SNAP_PASSTHROUGH_COLS:
+            snap[col] = row.get(col)
+        snap_rows.append(snap)
+
+    # Only runs when step 5 committed successfully — failures here are non-fatal:
+    # north_data_companies is already durable.
+    if not result.error and snap_rows:
+        snap_table = NdFinancialSnapshot.__table__
+        # Preserve the composite key and the immutable first-seen timestamp.
+        snap_immutable = {"id", "register_id", "register_court", "financial_year", "ingested_at"}
+        try:
+            for i in range(0, len(snap_rows), _BATCH_SIZE):
+                batch = snap_rows[i : i + _BATCH_SIZE]
+                snap_stmt = pg_insert(snap_table).values(batch)
+                snap_update = {
+                    col.name: snap_stmt.excluded[col.name]
+                    for col in snap_table.columns
+                    if col.name not in snap_immutable
+                }
+                snap_stmt = snap_stmt.on_conflict_do_update(
+                    constraint="uq_nd_snapshot_company_year",
+                    set_=snap_update,
+                )
+                db.execute(snap_stmt)
+
+            db.commit()
+            logger.info(
+                "ETL: appended %d snapshot row(s) from %s",
+                len(snap_rows), filename,
+            )
+        except Exception as exc:
+            db.rollback()
+            logger.warning(
+                "ETL: snapshot append failed for %s "
+                "(primary upsert already committed): %s",
+                filename, exc,
+            )
 
     return result

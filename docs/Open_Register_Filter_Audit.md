@@ -24,11 +24,11 @@ These filters are serialised directly into the JSON body of the search request a
 
 Controls which registry-active status codes are included in the result set.
 
-| Config value | Filter injected into API payload | Behaviour |
-|---|---|---|
-| `"active"` *(default)* | `{"field": "active", "value": "true"}` | Only currently registered-active companies |
-| `"liquidation"` | `{"field": "active", "value": "false"}` | Only companies in dissolution or deleted from the register |
-| `"any"` | *(filter omitted entirely)* | No status restriction — API returns both active and inactive records |
+| Config value           | Filter injected into API payload        | Behaviour                                                            |
+| ---------------------- | --------------------------------------- | -------------------------------------------------------------------- |
+| `"active"` _(default)_ | `{"field": "active", "value": "true"}`  | Only currently registered-active companies                           |
+| `"liquidation"`        | `{"field": "active", "value": "false"}` | Only companies in dissolution or deleted from the register           |
+| `"any"`                | _(filter omitted entirely)_             | No status restriction — API returns both active and inactive records |
 
 The default of `"active"` is a deliberate safety rail: callers that pass no configuration at all will never accidentally receive dissolved entities in their result set.
 
@@ -81,9 +81,9 @@ if min_rev is not None:
 
 The two-tier API pricing structure makes pre-filtering economically critical:
 
-| Endpoint | Cost |
-|---|---|
-| `POST /v1/search/company` | **1 credit** |
+| Endpoint                                     | Cost           |
+| -------------------------------------------- | -------------- |
+| `POST /v1/search/company`                    | **1 credit**   |
 | `GET /v1/company/{id}` (detail + financials) | **10 credits** |
 
 Every company eliminated at the search stage saves 10 credits that would otherwise be consumed by the detail call in the subsequent step.
@@ -97,7 +97,7 @@ Every company eliminated at the search stage saves 10 credits that would otherwi
 
 The OpenRegister search API does not expose native filter fields for legal entity form or year of incorporation. Rather than accept the resulting noise in the candidate set, the pipeline inserts a Python filter gate between the expensive financial-data fetch and the even more expensive LLM analysis. Companies that fail here are discarded without incurring any LLM cost.
 
-**Critical positioning:** By design, this gate runs *after* the 10-credit detail calls. This is unavoidable — legal form and founding year are only available in the detail payload, not in the search result summary. The gate's primary value is protecting LLM token budgets, not API credits.
+**Critical positioning:** By design, this gate runs _after_ the 10-credit detail calls. This is unavoidable — legal form and founding year are only available in the detail payload, not in the search result summary. The gate's primary value is protecting LLM token budgets, not API credits.
 
 ### 2.1 Target Legal Form Filter (`or_legal_form`)
 
@@ -145,11 +145,12 @@ This event is emitted only when at least one company is dropped, avoiding noise 
 
 ## Section 3: Veröffentlichungen — Handelsregister Publication Extraction
 
-**Source files:**  
-- `src/api_client.py` → `map_api_response_to_company_raw()` (extraction)  
+**Source files:**
+
+- `src/api_client.py` → `map_api_response_to_company_raw()` (extraction)
 - `src/llm_brain.py` → `_format_publications_for_prompt()`, `_build_or_json_strict_executive()`, `ReportGenerator.generate_report()` (injection and output)
 
-Handelsregister *Veröffentlichungen* (official announcements) are the most legally authoritative signal of imminent distress or dissolution available in public German company records. The pipeline extracts, preserves, and surfaces this raw German text through two distinct mechanisms: LLM prompt injection and structured JSON output embedding.
+Handelsregister _Veröffentlichungen_ (official announcements) are the most legally authoritative signal of imminent distress or dissolution available in public German company records. The pipeline extracts, preserves, and surfaces this raw German text through two distinct mechanisms: LLM prompt injection and structured JSON output embedding.
 
 ### 3.1 Extraction from the API Response
 
@@ -185,7 +186,7 @@ The formatting function (`_format_publications_for_prompt`) applies three import
 
 The block closes with an explicit instruction to the LLM:
 
-> *"Übernimm den exakten deutschen Originalwortlaut aus den obigen Bekanntmachungen in `next_review_steps` und `data_gaps`, insbesondere Liquidations- oder Insolvenztexte."*
+> _"Übernimm den exakten deutschen Originalwortlaut aus den obigen Bekanntmachungen in `next_review_steps` und `data_gaps`, insbesondere Liquidations- oder Insolvenztexte."_
 
 This instruction enforces that the LLM cites the source text verbatim in its output fields rather than paraphrasing it, preserving the legal precision of the original Handelsregister language for Due Diligence use.
 
@@ -201,7 +202,8 @@ The JSON structure is:
 {
   "executive_summary": "<LLM-generated German narrative>",
   "publikationen": [
-    { "date": "2024-03-15", "type": "Liquidation", "text": "Die Gesellschaft ist aufgelöst..." },
+    { "date": "2024-03-15", "type": "
+    ", "text": "Die Gesellschaft ist aufgelöst..." },
     ...
   ],
   "hinweis": "Originaltext Handelsregister — unverändert aus OpenRegister API. Exakter Wortlaut für rechtliche und Due-Diligence-Zwecke."
@@ -258,4 +260,4 @@ SSE result stream  →  React UI  →  Email dispatch
 
 ---
 
-*This document reflects the source code state on branch `brain-v1`. Any modification to `src/api_client.py` (filter field names or cent conversion), `backend/services/scan_runner.py` (gate logic or position), or `src/llm_brain.py` (publication handling) should be reflected here before the next investment committee review.*
+_This document reflects the source code state on branch `brain-v1`. Any modification to `src/api_client.py` (filter field names or cent conversion), `backend/services/scan_runner.py` (gate logic or position), or `src/llm_brain.py` (publication handling) should be reflected here before the next investment committee review._

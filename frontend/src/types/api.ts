@@ -76,6 +76,7 @@ export interface OpenRegisterFilters {
 
 export type ScanPayload = Partial<ApiConfig> & NorthDataFilters & OpenRegisterFilters & {
   data_source?: DataSource;
+  page?: number;
 };
 
 export interface ScanCreated {

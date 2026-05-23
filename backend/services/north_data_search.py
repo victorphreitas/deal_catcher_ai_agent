@@ -29,7 +29,7 @@ from src.llm_brain import ReportGenerator
 
 logger = logging.getLogger(__name__)
 
-_MAX_RESULTS = 100   # cap per query — prevents accidental full-table dumps
+PAGE_SIZE = 50   # rows per page — controls both LIMIT and pagination math
 
 # ── Bundesland lookup: first 2 digits of German PLZ → Federal State ──────────
 # Heuristic — some border prefixes overlap; dominant state is used.
@@ -846,6 +846,15 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
         if filters.get("nd_min_revenue_cagr_pct") is not None:
             q = q.where(NorthDataCompany.revenue_cagr_pct >= float(filters["nd_min_revenue_cagr_pct"]))
 
+        # ── Pagination ────────────────────────────────────────────────────
+        page   = max(1, int(filters.get("page") or 1))
+        offset = (page - 1) * PAGE_SIZE
+
+        # COUNT uses the same WHERE clauses before ORDER BY / LIMIT are applied.
+        total_matches = db.execute(
+            select(func.count()).select_from(q.subquery())
+        ).scalar_one()
+
         # Sort priority: negative equity (§19 InsO) first → pre-computed score desc →
         # most negative earnings (worst cash bleeder) → most negative CAGR
         q = q.order_by(
@@ -853,10 +862,10 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
             NorthDataCompany.crisis_score.desc().nullslast(),
             NorthDataCompany.earnings_eur_y0.asc().nullslast(),
             NorthDataCompany.earnings_cagr_pct.asc().nullslast(),
-        ).limit(_MAX_RESULTS)
+        ).offset(offset).limit(PAGE_SIZE)
 
         rows = db.execute(q).scalars().all()
-        emit("step", {"message": f"Query complete — {len(rows)} matching company record(s) found."})
+        emit("step", {"message": f"Query complete — {len(rows)} of {total_matches} matching record(s) (page {page})."})
 
         # ── Cache miss ────────────────────────────────────────────────────
         if not rows:
@@ -964,7 +973,7 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
                     "message": f"Email not sent: no companies meet criteria (Score ≥ {nd_email_min_score})."
                 })
 
-        emit("done", {"total": len(rows)})
+        emit("done", {"total": len(rows), "total_matches": total_matches, "page": page})
 
     except Exception as exc:
         logger.exception("North Data search %s failed", scan_id)

@@ -59,6 +59,8 @@ interface ScanState {
   companies: CompanyResult[];
   progress: ScanProgress | null;
   errorMessage: string | null;
+  totalMatches: number;
+  currentPage: number;
 }
 
 const INITIAL: ScanState = {
@@ -68,11 +70,14 @@ const INITIAL: ScanState = {
   companies: [],
   progress: null,
   errorMessage: null,
+  totalMatches: 0,
+  currentPage: 1,
 };
 
 export function useScanStream() {
   const [state, setState] = useState<ScanState>(INITIAL);
   const esRef             = useRef<EventSource | null>(null);
+  const lastConfigRef     = useRef<object>({});
 
   const closeStream = useCallback(() => {
     esRef.current?.close();
@@ -85,6 +90,7 @@ export function useScanStream() {
   }, [closeStream]);
 
   const startScan = useCallback(async (config?: object) => {
+    lastConfigRef.current = config ?? {};
     closeStream();
     setState({ ...INITIAL, status: 'starting' });
 
@@ -184,6 +190,8 @@ export function useScanStream() {
               ...prev,
               status: 'done',
               currentStep: 'done',
+              totalMatches: (data.total_matches as number) ?? prev.totalMatches,
+              currentPage:  (data.page         as number) ?? prev.currentPage,
               logs: [
                 ...prev.logs,
                 mkLog('system',
@@ -230,5 +238,9 @@ export function useScanStream() {
     };
   }, [closeStream]);
 
-  return { ...state, startScan, reset };
+  const goToPage = useCallback((page: number) => {
+    startScan({ ...lastConfigRef.current, page });
+  }, [startScan]);
+
+  return { ...state, startScan, reset, goToPage };
 }

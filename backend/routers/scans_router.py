@@ -128,6 +128,14 @@ async def create_scan(
     """
     config = config or ScanConfig()
 
+    # Reject ambiguous delivery config up-front rather than silently falling
+    # back to the .env default — the UI must always supply an explicit address.
+    if config.send_email and not (config.email_to or "").strip():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Delivery email is required if email reporting is enabled.",
+        )
+
     # Credit check applies only to the Open Register pipeline (external API calls).
     if config.data_source == 'open_register':
         ledger = read_credit_ledger()

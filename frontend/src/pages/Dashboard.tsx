@@ -15,10 +15,12 @@ export default function Dashboard() {
   const {
     status, currentStep,
     logs, companies, progress, errorMessage,
-    startScan, reset,
+    totalMatches, currentPage,
+    startScan, reset, goToPage,
   } = useScanStream();
 
-  const isActive = status === 'running' || status === 'starting';
+  const isActive   = status === 'running' || status === 'starting';
+  const totalPages = totalMatches > 0 ? Math.ceil(totalMatches / 50) : 1;
 
   return (
     <div className="flex flex-col h-screen bg-base text-slate-100 overflow-hidden">
@@ -135,7 +137,9 @@ export default function Dashboard() {
                 <p className="text-[9px] font-bold tracking-widest uppercase text-slate-600">
                   {isActive
                     ? `${companies.length} Analyzed — Scan in Progress`
-                    : `${companies.length} Companies · Ranked by Crisis Score`}
+                    : totalMatches > 0
+                      ? `Page ${currentPage} of ${totalPages} · ${totalMatches.toLocaleString()} total matches`
+                      : `${companies.length} Companies · Ranked by Crisis Score`}
                 </p>
                 {status === 'done' && (
                   <button
@@ -162,6 +166,44 @@ export default function Dashboard() {
               {companies.map(company => (
                 <CompanyCard key={company.company_id} company={company} />
               ))}
+
+              {/* ── Pagination strip ───────────────────────────────────────── */}
+              {status === 'done' && totalPages > 1 && (
+                <div className="flex items-center justify-between px-4 py-3
+                                border-t border-slate-800 bg-surface/40">
+                  <button
+                    onClick={() => goToPage(currentPage - 1)}
+                    disabled={currentPage <= 1}
+                    className="px-3 py-1.5 rounded border text-[10px] font-semibold
+                               transition-colors
+                               enabled:border-slate-700 enabled:text-slate-400
+                               enabled:hover:border-brand enabled:hover:text-brand
+                               disabled:border-slate-800 disabled:text-slate-700
+                               disabled:cursor-not-allowed"
+                  >
+                    ← Previous
+                  </button>
+
+                  <span className="text-[9px] font-mono tabular-nums text-slate-500">
+                    Page {currentPage} of {totalPages}
+                    <span className="mx-2 text-slate-700">·</span>
+                    {totalMatches.toLocaleString()} total results
+                  </span>
+
+                  <button
+                    onClick={() => goToPage(currentPage + 1)}
+                    disabled={currentPage >= totalPages}
+                    className="px-3 py-1.5 rounded border text-[10px] font-semibold
+                               transition-colors
+                               enabled:border-slate-700 enabled:text-slate-400
+                               enabled:hover:border-brand enabled:hover:text-brand
+                               disabled:border-slate-800 disabled:text-slate-700
+                               disabled:cursor-not-allowed"
+                  >
+                    Next →
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>
