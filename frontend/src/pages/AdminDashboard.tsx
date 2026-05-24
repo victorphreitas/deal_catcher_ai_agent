@@ -407,7 +407,7 @@ export default function AdminDashboard() {
                       <button
                         type="submit"
                         disabled={saveCred === 'saving'}
-                        className="btn-primary max-w-[180px] disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="btn-primary px-6 py-2 max-w-[180px] disabled:opacity-40 disabled:cursor-not-allowed"
                       >
                         {saveCred === 'saving' ? 'Saving…' : 'Save Calibration'}
                       </button>
@@ -465,7 +465,7 @@ export default function AdminDashboard() {
                     <button
                       type="submit"
                       disabled={saveWl === 'saving'}
-                      className="btn-primary max-w-[180px] disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="btn-primary px-6 py-2 max-w-[180px] disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {saveWl === 'saving' ? 'Saving…' : 'Save Whitelist'}
                     </button>
@@ -529,7 +529,7 @@ export default function AdminDashboard() {
                     <button
                       type="submit"
                       disabled={!csvFile || uploadState === 'uploading'}
-                      className="btn-primary max-w-[200px] disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="btn-primary px-6 py-2 max-w-[200px] disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {uploadState === 'uploading'
                         ? <span className="flex items-center gap-2">

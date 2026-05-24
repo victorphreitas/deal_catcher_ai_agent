@@ -103,7 +103,7 @@ export default function ResetPassword() {
                 </p>
               )}
 
-              <button type="submit" className="btn-primary mt-2" disabled={loading}>
+              <button type="submit" className="btn-primary px-6 py-2 mt-2" disabled={loading}>
                 {loading ? (
                   <span className="flex items-center justify-center gap-2">
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-base/40 border-t-base" />
