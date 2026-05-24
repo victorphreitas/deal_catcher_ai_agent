@@ -166,6 +166,8 @@ class AuthService:
 
         pw_hash = self._hash_password(password)
         now = self._now()
+        _admin_email = os.getenv("ADMIN_EMAIL", "").lower().strip()
+        is_admin_flag = bool(_admin_email) and email == _admin_email
 
         with self._engine.begin() as conn:
             result = conn.execute(
@@ -174,6 +176,7 @@ class AuthService:
                     password_hash=pw_hash,
                     created_at=now,
                     is_active=True,
+                    is_admin=is_admin_flag,
                 )
             )
             user_id = result.inserted_primary_key[0]

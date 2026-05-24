@@ -37,3 +37,5 @@ model_weights/
 # Auth database (contains user credentials — never commit)
 data/
 docker-compose.override.yml
+__pycache__/
+*.pyc
