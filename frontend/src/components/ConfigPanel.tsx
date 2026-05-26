@@ -34,6 +34,7 @@ const DEFAULTS: ApiConfig = {
   send_email:             false,
   email_to:               '',
   email_min_crisis_score: 30,
+  report_language:        'de',
 };
 
 const OR_DEFAULTS: OpenRegisterFilters = {
@@ -191,6 +192,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
       payload.send_email            = config.send_email;
       payload.email_to              = config.email_to;
       payload.email_min_crisis_score = config.email_min_crisis_score;
+      payload.report_language        = config.report_language;
     }
     onStartScan(payload);
   }
@@ -207,7 +209,8 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
                 orFilters.or_min_revenue != null || orFilters.or_legal_form ||
                 orFilters.or_founded_before != null);
     }
-    return !!(ndFilters.nd_min_revenue != null || ndFilters.nd_max_revenue != null ||
+    return !!(ndFilters.nd_keyword_subject ||
+              ndFilters.nd_min_revenue != null || ndFilters.nd_max_revenue != null ||
               ndFilters.nd_min_earnings != null || ndFilters.nd_max_earnings != null ||
               ndFilters.nd_location_city || ndFilters.nd_industry_segment ||
               ndFilters.nd_industry_prefix || ndFilters.nd_company_status ||
@@ -275,7 +278,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
                        text-sm text-slate-100 placeholder-slate-600
                        focus:outline-none focus:border-brand/60 focus:ring-1 focus:ring-brand/20
                        transition-colors"
-            placeholder="Business purpose keyword — Lager, Logistik, Transport…"
+            placeholder="Keywords, comma-separated — Lager, Logistik"
             value={ndFilters.nd_keyword_subject ?? ''}
             onChange={e => setNd('nd_keyword_subject', e.target.value)}
           />
@@ -563,6 +566,24 @@ function OrAdvanced({
           <p className="mt-1 text-[9px] text-slate-600 leading-snug">
             Only companies scoring ≥ this threshold are included in the email.
           </p>
+        </AdvField>
+        <AdvField label="Report Language">
+          <div className="flex gap-1">
+            {(['de', 'en'] as const).map(lang => (
+              <button
+                key={lang} type="button"
+                onClick={() => set('report_language', lang)}
+                disabled={!config.send_email}
+                className={`flex-1 py-1 rounded text-[10px] font-semibold border uppercase
+                            transition-colors disabled:opacity-40
+                            ${config.report_language === lang
+                              ? 'bg-brand/20 border-brand/40 text-brand'
+                              : 'bg-transparent border-slate-700 text-slate-500 hover:text-slate-300'}`}
+              >
+                {lang === 'de' ? '🇩🇪 DE' : '🇬🇧 EN'}
+              </button>
+            ))}
+          </div>
         </AdvField>
       </DrawerCol>
     </div>
@@ -931,6 +952,24 @@ function NdAdvanced({
             />
             <div className="flex justify-between text-[9px] text-slate-600 mt-0.5">
               <span>0</span><span>100</span>
+            </div>
+          </AdvField>
+          <AdvField label="Report Language">
+            <div className="flex gap-1">
+              {(['de', 'en'] as const).map(lang => (
+                <button
+                  key={lang} type="button"
+                  onClick={() => set('report_language', lang)}
+                  disabled={!config.send_email}
+                  className={`flex-1 py-1 rounded text-[10px] font-semibold border uppercase
+                              transition-colors disabled:opacity-40
+                              ${config.report_language === lang
+                                ? 'bg-brand/20 border-brand/40 text-brand'
+                                : 'bg-transparent border-slate-700 text-slate-500 hover:text-slate-300'}`}
+                >
+                  {lang === 'de' ? '🇩🇪 DE' : '🇬🇧 EN'}
+                </button>
+              ))}
             </div>
           </AdvField>
         </div>

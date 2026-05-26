@@ -21,6 +21,7 @@ export interface ApiConfig {
   send_email: boolean;
   email_to: string;
   email_min_crisis_score: number;
+  report_language: 'de' | 'en';
 }
 
 export type ApiConfigUpdate = Partial<ApiConfig>;

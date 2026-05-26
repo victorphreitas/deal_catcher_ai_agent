@@ -287,6 +287,11 @@ def run_scan_task(scan_id: str, config: dict) -> None:
             or (os.getenv("OUTREACH_DRAFT_LANGUAGE") or "de").strip().lower()
             or "de"
         )
+        report_language: str = (
+            config.get("report_language")
+            or (os.getenv("REPORT_LANGUAGE") or "de").strip().lower()
+            or "de"
+        )
 
         if generate_drafts:
             emit("step", {
@@ -332,6 +337,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
                 chain=chain,
                 request_outreach_draft=request_outreach,
                 outreach_draft_language=outreach_language,
+                report_language=report_language,
                 management_names=management_names,
                 is_profit_hidden=is_profit_hidden,
                 publications=publications,
@@ -413,7 +419,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
             if filtered:
                 try:
                     from src.email_service import send_executive_report
-                    send_executive_report(filtered, email_to)
+                    send_executive_report(filtered, email_to, language=report_language)
                     emit("email_sent", {"recipient": email_to, "count": len(filtered)})
                 except Exception as exc:
                     logger.warning("Email failed for scan %s: %s", scan_id, exc)

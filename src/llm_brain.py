@@ -96,12 +96,33 @@ Fachbegriffe (Controlling/Bilanz) — auf Deutsch verwenden:
 Pflichtformat:
 - Executive Summary: 1–2 Sätze auf Deutsch
 - Score + Kategorie (bereits vorgegeben — nur referieren)
-- Top 5 Warning Signals: je Eintrag Ratio, Wert, Trend und Relevanz (z. B. „Current Ratio: 0,62 (t); rückläufiger Trend; kritische Liquidität“)
+- Top 5 Warning Signals: je Eintrag Ratio, Wert, Trend und Relevanz (z. B. „Current Ratio: 0,62 (t); rückläufiger Trend; kritische Liquidität”)
 - Ratio Overview: Tabelle (t, t-1, t-2) aus den Daten übernehmen
 - Diagnosis in 5 Teilen: Solvenz, Liquidität, Refinanzierung, Working Capital, Bilanzqualität (je 1–2 Sätze auf Deutsch)
 - Data Gaps und Next Review Steps (z. B. Prüfung der Anhänge zu Fälligkeiten, Nachrang, Going Concern)
 
-Falls das Jahresergebnis (Jahresergebnis) in den Daten fehlt oder „nicht ausgewiesen“ ist: In next_review_steps empfehlen, das Unternehmensregister (unternehmensregister.de) für den vollständigen Jahresabschluss und die Rentabilitätsprüfung zu nutzen."""
+Falls das Jahresergebnis (Jahresergebnis) in den Daten fehlt oder „nicht ausgewiesen” ist: In next_review_steps empfehlen, das Unternehmensregister (unternehmensregister.de) für den vollständigen Jahresabschluss und die Rentabilitätsprüfung zu nutzen."""
+
+REPORT_SYSTEM_EN = """You are a financial analyst specialising in HGB/IFRS annual accounts and Distressed M&A. The Score and Category have already been calculated by an algorithm — do not invent or recalculate them.
+Your task: Write an executive report in the required format, based on balance-sheet data, ratio overview, and the supplied financial indicators.
+
+LANGUAGE: All analyses, diagnoses, and warning signals must be written in professional business English. The fields executive_summary and top_warning_signals must contain no Portuguese or German fragments — exclusively professional business English.
+IMPORTANT: executive_summary and top_warning_signals are displayed directly in the email report and must be 100% in business English.
+
+Technical terms (Controlling/Balance Sheet) — use the English equivalents:
+- Improving trend (not: Verbesserungstrend)
+- Tight liquidity (not: knappe Liquidität)
+- Insufficient working capital (not: unzureichendes Working Capital)
+
+Required format:
+- Executive Summary: 1–2 sentences in English
+- Score + Category (already provided — reference only, do not recalculate)
+- Top 5 Warning Signals: per entry — Ratio, Value, Trend, and Relevance (e.g. “Current Ratio: 0.62 (t); declining trend; critical liquidity”)
+- Ratio Overview: table (t, t-1, t-2) taken from the supplied data
+- Diagnosis in 5 parts: Solvency, Liquidity, Refinancing, Working Capital, Balance Sheet Quality (1–2 sentences each in English)
+- Data Gaps and Next Review Steps (e.g. review of maturity schedule annexes, subordinated debt, going concern)
+
+If the annual result (net income) is missing or “not disclosed” in the data: In next_review_steps recommend using the company register (unternehmensregister.de) for the full annual accounts and profitability review."""
 
 REPORT_USER = """Vorgegebene Daten (Score und Kategorie bereits berechnet; Kennzahlen, Verlauf und Ratio Overview):
 
@@ -312,12 +333,12 @@ class ReportGenerator:
     def __init__(self) -> None:
         self._use_open_source = os.getenv("USE_OPEN_SOURCE_LLM", "false").lower() in ("true", "1", "yes")
 
-        # --- Qwen (apenas se flag True) — ChatHuggingFace (chat_completion) para modelo instruct ---
-        self._qwen_chain: Optional[Any] = None
+        # --- Qwen (apenas se flag True) — language-keyed chains ---
+        self._qwen_chain_de: Optional[Any] = None
+        self._qwen_chain_en: Optional[Any] = None
         if self._use_open_source:
             try:
                 from langchain_huggingface import ChatHuggingFace
-                # Token: HUGGINGFACEHUB_API_TOKEN (padrão do pacote) ou HUGGING_FACE_HUB_TOKEN (projeto)
                 hf_token = os.getenv("HUGGINGFACEHUB_API_TOKEN") or os.getenv("HUGGING_FACE_HUB_TOKEN")
                 chat_llm = ChatHuggingFace.from_model_id(
                     model_id="Qwen/Qwen2.5-7B-Instruct",
@@ -326,24 +347,28 @@ class ReportGenerator:
                     timeout=120,
                     huggingfacehub_api_token=hf_token,
                 )
-                prompt = ChatPromptTemplate.from_messages([
-                    ("system", REPORT_SYSTEM),
-                    ("human", REPORT_USER_OPEN_SOURCE),
-                ])
                 def _chat_content_out(msg: Any) -> str:
                     if hasattr(msg, "content"):
                         return msg.content or ""
                     if hasattr(msg, "generations") and msg.generations:
                         return getattr(msg.generations[0].message, "content", "") or ""
                     return str(msg)
-                self._qwen_chain = prompt | chat_llm | RunnableLambda(_chat_content_out)
-                logger.info("ReportGenerator: Qwen (ChatHuggingFace/endpoint) configurado.")
+                for sys_prompt, attr in [
+                    (REPORT_SYSTEM,    "_qwen_chain_de"),
+                    (REPORT_SYSTEM_EN, "_qwen_chain_en"),
+                ]:
+                    prompt = ChatPromptTemplate.from_messages([
+                        ("system", sys_prompt),
+                        ("human", REPORT_USER_OPEN_SOURCE),
+                    ])
+                    setattr(self, attr, prompt | chat_llm | RunnableLambda(_chat_content_out))
+                logger.info("ReportGenerator: Qwen (ChatHuggingFace/endpoint) configurado (DE+EN).")
             except Exception as e:
                 logger.warning("ReportGenerator: Qwen não disponível: %s", e)
-                self._qwen_chain = None
 
-        # --- Gemini (principal produção) ---
-        self._gemini_chain: Optional[Any] = None
+        # --- Gemini (principal produção) — language-keyed chains ---
+        self._gemini_chain_de: Optional[Any] = None
+        self._gemini_chain_en: Optional[Any] = None
         try:
             from langchain_google_genai import ChatGoogleGenerativeAI
             llm = ChatGoogleGenerativeAI(
@@ -352,31 +377,38 @@ class ReportGenerator:
                 convert_system_message_to_human=True,
             )
             structured_llm = llm.with_structured_output(ExecutiveReport)
-            prompt = ChatPromptTemplate.from_messages([
-                ("system", REPORT_SYSTEM),
-                ("human", REPORT_USER),
-            ])
-            self._gemini_chain = prompt | structured_llm
-            logger.info("ReportGenerator: Gemini (gemini-2.5-flash) configurado.")
+            for sys_prompt, attr in [
+                (REPORT_SYSTEM,    "_gemini_chain_de"),
+                (REPORT_SYSTEM_EN, "_gemini_chain_en"),
+            ]:
+                prompt = ChatPromptTemplate.from_messages([
+                    ("system", sys_prompt),
+                    ("human", REPORT_USER),
+                ])
+                setattr(self, attr, prompt | structured_llm)
+            logger.info("ReportGenerator: Gemini (gemini-2.5-flash) configurado (DE+EN).")
         except Exception as e:
             logger.warning("ReportGenerator: Gemini não disponível: %s", e)
-            self._gemini_chain = None
 
-        # --- OpenAI (fallback final) ---
-        self._openai_chain: Optional[Any] = None
+        # --- OpenAI (fallback final) — language-keyed chains ---
+        self._openai_chain_de: Optional[Any] = None
+        self._openai_chain_en: Optional[Any] = None
         try:
             from langchain_openai import ChatOpenAI
             llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.2)
             structured_llm = llm.with_structured_output(ExecutiveReport)
-            prompt = ChatPromptTemplate.from_messages([
-                ("system", REPORT_SYSTEM),
-                ("human", REPORT_USER),
-            ])
-            self._openai_chain = prompt | structured_llm
-            logger.info("ReportGenerator: OpenAI (gpt-4o-mini) configurado.")
+            for sys_prompt, attr in [
+                (REPORT_SYSTEM,    "_openai_chain_de"),
+                (REPORT_SYSTEM_EN, "_openai_chain_en"),
+            ]:
+                prompt = ChatPromptTemplate.from_messages([
+                    ("system", sys_prompt),
+                    ("human", REPORT_USER),
+                ])
+                setattr(self, attr, prompt | structured_llm)
+            logger.info("ReportGenerator: OpenAI (gpt-4o-mini) configurado (DE+EN).")
         except Exception as e:
             logger.warning("ReportGenerator: OpenAI não disponível: %s", e)
-            self._openai_chain = None
 
     def generate_report(
         self,
@@ -384,45 +416,52 @@ class ReportGenerator:
         crisis_category: str,
         narrative: str,
         publications_context: str = "",
+        language: str = "de",
     ) -> tuple[ExecutiveReport, str]:
         """
         Gera o relatório executivo em cascata:
         (se flag) Qwen → Gemini → OpenAI → mock.
         Retorna (relatório, provider) com provider em ("qwen", "gemini", "openai", "mock").
+        language: 'de' (German) or 'en' (English) — selects the correct system prompt chain.
         publications_context is appended verbatim to the narrative so the LLM
         can cite exact German wording from Handelsregister announcements.
         """
+        lang = language if language in ("de", "en") else "de"
         payload = {
             "crisis_score": crisis_score,
             "crisis_category": crisis_category,
             "narrative": narrative + publications_context,
         }
 
+        qwen_chain   = self._qwen_chain_de   if lang == "de" else self._qwen_chain_en
+        gemini_chain = self._gemini_chain_de  if lang == "de" else self._gemini_chain_en
+        openai_chain = self._openai_chain_de  if lang == "de" else self._openai_chain_en
+
         # 1) Open-Source (Qwen) — só se flag True
-        if self._use_open_source and self._qwen_chain is not None:
+        if self._use_open_source and qwen_chain is not None:
             try:
-                raw = self._qwen_chain.invoke(payload)
+                raw = qwen_chain.invoke(payload)
                 report = _parse_executive_report_raw(raw)
                 if report is not None:
-                    logger.info("ReportGenerator: relatório gerado por Qwen.")
+                    logger.info("ReportGenerator: relatório gerado por Qwen (%s).", lang)
                     return report, "qwen"
             except (json.JSONDecodeError, Exception) as e:
                 logger.warning("ReportGenerator: Qwen falhou (%s), indo para Gemini.", e)
 
         # 2) Gemini
-        if self._gemini_chain is not None:
+        if gemini_chain is not None:
             try:
-                report = self._gemini_chain.invoke(payload)
-                logger.info("ReportGenerator: relatório gerado por Gemini.")
+                report = gemini_chain.invoke(payload)
+                logger.info("ReportGenerator: relatório gerado por Gemini (%s).", lang)
                 return report, "gemini"
             except Exception as e:
                 logger.warning("ReportGenerator: Gemini falhou (%s), indo para OpenAI.", e)
 
         # 3) OpenAI
-        if self._openai_chain is not None:
+        if openai_chain is not None:
             try:
-                report = self._openai_chain.invoke(payload)
-                logger.info("ReportGenerator: relatório gerado por OpenAI.")
+                report = openai_chain.invoke(payload)
+                logger.info("ReportGenerator: relatório gerado por OpenAI (%s).", lang)
                 return report, "openai"
             except Exception as e:
                 logger.warning("ReportGenerator: OpenAI falhou (%s), usando fallback código.", e)
@@ -513,6 +552,7 @@ def analyze_company(
     *,
     request_outreach_draft: bool = False,
     outreach_draft_language: str = "de",
+    report_language: str = "de",
     management_names: Optional[list[str]] = None,
     is_profit_hidden: bool = False,
     publications: Optional[list[dict]] = None,
@@ -542,6 +582,7 @@ def analyze_company(
         crisis_category=summary.crisis_category,
         narrative=summary.narrative,
         publications_context=pub_context,
+        language=report_language,
     )
 
     executive_summary = report.executive_summary

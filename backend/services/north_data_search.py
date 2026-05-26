@@ -801,11 +801,16 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
         if filters.get("nd_industry_segment"):
             q = q.where(NorthDataCompany.industry_segment.ilike(f"%{filters['nd_industry_segment']}%"))
         if filters.get("nd_keyword_subject"):
-            kw = filters["nd_keyword_subject"]
-            q = q.where(or_(
-                NorthDataCompany.subject.ilike(f"%{kw}%"),
-                NorthDataCompany.name.ilike(f"%{kw}%"),
-            ))
+            tokens = [t.strip() for t in filters["nd_keyword_subject"].split(",") if t.strip()]
+            if tokens:
+                q = q.where(or_(*(
+                    cond
+                    for token in tokens
+                    for cond in (
+                        NorthDataCompany.subject.ilike(f"%{token}%"),
+                        NorthDataCompany.name.ilike(f"%{token}%"),
+                    )
+                )))
         if filters.get("nd_company_status"):
             q = q.where(NorthDataCompany.status.ilike(f"%{filters['nd_company_status']}%"))
         if filters.get("nd_legal_form"):
@@ -947,6 +952,11 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
             else os.getenv("SEND_EMAIL", "false").lower() == "true"
         )
         nd_email_to: str = (filters.get("email_to") or os.getenv("EMAIL_TO", "")).strip()
+        nd_report_language: str = (
+            filters.get("report_language")
+            or (os.getenv("REPORT_LANGUAGE") or "de").strip().lower()
+            or "de"
+        )
 
         if nd_send_email and nd_email_to and all_results:
             nd_email_min_score: int = int(
@@ -963,7 +973,7 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
             if filtered_for_email:
                 try:
                     from src.email_service import send_executive_report
-                    send_executive_report(filtered_for_email, nd_email_to)
+                    send_executive_report(filtered_for_email, nd_email_to, language=nd_report_language)
                     emit("email_sent", {"recipient": nd_email_to, "count": len(filtered_for_email)})
                 except Exception as exc:
                     logger.warning("Email failed for North Data scan %s: %s", scan_id, exc)

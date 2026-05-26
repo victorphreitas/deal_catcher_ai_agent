@@ -46,6 +46,7 @@ class ConfigResponse(BaseModel):
     send_email: bool
     email_to: str
     email_min_crisis_score: int
+    report_language: Literal["de", "en"]
 
 
 # ── Update schema ─────────────────────────────────────────────────────────────
@@ -71,6 +72,7 @@ class ConfigUpdate(BaseModel):
     send_email: Optional[bool] = None
     email_to: Optional[str] = None
     email_min_crisis_score: Optional[Annotated[int, Field(ge=0, le=100)]] = None
+    report_language: Optional[Literal["de", "en"]] = None
 
     @field_validator("email_to")
     @classmethod
@@ -106,6 +108,7 @@ _FIELD_TO_ENV: dict[str, str] = {
     "send_email":             "SEND_EMAIL",
     "email_to":               "EMAIL_TO",
     "email_min_crisis_score": "EMAIL_MIN_CRISIS_SCORE",
+    "report_language":        "REPORT_LANGUAGE",
 }
 
 
@@ -127,6 +130,7 @@ def _read_current_config() -> ConfigResponse:
         send_email=read_env_bool("SEND_EMAIL", False),
         email_to=read_env_str("EMAIL_TO", ""),
         email_min_crisis_score=read_env_int("EMAIL_MIN_CRISIS_SCORE", 30),
+        report_language=read_env_str("REPORT_LANGUAGE", "de"),  # type: ignore[arg-type]
     )
 
 

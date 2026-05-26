@@ -49,6 +49,7 @@ class ScanConfig(BaseModel):
     send_email: Optional[bool] = None
     email_to: Optional[str] = None
     email_min_crisis_score: Optional[int] = Field(default=None, ge=0, le=100)
+    report_language: Optional[Literal['de', 'en']] = None
     page: Optional[int] = Field(default=None, ge=1)
 
     # ── Open Register API filter fields ──────────────────────────────────────
