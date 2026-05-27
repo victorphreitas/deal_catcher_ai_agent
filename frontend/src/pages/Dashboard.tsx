@@ -1,34 +1,41 @@
-import { Link } from 'react-router-dom';
-import { useAuth } from '../hooks/useAuth';
-import { useScanStream } from '../hooks/useScanStream';
-import { ConfigPanel } from '../components/ConfigPanel';
-import { StepIndicator } from '../components/StepIndicator';
-import { LiveLogStream } from '../components/LiveLogStream';
-import { CompanyCard } from '../components/CompanyCard';
-import type { ScanPayload } from '../types/api';
+import { Link } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
+import { useScanStream } from "../hooks/useScanStream";
+import { ConfigPanel } from "../components/ConfigPanel";
+import { StepIndicator } from "../components/StepIndicator";
+import { LiveLogStream } from "../components/LiveLogStream";
+import { CompanyCard } from "../components/CompanyCard";
 
 // Shared grid template — must stay in sync with CompanyCard's row grid
-export const DEAL_GRID = 'grid-cols-[3rem_1fr_5.5rem_10rem_10rem_3rem]';
+export const DEAL_GRID = "grid-cols-[3rem_1fr_5.5rem_10rem_10rem_3rem]";
 
 export default function Dashboard() {
   const { user, isAdmin, signOut } = useAuth();
   const {
-    status, currentStep,
-    logs, companies, progress, errorMessage,
-    totalMatches, currentPage,
-    startScan, reset, goToPage,
+    status,
+    currentStep,
+    logs,
+    companies,
+    progress,
+    errorMessage,
+    totalMatches,
+    currentPage,
+    startScan,
+    reset,
+    goToPage,
   } = useScanStream();
 
-  const isActive   = status === 'running' || status === 'starting';
+  const isActive = status === "running" || status === "starting";
   const totalPages = totalMatches > 0 ? Math.ceil(totalMatches / 50) : 1;
 
   return (
     <div className="flex flex-col h-screen bg-base text-slate-100 overflow-hidden">
-
       {/* ── App header ─────────────────────────────────────────────────────── */}
-      <header className="flex shrink-0 items-center justify-between
+      <header
+        className="flex shrink-0 items-center justify-between
                          border-b border-slate-800 px-6 h-10
-                         bg-surface/80 backdrop-blur-sm">
+                         bg-surface/80 backdrop-blur-sm"
+      >
         <div className="flex items-center gap-3">
           <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-brand select-none">
             ◈ DealCatcher
@@ -39,7 +46,9 @@ export default function Dashboard() {
         </div>
 
         <div className="flex items-center gap-4">
-          <span className="hidden sm:block text-[10px] text-slate-600">{user?.email}</span>
+          <span className="hidden sm:block text-[10px] text-slate-600">
+            {user?.email}
+          </span>
           {isAdmin && (
             <Link
               to="/admin"
@@ -66,31 +75,35 @@ export default function Dashboard() {
       {/* ── Main results area ──────────────────────────────────────────────── */}
       <main className="flex-1 overflow-y-auto">
         <div className="mx-auto max-w-screen-2xl px-6 py-5">
-
           {/* Idle state */}
-          {status === 'idle' && (
+          {status === "idle" && (
             <div className="flex flex-col items-center justify-center py-32 text-center animate-fade-in">
               <div className="mb-5 text-5xl opacity-10 select-none">◈</div>
               <h2 className="text-base font-semibold gradient-text mb-2">
                 Ready to Hunt
               </h2>
               <p className="text-sm text-slate-600 max-w-xs leading-relaxed">
-                Configure targets in the ribbon above and press{' '}
-                <strong className="text-slate-500 font-semibold">Run Scan</strong>.
+                Configure targets in the ribbon above and press{" "}
+                <strong className="text-slate-500 font-semibold">
+                  Run Scan
+                </strong>
+                .
               </p>
             </div>
           )}
 
           {/* Connecting */}
-          {status === 'starting' && (
+          {status === "starting" && (
             <div className="flex items-center gap-3 py-10 animate-fade-in">
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand/30 border-t-brand" />
-              <span className="text-sm text-slate-500">Connecting to scan stream…</span>
+              <span className="text-sm text-slate-500">
+                Connecting to scan stream…
+              </span>
             </div>
           )}
 
           {/* Live scan UI */}
-          {(isActive || status === 'done') && (
+          {(isActive || status === "done") && (
             <div className="mb-5 space-y-3">
               <StepIndicator currentStep={currentStep} status={status} />
               <LiveLogStream logs={logs} progress={progress} />
@@ -98,11 +111,17 @@ export default function Dashboard() {
           )}
 
           {/* Error */}
-          {status === 'error' && (
-            <div className="rounded-card border border-crisis-acute/25 bg-crisis-acute/5
-                            px-5 py-4 mb-5 animate-fade-in">
-              <p className="text-sm font-semibold text-crisis-acute mb-1">Scan Error</p>
-              <p className="text-xs text-crisis-acute/70 leading-relaxed">{errorMessage}</p>
+          {status === "error" && (
+            <div
+              className="rounded-card border border-crisis-acute/25 bg-crisis-acute/5
+                            px-5 py-4 mb-5 animate-fade-in"
+            >
+              <p className="text-sm font-semibold text-crisis-acute mb-1">
+                Scan Error
+              </p>
+              <p className="text-xs text-crisis-acute/70 leading-relaxed">
+                {errorMessage}
+              </p>
               <button
                 onClick={reset}
                 className="mt-3 text-xs text-slate-500 hover:text-brand transition-colors"
@@ -113,10 +132,11 @@ export default function Dashboard() {
           )}
 
           {/* Empty complete */}
-          {status === 'done' && companies.length === 0 && (
+          {status === "done" && companies.length === 0 && (
             <div className="rounded-card border border-crisis-stable/25 bg-crisis-stable/5 px-5 py-4 mb-5">
               <p className="text-sm font-semibold text-crisis-stable">
-                ✓ Scan complete — no companies matched the active filters for this page.
+                ✓ Scan complete — no companies matched the active filters for
+                this page.
               </p>
               <button
                 onClick={reset}
@@ -130,10 +150,11 @@ export default function Dashboard() {
           {/* ── Deal table ──────────────────────────────────────────────────── */}
           {companies.length > 0 && (
             <div className="rounded-card border border-slate-800 overflow-hidden">
-
               {/* Table meta row */}
-              <div className="flex items-center justify-between px-4 py-2 border-b border-slate-800
-                              bg-surface/60">
+              <div
+                className="flex items-center justify-between px-4 py-2 border-b border-slate-800
+                              bg-surface/60"
+              >
                 <p className="text-[9px] font-bold tracking-widest uppercase text-slate-600">
                   {isActive
                     ? `${companies.length} Analyzed — Scan in Progress`
@@ -141,7 +162,7 @@ export default function Dashboard() {
                       ? `Page ${currentPage} of ${totalPages} · ${totalMatches.toLocaleString()} total matches`
                       : `${companies.length} Companies · Ranked by Crisis Score`}
                 </p>
-                {status === 'done' && (
+                {status === "done" && (
                   <button
                     onClick={reset}
                     className="text-[9px] font-semibold text-slate-600 hover:text-brand
@@ -153,7 +174,9 @@ export default function Dashboard() {
               </div>
 
               {/* Column headers */}
-              <div className={`grid ${DEAL_GRID} border-b border-slate-800 bg-slate-950/40`}>
+              <div
+                className={`grid ${DEAL_GRID} border-b border-slate-800 bg-slate-950/40`}
+              >
                 <ColHd center>#</ColHd>
                 <ColHd>Company</ColHd>
                 <ColHd center>Score</ColHd>
@@ -163,14 +186,16 @@ export default function Dashboard() {
               </div>
 
               {/* Rows */}
-              {companies.map(company => (
+              {companies.map((company) => (
                 <CompanyCard key={company.company_id} company={company} />
               ))}
 
               {/* ── Pagination strip ───────────────────────────────────────── */}
-              {status === 'done' && totalPages > 1 && (
-                <div className="flex items-center justify-between px-4 py-3
-                                border-t border-slate-800 bg-surface/40">
+              {status === "done" && totalPages > 1 && (
+                <div
+                  className="flex items-center justify-between px-4 py-3
+                                border-t border-slate-800 bg-surface/40"
+                >
                   <button
                     onClick={() => goToPage(currentPage - 1)}
                     disabled={currentPage <= 1}
@@ -213,14 +238,20 @@ export default function Dashboard() {
 }
 
 function ColHd({
-  children, center, right,
+  children,
+  center,
+  right,
 }: {
-  children?: React.ReactNode; center?: boolean; right?: boolean;
+  children?: React.ReactNode;
+  center?: boolean;
+  right?: boolean;
 }) {
   return (
-    <div className={`h-8 flex items-center px-3
+    <div
+      className={`h-8 flex items-center px-3
                      text-[9px] font-bold tracking-widest uppercase text-slate-600
-                     ${center ? 'justify-center' : right ? 'justify-end' : ''}`}>
+                     ${center ? "justify-center" : right ? "justify-end" : ""}`}
+    >
       {children}
     </div>
   );
