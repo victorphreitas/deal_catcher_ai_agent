@@ -408,6 +408,7 @@ class OpenRegisterClient:
         page: int = 1,
         per_page: Optional[int] = None,
         filters: Optional[dict] = None,
+        keywords: Optional[list] = None,
     ) -> list[dict]:
         """
         POST /v1/search/company with a dynamically composed filter array.
@@ -426,7 +427,8 @@ class OpenRegisterClient:
         """
         if per_page is None:
             per_page = _get_search_batch_size()
-        keywords = _get_target_keywords()
+        if keywords is None:
+            keywords = _get_target_keywords()
 
         f: dict = filters or {}
         base_filters: list[dict] = []

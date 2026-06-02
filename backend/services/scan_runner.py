@@ -163,7 +163,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
             "or_min_revenue":        config.get("or_min_revenue"),
         }
         search_results = client.search_target_companies(
-            page=current_page, per_page=search_batch_size, filters=or_filters
+            page=current_page, per_page=search_batch_size, filters=or_filters, keywords=keywords
         )
         emit("step", {
             "message": f"Found {len(search_results)} result(s) on page {current_page}.",
@@ -332,24 +332,30 @@ def run_scan_task(scan_id: str, config: dict) -> None:
                 list(getattr(company, "publications", None) or []) if company else []
             )
 
-            result = analyze_company(
-                summary,
-                chain=chain,
-                request_outreach_draft=request_outreach,
-                outreach_draft_language=outreach_language,
-                report_language=report_language,
-                management_names=management_names,
-                is_profit_hidden=is_profit_hidden,
-                publications=publications,
-                output_format=output_fmt,
-            )
+            try:
+                result = analyze_company(
+                    summary,
+                    chain=chain,
+                    request_outreach_draft=request_outreach,
+                    outreach_draft_language=outreach_language,
+                    report_language=report_language,
+                    management_names=management_names,
+                    is_profit_hidden=is_profit_hidden,
+                    publications=publications,
+                    output_format=output_fmt,
+                )
+            except Exception as exc:
+                logger.exception("LLM analysis failed for %s: %s", summary.name, exc)
+                emit("step", {"message": f"⚠ LLM-Analyse fehlgeschlagen für {summary.name}: {exc}"})
+                continue
+
             result.last_year_net_income_eur = ni
             result.is_profit_hidden = is_profit_hidden
 
             if request_outreach and result.outreach_draft:
                 outreach_drafts_count += 1
             elif request_outreach:
-                emit("step", {"message": f"WARNING: LLM failed to generate outreach draft for {result.company_name}."})
+                emit("step", {"message": f"⚠ Outreach-Entwurf fehlgeschlagen für {result.company_name} — LLM gab keinen Text zurück."})
 
             results.append(result)
 

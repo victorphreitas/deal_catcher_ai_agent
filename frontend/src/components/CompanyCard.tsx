@@ -33,18 +33,18 @@ function fmtPct(val: number): string {
 
 function scoreBadgeClass(category: string): string {
   const c = category.toLowerCase();
-  if (c.includes('acute'))    return 'text-crisis-acute   bg-crisis-acute/10   border-crisis-acute/30';
-  if (c.includes('risk'))     return 'text-crisis-risk    bg-crisis-risk/10    border-crisis-risk/30';
-  if (c.includes('strained')) return 'text-crisis-strained bg-crisis-strained/10 border-crisis-strained/30';
-  return                              'text-crisis-stable  bg-crisis-stable/10  border-crisis-stable/10';
+  if (c.includes('acute') || c.includes('akut'))          return 'text-crisis-acute   bg-crisis-acute/10   border-crisis-acute/30';
+  if (c.includes('risk')  || c.includes('gefährdet'))     return 'text-crisis-risk    bg-crisis-risk/10    border-crisis-risk/30';
+  if (c.includes('strained') || c.includes('angespannt')) return 'text-crisis-strained bg-crisis-strained/10 border-crisis-strained/30';
+  return                                                          'text-crisis-stable  bg-crisis-stable/10  border-crisis-stable/10';
 }
 
 const DIAGNOSES = [
-  { key: 'diagnosis_solvency',              label: 'Solvency / Equity'      },
-  { key: 'diagnosis_liquidity',             label: 'Liquidity'              },
-  { key: 'diagnosis_refinancing',           label: 'Refinancing Risk'       },
+  { key: 'diagnosis_solvency',              label: 'Solvenz / Eigenkapital' },
+  { key: 'diagnosis_liquidity',             label: 'Liquidität'             },
+  { key: 'diagnosis_refinancing',           label: 'Refinanzierungsrisiko'  },
   { key: 'diagnosis_working_capital',       label: 'Working Capital'        },
-  { key: 'diagnosis_balance_sheet_quality', label: 'Balance Sheet Quality'  },
+  { key: 'diagnosis_balance_sheet_quality', label: 'Bilanzqualität'         },
 ] as const;
 
 const GRID = 'grid grid-cols-[3rem_1fr_5.5rem_10rem_10rem_3rem]';
@@ -151,34 +151,34 @@ export function CompanyCard({ company: c }: Props) {
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                 <DistressMetric
-                  label="Equity"
+                  label="Eigenkapital"
                   value={c.equity_eur != null ? fmtEur(c.equity_eur) : 'N/A'}
                   negative={c.equity_eur != null && c.equity_eur < 0}
                   badge={c.equity_eur != null && c.equity_eur < 0 ? '§19 InsO' : undefined}
                 />
                 <DistressMetric
-                  label="Liabilities"
+                  label="Verbindlichkeiten"
                   value={c.liabilities_eur != null ? fmtEur(c.liabilities_eur) : 'N/A'}
                 />
                 <DistressMetric
-                  label="Cash on Hand"
+                  label="Kassenbestand"
                   value={c.cash_on_hand_eur != null ? fmtEur(c.cash_on_hand_eur) : 'N/A'}
                   negative={c.cash_on_hand_eur != null && c.cash_on_hand_eur < 50_000}
                 />
                 <DistressMetric
-                  label="Earnings CAGR"
+                  label="Gewinn-CAGR"
                   value={c.earnings_cagr_pct != null ? fmtPct(c.earnings_cagr_pct) : 'N/A'}
                   negative={c.earnings_cagr_pct != null && c.earnings_cagr_pct < -5}
                   positive={c.earnings_cagr_pct != null && c.earnings_cagr_pct >= 0}
                 />
                 <DistressMetric
-                  label="Revenue CAGR"
+                  label="Umsatz-CAGR"
                   value={c.revenue_cagr_pct != null ? fmtPct(c.revenue_cagr_pct) : 'N/A'}
                   negative={c.revenue_cagr_pct != null && c.revenue_cagr_pct < -5}
                   positive={c.revenue_cagr_pct != null && c.revenue_cagr_pct >= 0}
                 />
                 <DistressMetric
-                  label="Real Estate"
+                  label="Immobilien"
                   value={c.real_estate_eur != null ? fmtEur(c.real_estate_eur) : 'N/A'}
                   positive={c.real_estate_eur != null && c.real_estate_eur > 0}
                 />
@@ -201,7 +201,7 @@ export function CompanyCard({ company: c }: Props) {
               {/* Executive summary */}
               {c.executive_summary && (
                 <div>
-                  <SectionLabel>Executive Summary</SectionLabel>
+                  <SectionLabel>Zusammenfassung</SectionLabel>
                   <p className="text-xs text-slate-300 leading-relaxed">{c.executive_summary}</p>
                 </div>
               )}
@@ -209,7 +209,7 @@ export function CompanyCard({ company: c }: Props) {
               {/* Warning signals */}
               {c.top_warning_signals.length > 0 && (
                 <div>
-                  <SectionLabel>⚠ Warning Signals</SectionLabel>
+                  <SectionLabel>⚠ Warnsignale</SectionLabel>
                   <ul className="space-y-1.5">
                     {c.top_warning_signals.map((sig, i) => (
                       <li key={i} className="flex items-start gap-2 text-[11px] text-slate-400 leading-snug">
@@ -226,13 +226,13 @@ export function CompanyCard({ company: c }: Props) {
                 <div className="space-y-3">
                   {c.next_review_steps && (
                     <div>
-                      <SectionLabel>Next Review Steps</SectionLabel>
+                      <SectionLabel>Nächste Prüfschritte</SectionLabel>
                       <p className="text-[11px] text-slate-400 leading-relaxed">{c.next_review_steps}</p>
                     </div>
                   )}
                   {c.data_gaps && (
                     <div>
-                      <SectionLabel>Data Gaps</SectionLabel>
+                      <SectionLabel>Datenlücken</SectionLabel>
                       <p className="text-[11px] text-slate-400 leading-relaxed">{c.data_gaps}</p>
                     </div>
                   )}
@@ -276,7 +276,7 @@ export function CompanyCard({ company: c }: Props) {
 
               {/* Diagnoses */}
               <div>
-                <SectionLabel>Diagnoses</SectionLabel>
+                <SectionLabel>Diagnosen</SectionLabel>
                 <div className="space-y-3">
                   {DIAGNOSES.map(({ key, label }) => {
                     const text = c[key];
@@ -296,7 +296,7 @@ export function CompanyCard({ company: c }: Props) {
               {/* Ratio overview */}
               {c.ratio_overview && (
                 <div>
-                  <SectionLabel>Ratio Overview</SectionLabel>
+                  <SectionLabel>Kennzahlenübersicht</SectionLabel>
                   <pre className="text-[10px] font-mono text-slate-500 whitespace-pre-wrap leading-relaxed
                                   bg-slate-950/60 rounded px-3 py-2 border border-slate-800">
                     {c.ratio_overview}
@@ -427,7 +427,7 @@ function OutreachDraft({
                    text-[10px] font-semibold tracking-widest uppercase
                    text-brand hover:text-brand/80 transition-colors"
       >
-        <span className="flex items-center gap-2">✉ Outreach Draft</span>
+        <span className="flex items-center gap-2">✉ Anschreiben-Entwurf</span>
         <span className="text-xs opacity-60">{open ? '▲' : '▼'}</span>
       </button>
 

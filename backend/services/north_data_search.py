@@ -87,6 +87,24 @@ _POSTAL_PREFIX_TO_BUNDESLAND: dict[str, str] = {
 # Date formats North Data may export for last_financial_report_date (String column).
 _REPORT_DATE_FORMATS = ("%Y-%m-%d", "%d.%m.%Y", "%Y/%m/%d", "%d/%m/%Y")
 
+# Status value translation: DB-stored English values → German display strings.
+_STATUS_DE: dict[str, str] = {
+    "active":      "aktiv",
+    "liquidation": "in Liquidation",
+    "deleted":     "gelöscht",
+    "insolvent":   "insolvent",
+    "insolvenz":   "insolvent",
+}
+
+# Query-time translation: frontend English dropdown values → German DB values.
+# German North Data CSVs store status in German; this map bridges the gap.
+_STATUS_QUERY_MAP: dict[str, str] = {
+    "active":      "aktiv",
+    "liquidation": "in Liquidation",
+    "deleted":     "gelöscht",
+    "insolvent":   "insolvent",
+}
+
 
 def _derive_bundesland(postal_code: str | None) -> str | None:
     """Return the Bundesland for a German PLZ using a 2-digit prefix lookup."""
@@ -196,12 +214,12 @@ def _parse_names(text: str | None) -> list[str]:
 
 def _infer_category(score: int) -> str:
     if score >= 70:
-        return "Acute Crisis"
+        return "Akute Krise"
     if score >= 50:
-        return "At Risk"
+        return "Gefährdet"
     if score >= 30:
-        return "Strained"
-    return "Stable"
+        return "Angespannt"
+    return "Stabil"
 
 
 def _build_nd_distress_context(result: dict) -> str:
@@ -365,7 +383,7 @@ def _signals(row: NorthDataCompany) -> list[str]:
     equity = _f(row.equity_eur)
     if equity is not None and equity < 0:
         critical.append(
-            f"⚠ §19 InsO: Negative equity ({_fmt(equity)}) — legal insolvency filing obligation"
+            f"⚠ §19 InsO: Negatives Eigenkapital ({_fmt(equity)}) — gesetzliche Insolvenzantragspflicht"
         )
 
     # Missing annual report anomaly
@@ -373,8 +391,8 @@ def _signals(row: NorthDataCompany) -> list[str]:
     if age_days is not None and age_days > 540:
         years = age_days // 365
         critical.append(
-            f"⚠ Anomaly: Missing or severely delayed annual report "
-            f"(>{years} yr, {age_days} days since last filing — last: {row.last_financial_report_date})"
+            f"⚠ Anomalie: Fehlender oder erheblich verspäteter Jahresabschluss "
+            f"(>{years} J., {age_days} Tage seit letzter Einreichung — zuletzt: {row.last_financial_report_date})"
         )
 
     out: list[str] = []
@@ -386,30 +404,30 @@ def _signals(row: NorthDataCompany) -> list[str]:
     rev    = _f(row.revenue_eur_y0)
 
     if ecagr is not None and ecagr < 0:
-        out.append(f"Earnings CAGR: {ecagr:+.1f}% — multi-year earnings decline")
+        out.append(f"Gewinn-CAGR: {ecagr:+.1f}% — mehrjähriger Ergebnisrückgang")
     elif ni is not None and ni < 0:
-        out.append(f"Net loss of {_fmt(ni)} in most recent reporting year")
+        out.append(f"Jahresverlust von {_fmt(ni)} im letzten Berichtsjahr")
 
     if rcagr is not None and rcagr < 0:
-        out.append(f"Revenue CAGR: {rcagr:+.1f}% — sustained revenue contraction")
+        out.append(f"Umsatz-CAGR: {rcagr:+.1f}% — anhaltende Umsatzkontraktion")
 
     if equity is not None and equity > 0 and liab is not None:
         de = liab / equity
         if de >= 5:
-            out.append(f"High D/E ratio: {de:.1f}× — significant leverage risk")
+            out.append(f"Hoher Verschuldungsgrad: {de:.1f}× — erhebliches Fremdkapitalrisiko")
 
     if cash is not None and rev is not None and rev > 0 and cash / rev < 0.02:
-        out.append(f"Critical cash position: {_fmt(cash)} (<2% of revenue)")
+        out.append(f"Kritische Liquidität: {_fmt(cash)} (<2% des Umsatzes)")
     elif cash is not None and cash < 50_000:
-        out.append(f"Very low cash on hand: {_fmt(cash)}")
+        out.append(f"Sehr geringer Kassenbestand: {_fmt(cash)}")
 
     if rev is not None and rev < 0:
-        out.append(f"Negative revenue reported: {_fmt(rev)}")
+        out.append(f"Negativer Umsatz ausgewiesen: {_fmt(rev)}")
     if row.status and row.status.lower() in ("liquidation", "deleted", "insolvent", "insolvenz"):
-        out.append(f"Adverse registry status: {row.status}")
+        out.append(f"Kritischer Registerstatus: {_STATUS_DE.get(row.status.lower(), row.status)}")
 
     combined = critical + out[: max(0, 5 - len(critical))]
-    return combined if combined else ["Financial data available — see ratio overview for full metrics"]
+    return combined if combined else ["Finanzdaten vorhanden — siehe Kennzahlenübersicht für Details"]
 
 
 def _diagnoses(row: NorthDataCompany) -> dict[str, str]:
@@ -426,61 +444,61 @@ def _diagnoses(row: NorthDataCompany) -> dict[str, str]:
     rcagr   = _f(row.revenue_cagr_pct)
     cash    = _f(row.cash_on_hand_eur)
 
-    # Solvency: equity + D/E ratio + §19 InsO flag
+    # Solvenz: Eigenkapital + Verschuldungsgrad + §19 InsO
     if equity is not None:
         if equity < 0:
-            solvency = f"§19 InsO territory: equity {_fmt(equity)}."
+            solvency = f"§19-InsO-Bereich: Eigenkapital {_fmt(equity)}."
         else:
-            solvency = f"Equity: {_fmt(equity)}."
+            solvency = f"Eigenkapital: {_fmt(equity)}."
         if liab is not None:
             if equity < 0:
-                solvency += f" D/E undefined (negative equity). Liabilities: {_fmt(liab)}."
+                solvency += f" Verschuldungsgrad undefiniert (negatives Eigenkapital). Verbindlichkeiten: {_fmt(liab)}."
             elif equity != 0:
-                solvency += f" D/E ratio: {liab / equity:.1f}×. Liabilities: {_fmt(liab)}."
+                solvency += f" Verschuldungsgrad: {liab / equity:.1f}×. Verbindlichkeiten: {_fmt(liab)}."
             else:
-                solvency += f" Liabilities: {_fmt(liab)}."
+                solvency += f" Verbindlichkeiten: {_fmt(liab)}."
     else:
-        solvency = f"Base capital: {_fmt(cap) if cap is not None else 'not disclosed'}."
+        solvency = f"Stammkapital: {_fmt(cap) if cap is not None else 'nicht ausgewiesen'}."
         if assets is not None and cap and cap != 0:
-            solvency += f" Assets / capital: {assets / cap:.1f}×."
+            solvency += f" Bilanzsumme / Kapital: {assets / cap:.1f}×."
 
-    # Liquidity: cash on hand + revenue
+    # Liquidität: Kassenbestand + Umsatz
     if cash is not None:
-        liquidity = f"Cash on hand: {_fmt(cash)}."
+        liquidity = f"Kassenbestand: {_fmt(cash)}."
         if rev is not None and rev > 0:
-            liquidity += f" Cash/Revenue: {cash / rev * 100:.1f}%."
+            liquidity += f" Kasse/Umsatz: {cash / rev * 100:.1f}%."
     else:
-        liquidity = f"Revenue: {_fmt(rev) if rev is not None else 'not disclosed'}."
+        liquidity = f"Umsatz: {_fmt(rev) if rev is not None else 'nicht ausgewiesen'}."
         if assets and rev and assets != 0:
-            liquidity += f" Asset turnover: {rev / assets:.2f}×."
+            liquidity += f" Kapitalumschlag: {rev / assets:.2f}×."
 
-    # Refinancing: multi-year CAGR trend (now available from distress columns)
+    # Refinanzierung: mehrjähriger CAGR-Trend
     if ecagr is not None or rcagr is not None:
-        parts = [f"Earnings ({row.financial_year_y0 or 'latest'}): {_fmt(ni) if ni is not None else 'not disclosed'}."]
+        parts = [f"Jahresergebnis ({row.financial_year_y0 or 'aktuell'}): {_fmt(ni) if ni is not None else 'nicht ausgewiesen'}."]
         if ecagr is not None:
-            parts.append(f"Earnings CAGR: {ecagr:+.1f}%.")
+            parts.append(f"Gewinn-CAGR: {ecagr:+.1f}%.")
         if rcagr is not None:
-            parts.append(f"Revenue CAGR: {rcagr:+.1f}%.")
+            parts.append(f"Umsatz-CAGR: {rcagr:+.1f}%.")
         refinancing = " ".join(parts)
     else:
         refinancing = (
-            f"Earnings ({row.financial_year_y0 or 'latest'}): {_fmt(ni) if ni is not None else 'not disclosed'}."
-            " CAGR data not available in this export."
+            f"Jahresergebnis ({row.financial_year_y0 or 'aktuell'}): {_fmt(ni) if ni is not None else 'nicht ausgewiesen'}."
+            " CAGR-Daten in diesem Export nicht verfügbar."
         )
 
-    wc = f"Employees: {emp:,}" if emp is not None else "Employees: not disclosed"
+    wc = f"Mitarbeiter: {emp:,}" if emp is not None else "Mitarbeiter: nicht ausgewiesen"
 
-    # Balance sheet: net liquidation value with pension penalty
-    bs = f"Financials date: {row.financial_year_y0 or 'N/A'}."
+    # Bilanzqualität: Nettoliquidationswert mit Pensionsabzug
+    bs = f"Jahresabschluss: {row.financial_year_y0 or 'k. A.'}."
     if assets is not None:
-        bs += f" Total assets: {_fmt(assets)}."
+        bs += f" Bilanzsumme: {_fmt(assets)}."
     if assets is not None and liab is not None:
         net = assets - liab - (pension or 0)
-        label = "Net liquidation value (after pensions)" if pension else "Net assets"
+        label = "Nettoliquidationswert (nach Pensionsrückstellungen)" if pension else "Nettovermögen"
         bs += f" {label}: {_fmt(net)}."
     if re_val is not None:
-        bs += f" Real estate: {_fmt(re_val)}."
-    bs += f" Legal form: {row.legal_form or 'not disclosed'}."
+        bs += f" Immobilien: {_fmt(re_val)}."
+    bs += f" Rechtsform: {row.legal_form or 'nicht ausgewiesen'}."
 
     return {
         "solvency":        solvency,
@@ -494,7 +512,7 @@ def _diagnoses(row: NorthDataCompany) -> dict[str, str]:
 def _ratio_overview(row: NorthDataCompany) -> str:
     yr = row.financial_year_y0
     if not yr:
-        return "Financial period not disclosed"
+        return "Berichtszeitraum nicht ausgewiesen"
 
     ecagr  = _f(row.earnings_cagr_pct)
     rcagr  = _f(row.revenue_cagr_pct)
@@ -503,16 +521,16 @@ def _ratio_overview(row: NorthDataCompany) -> str:
 
     parts = [
         f"{yr}",
-        f"Assets: {_fmt(_f(row.total_assets_eur_y0))}",
-        f"Revenue: {_fmt(_f(row.revenue_eur_y0))}",
-        f"Earnings: {_fmt(_f(row.earnings_eur_y0))}",
+        f"Bilanzsumme: {_fmt(_f(row.total_assets_eur_y0))}",
+        f"Umsatz: {_fmt(_f(row.revenue_eur_y0))}",
+        f"Jahresergebnis: {_fmt(_f(row.earnings_eur_y0))}",
     ]
     if ecagr is not None:
-        parts.append(f"Earnings CAGR: {ecagr:+.1f}%")
+        parts.append(f"Gewinn-CAGR: {ecagr:+.1f}%")
     if rcagr is not None:
-        parts.append(f"Revenue CAGR: {rcagr:+.1f}%")
+        parts.append(f"Umsatz-CAGR: {rcagr:+.1f}%")
     if equity is not None:
-        parts.append(f"Equity: {_fmt(equity)}")
+        parts.append(f"Eigenkapital: {_fmt(equity)}")
     if equity is not None and liab is not None and equity != 0:
         parts.append(f"D/E: {liab / equity:.1f}×")
 
@@ -624,19 +642,19 @@ def _normalize(row: NorthDataCompany, rank: int, fmt: str = "narrative") -> dict
         if row.subject:
             summary_parts.append(row.subject[:250].rstrip(".") + ".")
         if row.industry_segment:
-            summary_parts.append(f"Sector: {row.industry_segment}.")
+            summary_parts.append(f"Branche: {row.industry_segment}.")
         if row.city:
             location_label = f"{row.city}, {bundesland}" if bundesland else row.city
-            summary_parts.append(f"Location: {location_label}.")
+            summary_parts.append(f"Standort: {location_label}.")
         if score > 0:
-            summary_parts.append(f"Crisis score: {score}/100 ({category}).")
-        executive_summary = " ".join(summary_parts) or "Company profile from North Data registry."
+            summary_parts.append(f"Krisenindex: {score}/100 ({category}).")
+        executive_summary = " ".join(summary_parts) or "Unternehmensprofil aus North-Data-Datenbank."
 
     gaps = [
         g for cond, g in [
-            (ni is None,                       "earnings not disclosed"),
-            (not _f(row.revenue_eur_y0),       "revenue not disclosed"),
-            (not row.management_names,         "management names unavailable"),
+            (ni is None,                       "Jahresergebnis nicht ausgewiesen"),
+            (not _f(row.revenue_eur_y0),       "Umsatz nicht ausgewiesen"),
+            (not row.management_names,         "Geschäftsführer nicht verfügbar"),
         ] if cond
     ]
 
@@ -651,9 +669,9 @@ def _normalize(row: NorthDataCompany, rank: int, fmt: str = "narrative") -> dict
         # Fallback plain-text reference when URL cannot be constructed.
         next_steps.append(f"Unternehmensregister: {row.register_id} @ {row.register_court}")
     if not row.email and not row.website:
-        next_steps.append("Research contacts via LinkedIn / Google")
+        next_steps.append("Kontakte über LinkedIn / Google recherchieren")
     if row.last_financial_report_date:
-        next_steps.append(f"Latest annual report: {row.last_financial_report_date}")
+        next_steps.append(f"Letzter Jahresabschluss: {row.last_financial_report_date}")
 
     diag = _diagnoses(row)
 
@@ -673,7 +691,7 @@ def _normalize(row: NorthDataCompany, rank: int, fmt: str = "narrative") -> dict
         "diagnosis_working_capital":       diag["working_capital"],
         "diagnosis_balance_sheet_quality": diag["balance_sheet"],
         "data_gaps":         "; ".join(gaps),
-        "next_review_steps": "; ".join(next_steps) or "Request updated financials from management",
+        "next_review_steps": "; ".join(next_steps) or "Aktuelle Finanzdaten bei der Geschäftsführung anfordern",
         "ratio_overview":    _ratio_overview(row),
         "last_year_net_income_eur":       ni,
         "last_year_net_income_formatted": _fmt(ni),
@@ -799,7 +817,15 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
         if filters.get("nd_location_city"):
             q = q.where(NorthDataCompany.city.ilike(f"%{filters['nd_location_city']}%"))
         if filters.get("nd_industry_segment"):
-            q = q.where(NorthDataCompany.industry_segment.ilike(f"%{filters['nd_industry_segment']}%"))
+            _ind_token = filters["nd_industry_segment"]
+            q = q.where(
+                or_(
+                    NorthDataCompany.industry_segment.ilike(f"%{_ind_token}%"),
+                    func.to_tsvector('german', func.coalesce(NorthDataCompany.subject, '')).op('@@')(
+                        func.plainto_tsquery('german', _ind_token)
+                    ),
+                )
+            )
         if filters.get("nd_keyword_subject"):
             tokens = [t.strip() for t in filters["nd_keyword_subject"].split(",") if t.strip()]
             if tokens:
@@ -807,12 +833,21 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
                     cond
                     for token in tokens
                     for cond in (
-                        NorthDataCompany.subject.ilike(f"%{token}%"),
+                        # Literal substring on name — company names are searched exactly.
                         NorthDataCompany.name.ilike(f"%{token}%"),
+                        # Literal substring on WZ industry segment — catches "H49…Transport…".
+                        NorthDataCompany.industry_segment.ilike(f"%{token}%"),
+                        # German FTS on subject (Gegenstand) — stems "transport" to match
+                        # "Güterbeförderung", "Spedition", "Verkehr" via 'german' dictionary.
+                        func.to_tsvector('german', func.coalesce(NorthDataCompany.subject, '')).op('@@')(
+                            func.plainto_tsquery('german', token)
+                        ),
                     )
                 )))
         if filters.get("nd_company_status"):
-            q = q.where(NorthDataCompany.status.ilike(f"%{filters['nd_company_status']}%"))
+            raw_status = filters["nd_company_status"]
+            db_status = _STATUS_QUERY_MAP.get(raw_status.lower(), raw_status)
+            q = q.where(NorthDataCompany.status.ilike(f"%{db_status}%"))
         if filters.get("nd_legal_form"):
             q = q.where(NorthDataCompany.legal_form.ilike(f"%{filters['nd_legal_form']}%"))
         if filters.get("nd_founded_before") is not None:
@@ -940,6 +975,9 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
                             "Outreach draft failed for row id=%s (%s): %s",
                             row.id, row.name, exc,
                         )
+                        emit("step", {
+                            "message": f"⚠ Outreach-Entwurf fehlgeschlagen für {row.name}: {exc}"
+                        })
 
                 all_results.append(result)
                 emit("company_analyzed", result)

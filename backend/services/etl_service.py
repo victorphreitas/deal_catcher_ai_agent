@@ -46,6 +46,7 @@ logger = logging.getLogger(__name__)
 # multi-year financial columns follow that pattern here.
 _CSV_COL_MAP: dict[str, str] = {
     # ── A: Registration ───────────────────────────────────────────────────
+    # EN headers (northdata.com)
     "Name":                       "name",
     "Legal form":                 "legal_form",
     "Register court":             "register_court",
@@ -53,20 +54,34 @@ _CSV_COL_MAP: dict[str, str] = {
     "Register ID":                "register_id",
     "Company register number":    "register_id",
     "Status":                     "status",
+    # DE headers (northdata.de)
+    "Rechtsform":                 "legal_form",
+    "HR Amtsgericht":             "register_court",
+    "Register-ID":                "register_id",
 
     # ── B: Location ───────────────────────────────────────────────────────
+    # EN headers
     "Country":                    "country",
     "City":                       "city",
     "Postal code":                "postal_code",
     "Street":                     "street",
+    # DE headers
+    "Land":                       "country",
+    "Ort":                        "city",
+    "PLZ":                        "postal_code",
+    "Straße":                     "street",
 
     # ── C: Contact ────────────────────────────────────────────────────────
+    # EN headers
     "Website":                    "website",
     "Email":                      "email",
     "Phone":                      "phone",
+    # DE headers
+    "E-Mail":                     "email",
+    "Tel.":                       "phone",
 
     # ── D: Business identity ─────────────────────────────────────────────
-    # "Industry segment (UKSIC)" is the exact header North Data exports.
+    # EN headers
     "Industry segment (UKSIC)":   "industry_segment",
     "Subject":                    "subject",
     "Business purpose":           "subject",
@@ -74,22 +89,38 @@ _CSV_COL_MAP: dict[str, str] = {
     "Year of foundation":         "founded_year",
     "North Data ID":              "northdata_id",
     "ID":                         "northdata_id",
+    # DE headers
+    # "Branche (WZ)" = WZ 2008 / NACE industry code — same target column as UKSIC
+    "Branche (WZ)":               "industry_segment",
+    # "Gegenstand" = native German Unternehmensgegenstand — the primary LLM input field
+    "Gegenstand":                 "subject",
 
     # ── E: Capital ────────────────────────────────────────────────────────
+    # EN headers
     "Base/share capital EUR":     "base_capital_eur",
     "Share capital EUR":          "base_capital_eur",
     "Base capital EUR":           "base_capital_eur",
+    # DE headers
+    "Stamm-/Grundkapital EUR":    "base_capital_eur",
 
     # ── F: Financials — single-year snapshot ─────────────────────────────
-    # "Financials date" is the exact header in the 49-column CSV export.
+    # EN headers
     "Financials date":            "financial_year_y0",
     "Total assets EUR":           "total_assets_eur_y0",
     "Revenue EUR":                "revenue_eur_y0",
     "Earnings EUR":               "earnings_eur_y0",
     "Taxes EUR":                  "taxes_eur_y0",
     "Employee number":            "employee_number_y0",
+    # DE headers
+    "Finanzkennzahlen Datum":     "financial_year_y0",
+    "Bilanzsumme EUR":            "total_assets_eur_y0",
+    "Umsatz EUR":                 "revenue_eur_y0",
+    "Gewinn EUR":                 "earnings_eur_y0",
+    "Steuern EUR":                "taxes_eur_y0",
+    "Mitarbeiterzahl":            "employee_number_y0",
 
     # ── G: M&A Distress Core ─────────────────────────────────────────────
+    # EN headers
     "Equity EUR":                 "equity_eur",
     "Liabilities EUR":            "liabilities_eur",
     "Cash on hand EUR":           "cash_on_hand_eur",
@@ -99,8 +130,18 @@ _CSV_COL_MAP: dict[str, str] = {
     # A % suffix may appear in some export variants — _coerce_pct strips it safely.
     "Earnings CAGR %":            "earnings_cagr_pct",
     "Revenue CAGR %":             "revenue_cagr_pct",
+    # DE headers
+    "Eigenkapital EUR":           "equity_eur",
+    "Verbindlichkeiten EUR":      "liabilities_eur",
+    "Kassenbestand EUR":          "cash_on_hand_eur",
+    "Pensionsrückstellungen EUR": "pension_provisions_eur",
+    "Immobilien und Grundstücke EUR": "real_estate_eur",
+    "Gewinn CAGR %":              "earnings_cagr_pct",
+    "Umsatz CAGR %":              "revenue_cagr_pct",
 
     # ── H: People ─────────────────────────────────────────────────────────
+    # "Ges. Vertreter 1/2/3" are merged into "Management" before this map runs
+    # (see step 1b in process_north_data_csv).
     "Management":                 "management_names",
     "Shareholders":               "shareholder_names",
 
@@ -260,14 +301,19 @@ def process_north_data_csv(
     result = IngestionResult()
 
     # ── 1. Parse CSV ─────────────────────────────────────────────────────────
+    _CSV_KWARGS = dict(
+        sep=";",
+        dtype=str,
+        keep_default_na=False,
+        na_values=["", "N/A", "n/a", "NA", "null", "NULL", "None", "-"],
+    )
     try:
-        df = pd.read_csv(
-            io.BytesIO(file_bytes),
-            encoding="ISO-8859-1",
-            dtype=str,          # read everything as string first; we coerce manually
-            keep_default_na=False,  # don't auto-convert "" to NaN — we handle it below
-            na_values=["", "N/A", "n/a", "NA", "null", "NULL", "None", "-"],
-        )
+        try:
+            df = pd.read_csv(io.BytesIO(file_bytes), encoding="utf-8-sig", **_CSV_KWARGS)
+        except UnicodeDecodeError:
+            # North Data DE exports are sometimes Latin-1 (e.g. byte 0xDF = 'ß')
+            logger.warning("ETL: UTF-8 decode failed for %s — retrying with iso-8859-1", filename)
+            df = pd.read_csv(io.BytesIO(file_bytes), encoding="iso-8859-1", **_CSV_KWARGS)
     except Exception as exc:
         result.error = f"CSV parse error: {exc}"
         logger.error("ETL parse failed for %s: %s", filename, exc)
@@ -278,6 +324,19 @@ def process_north_data_csv(
         return result
 
     logger.info("ETL: %s — %d rows × %d columns", filename, len(df), len(df.columns))
+
+    # ── 1b. Merge split officer columns → single "Management" column ──────────
+    # North Data DE exports split management into "Ges. Vertreter 1/2/3".
+    # The existing map key "Management" → "management_names" handles the rest.
+    _GES_COLS = ["Ges. Vertreter 1", "Ges. Vertreter 2", "Ges. Vertreter 3"]
+    _present_ges = [c for c in _GES_COLS if c in df.columns]
+    if _present_ges:
+        df["Management"] = (
+            df[_present_ges]
+            .apply(lambda row: ", ".join(str(v).strip() for v in row if pd.notna(v) and str(v).strip() and str(v).strip().lower() != "nan"), axis=1)
+            .replace("", None)
+        )
+        df.drop(columns=_present_ges, inplace=True)
 
     # ── 2. Map columns ────────────────────────────────────────────────────────
     rename_map = {

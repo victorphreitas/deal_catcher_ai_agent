@@ -13,9 +13,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
-from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnableLambda, RunnablePassthrough
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.runnables import RunnableLambda
 from pydantic import BaseModel, Field
 
 from .calculator import CompanyFinancialSummary
@@ -257,13 +256,6 @@ def _outreach_profit_instruction(is_profit_hidden: bool, company_name: str, indu
     return "Jahresergebnis ist ausgewiesen – du kannst dezent auf Branche und Positionierung eingehen; bleibe vertraulich."
 
 
-def _outreach_profit_note(is_profit_hidden: bool) -> str:
-    """Legacy: verwendet nur noch _outreach_profit_instruction mit company_name/industry."""
-    if is_profit_hidden:
-        return "Hinweis: Ertragsdaten sind nicht öffentlich. Erwähne das Interesse am Sektor allgemein und professionell."
-    return "Du darfst auf die Branche eingehen; bleibe vertraulich."
-
-
 def _build_llm_chain() -> ReportGenerator:
     """Compatibilidade com main.py: retorna o gerenciador de LLMs (ReportGenerator)."""
     return ReportGenerator()
@@ -410,6 +402,12 @@ class ReportGenerator:
         except Exception as e:
             logger.warning("ReportGenerator: OpenAI não disponível: %s", e)
 
+        # Availability sentinels — used by generate_outreach_draft() as guards.
+        # Checked against the DE chain; both DE and EN are built in the same try block,
+        # so if one exists the other does too.
+        self._gemini_available: bool = self._gemini_chain_de is not None
+        self._openai_available: bool = self._openai_chain_de is not None
+
     def generate_report(
         self,
         crisis_score: int,
@@ -488,7 +486,6 @@ class ReportGenerator:
         """
         management_str = ", ".join(management_names) if management_names else "nicht angegeben"
         lang_label = "Deutsch" if language == "de" else ("English" if language == "en" else language)
-        ni_display = (net_income_display or "").strip() or ("Nicht ausgewiesen" if is_profit_hidden else "Ausgewiesen")
         net_income_status = "Geheim/Strategisch" if is_profit_hidden else "Ausgewiesen"
         payload = {
             "company_name": company_name or "Unternehmen",
@@ -507,7 +504,7 @@ class ReportGenerator:
         messages = [("system", OUTREACH_SYSTEM), ("human", prompt)]
 
         # Gemini
-        if self._gemini_chain is not None:
+        if self._gemini_available:
             try:
                 from langchain_google_genai import ChatGoogleGenerativeAI
                 llm = ChatGoogleGenerativeAI(
@@ -515,12 +512,10 @@ class ReportGenerator:
                     temperature=0.3,
                     convert_system_message_to_human=True,
                 )
-                from langchain_core.messages import SystemMessage, HumanMessage
                 from langchain_core.prompts import ChatPromptTemplate
                 chat_prompt = ChatPromptTemplate.from_messages(messages)
                 chain = chat_prompt | llm | RunnableLambda(lambda m: m.content if hasattr(m, "content") else str(m))
-                out = chain.invoke({})
-                text = (out.content if hasattr(out, "content") else str(out)).strip()
+                text = chain.invoke({}).strip()
                 if text:
                     logger.info("ReportGenerator: Outreach-Entwurf von Gemini.")
                     return text
@@ -528,15 +523,14 @@ class ReportGenerator:
                 logger.warning("ReportGenerator: Outreach Gemini fehlgeschlagen (%s), versuche OpenAI.", e)
 
         # OpenAI
-        if self._openai_chain is not None:
+        if self._openai_available:
             try:
                 from langchain_openai import ChatOpenAI
                 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.3)
                 from langchain_core.prompts import ChatPromptTemplate
                 chat_prompt = ChatPromptTemplate.from_messages(messages)
                 chain = chat_prompt | llm | RunnableLambda(lambda m: m.content if hasattr(m, "content") else str(m))
-                out = chain.invoke({})
-                text = (out.content if hasattr(out, "content") else str(out)).strip()
+                text = chain.invoke({}).strip()
                 if text:
                     logger.info("ReportGenerator: Outreach-Entwurf von OpenAI.")
                     return text
