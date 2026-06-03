@@ -60,7 +60,7 @@ export function LiveLogStream({ logs, progress }: Props) {
       {/* Log entries */}
       <div className="h-52 overflow-y-auto px-4 py-3 font-mono text-[11px] leading-relaxed space-y-0.5">
         {logs.length === 0 ? (
-          <p className="italic text-footer">Waiting for events…</p>
+          <p className="italic text-footer">Warte auf Ereignisse…</p>
         ) : (
           logs.map(entry => (
             <div key={entry.id} className={`flex gap-2 ${KIND_STYLE[entry.kind]}`}>

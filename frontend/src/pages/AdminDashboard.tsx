@@ -85,10 +85,10 @@ interface IngestionResult {
 
 function SaveFeedback({ state }: { state: SaveState }) {
   if (state === 'saved') return (
-    <p className="text-[10px] text-crisis-stable animate-fade-in">✓ Saved.</p>
+    <p className="text-[10px] text-crisis-stable animate-fade-in">✓ Gespeichert.</p>
   );
   if (state === 'error') return (
-    <p className="text-[10px] text-crisis-acute animate-fade-in">✕ Save failed — check connection.</p>
+    <p className="text-[10px] text-crisis-acute animate-fade-in">✕ Speichern fehlgeschlagen — Verbindung prüfen.</p>
   );
   return null;
 }
@@ -204,7 +204,7 @@ export default function AdminDashboard() {
     } catch (err: unknown) {
       const detail =
         (err as { response?: { data?: { detail?: string } } })
-          ?.response?.data?.detail ?? 'Upload failed — check server logs.';
+          ?.response?.data?.detail ?? 'Upload fehlgeschlagen — Server-Logs prüfen.';
       setUploadError(detail);
       setUploadState('error');
     }
@@ -221,7 +221,7 @@ export default function AdminDashboard() {
           <span className="pill bg-brand/10 border border-brand/20 text-brand text-[9px]">
             ◈ ADMIN
           </span>
-          <span className="text-sm font-bold gradient-text">Infrastructure Control Center</span>
+          <span className="text-sm font-bold gradient-text">Infrastruktur-Kontrollzentrum</span>
         </div>
         <Link
           to="/"
@@ -239,14 +239,14 @@ export default function AdminDashboard() {
           {loading && (
             <div className="flex items-center gap-3 py-16">
               <span className="h-5 w-5 animate-spin rounded-full border-2 border-brand/30 border-t-brand" />
-              <span className="text-sm text-muted">Loading infrastructure data…</span>
+              <span className="text-sm text-muted">Infrastrukturdaten werden geladen…</span>
             </div>
           )}
 
           {loadErr && !loading && (
             <div className="rounded-card border border-crisis-acute/30 bg-crisis-acute/5 px-5 py-4">
               <p className="text-sm font-semibold text-crisis-acute">
-                Failed to load admin data. Verify you are signed in as admin.
+                Admin-Daten konnten nicht geladen werden. Bitte als Administrator angemeldet sein.
               </p>
             </div>
           )}
@@ -255,12 +255,12 @@ export default function AdminDashboard() {
             <>
               {/* ── Section 1: API Provider Status ───────────────────────── */}
               <section>
-                <SectionHeader title="Primary Data Provider" />
+                <SectionHeader title="Primärer Datenanbieter" />
 
                 <div className="grid grid-cols-3 gap-3 mb-5">
-                  <StatCard label="Provider" value={infra?.provider ?? '—'} />
+                  <StatCard label="Anbieter" value={infra?.provider ?? '—'} />
                   <StatCard
-                    label="API Status"
+                    label="API-Status"
                     value={infra?.rate_status_label ?? 'UNKNOWN'}
                     valueColor={
                       infra?.rate_status_label === 'HEALTHY'   ? 'text-[#00c8e0]' :
@@ -270,7 +270,7 @@ export default function AdminDashboard() {
                     }
                   />
                   <StatCard
-                    label="Last Recorded Call"
+                    label="Letzter erfasster Aufruf"
                     value={infra?.last_seen_age ?? '—'}
                     sub={infra?.last_endpoint ?? undefined}
                   />
@@ -280,8 +280,8 @@ export default function AdminDashboard() {
                 {infra?.rate_limit_total != null && infra.rate_limit_remaining != null ? (
                   <div className="space-y-2">
                     <p className="text-[10px] font-mono text-footer">
-                      {infra.rate_limit_remaining.toLocaleString()} remaining of{' '}
-                      {infra.rate_limit_total.toLocaleString()} calls this window
+                      {infra.rate_limit_remaining.toLocaleString()} verbleibend von{' '}
+                      {infra.rate_limit_total.toLocaleString()} Anfragen in diesem Zeitfenster
                     </p>
                     <ProgressBar
                       pct={1 - infra.rate_limit_remaining / infra.rate_limit_total}
@@ -294,7 +294,7 @@ export default function AdminDashboard() {
                   </div>
                 ) : (
                   <p className="text-[10px] font-mono text-footer">
-                    Rate limit data not yet available — run a scan to populate.
+                    Ratenlimit-Daten noch nicht verfügbar — Scan starten.
                   </p>
                 )}
 
@@ -307,7 +307,7 @@ export default function AdminDashboard() {
                       className="text-[10px] font-semibold tracking-widest uppercase text-footer
                                  hover:text-brand transition-colors"
                     >
-                      Raw Response Headers · Last Live Call {headersOpen ? '−' : '+'}
+                      Rohe Antwortheader · Letzter Live-Aufruf {headersOpen ? '−' : '+'}
                     </button>
                     {headersOpen && (
                       <pre className="mt-2 rounded-lg border border-brand/10 bg-surface px-4 py-3
@@ -326,27 +326,27 @@ export default function AdminDashboard() {
 
               {/* ── Section 2: Credit Allocation ─────────────────────────── */}
               <section>
-                <SectionHeader title="Monthly Credit Allocation" />
+                <SectionHeader title="Monatliches Kreditkontingent" />
 
                 {credits && credits.total_credits > 0 ? (
                   <>
                     <div className="grid grid-cols-3 gap-3 mb-4">
                       <StatCard
-                        label="Credits Used"
+                        label="Verbrauchte Credits"
                         value={credits.credits_used.toLocaleString()}
-                        sub={`${credits.manual_offset.toLocaleString()} prior · ${credits.tracked_used.toLocaleString()} this session`}
+                        sub={`${credits.manual_offset.toLocaleString()} frühere Ausgaben · ${credits.tracked_used.toLocaleString()} in dieser Sitzung`}
                         valueColor="text-[#e8a020]"
                       />
                       <StatCard
-                        label="Credits Remaining"
+                        label="Verbleibende Credits"
                         value={credits.credits_remaining.toLocaleString()}
-                        sub={`of ${credits.total_credits.toLocaleString()} monthly`}
+                        sub={`von ${credits.total_credits.toLocaleString()} monatlich`}
                         valueColor="text-[#00c8e0]"
                       />
                       <StatCard
-                        label="Utilisation"
+                        label="Auslastung"
                         value={`${(credits.used_pct * 100).toFixed(1)}%`}
-                        sub="of monthly plan"
+                        sub="des monatlichen Plans"
                       />
                     </div>
 
@@ -357,28 +357,28 @@ export default function AdminDashboard() {
 
                     {credits.used_pct > 0.85 && (
                       <p className="mt-2 text-[10px] text-[#e8a020]">
-                        ⚠ Credit utilisation above 85%. Consider your monthly scan cadence.
+                        ⚠ Kreditauslastung über 85 %. Bitte Scan-Häufigkeit anpassen.
                       </p>
                     )}
                   </>
                 ) : (
                   <p className="text-[10px] font-mono text-footer mb-4">
-                    Credit ledger not initialised. Set your plan total and current spend below.
+                    Kreditkonto nicht initialisiert. Gesamtplan und aktuelle Ausgaben unten festlegen.
                   </p>
                 )}
 
                 {/* Calibration form */}
                 <div className="mt-6">
                   <p className="text-[10px] font-mono text-footer leading-relaxed mb-4">
-                    OpenRegister does not expose credit data in API headers.
-                    Set your plan total and the credits already spent (from your OpenRegister dashboard)
-                    to keep this tracker accurate.
+                    OpenRegister stellt keine Kreditdaten in API-Headern bereit.
+                    Gesamtplan und bereits verbrauchte Credits (aus dem OpenRegister-Dashboard)
+                    eintragen, um den Zähler aktuell zu halten.
                   </p>
                   <form onSubmit={handleSaveCredits} className="space-y-4">
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                          Monthly Credit Plan (total)
+                          Monatliches Kreditkontingent (gesamt)
                         </label>
                         <input
                           type="number"
@@ -391,7 +391,7 @@ export default function AdminDashboard() {
                       </div>
                       <div>
                         <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                          Credits Already Used (from dashboard)
+                          Bereits verbrauchte Credits (laut Dashboard)
                         </label>
                         <input
                           type="number"
@@ -409,7 +409,7 @@ export default function AdminDashboard() {
                         disabled={saveCred === 'saving'}
                         className="btn-primary px-6 py-2 max-w-[180px] disabled:opacity-40 disabled:cursor-not-allowed"
                       >
-                        {saveCred === 'saving' ? 'Saving…' : 'Save Calibration'}
+                        {saveCred === 'saving' ? 'Wird gespeichert…' : 'Kalibrierung speichern'}
                       </button>
                       <SaveFeedback state={saveCred} />
                     </div>
@@ -422,19 +422,19 @@ export default function AdminDashboard() {
               {/* ── Section 3: VIP Whitelist ──────────────────────────────── */}
 
               <section>
-                <SectionHeader title="Access Control · VIP Whitelist" />
+                <SectionHeader title="Zugriffskontrolle · VIP-Whitelist" />
 
                 <p className="text-[10px] font-mono text-footer leading-relaxed mb-5">
-                  Only emails on this list can create a new account.
-                  Signing in for existing accounts is unaffected.
-                  If the list is empty, registration is open to anyone.
+                  Nur E-Mails auf dieser Liste können ein neues Konto erstellen.
+                  Bestehende Konten können sich weiterhin anmelden.
+                  Ist die Liste leer, ist die Registrierung offen.
                 </p>
 
                 <form onSubmit={handleSaveWhitelist} className="space-y-4">
                   <div className="grid grid-cols-[1fr_auto] gap-4 items-start">
                     <div>
                       <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                        Authorized Emails — one per line
+                        Autorisierte E-Mails — eine pro Zeile
                       </label>
                       <textarea
                         className="input min-h-[140px] resize-none font-mono text-xs"
@@ -443,13 +443,13 @@ export default function AdminDashboard() {
                         placeholder="client@example.com&#10;partner@domain.de"
                       />
                       <p className="mt-1.5 text-[10px] text-footer">
-                        {whitelist.length} email{whitelist.length !== 1 ? 's' : ''} currently authorized
+                        {whitelist.length} E-Mail{whitelist.length !== 1 ? 's' : ''} derzeit autorisiert
                       </p>
                     </div>
 
                     <div className="pt-6 min-w-[200px]">
                       <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                        Quick-add
+                        Schnell hinzufügen
                       </label>
                       <input
                         type="email"
@@ -467,7 +467,7 @@ export default function AdminDashboard() {
                       disabled={saveWl === 'saving'}
                       className="btn-primary px-6 py-2 max-w-[180px] disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      {saveWl === 'saving' ? 'Saving…' : 'Save Whitelist'}
+                      {saveWl === 'saving' ? 'Wird gespeichert…' : 'Whitelist speichern'}
                     </button>
                     <SaveFeedback state={saveWl} />
                   </div>
@@ -478,12 +478,12 @@ export default function AdminDashboard() {
 
               {/* ── Section 4: North Data Ingestion ──────────────────────── */}
               <section>
-                <SectionHeader title="North Data — CSV Ingestion" />
+                <SectionHeader title="North Data — CSV-Import" />
 
                 <p className="text-[10px] font-mono text-footer leading-relaxed mb-5">
-                  Upload a North Data company export (.csv). Rows are upserted by
-                  register ID + court — re-uploading the same file is safe and
-                  updates existing records in-place.
+                  North-Data-Unternehmensexport (.csv) hochladen. Zeilen werden per
+                  Register-ID + Amtsgericht aktualisiert — erneutes Hochladen derselben
+                  Datei ist sicher und aktualisiert bestehende Datensätze.
                 </p>
 
                 <form onSubmit={handleUploadCsv} className="space-y-4">
@@ -513,14 +513,14 @@ export default function AdminDashboard() {
                                  hover:border-brand/40 hover:text-brand transition-colors
                                  select-none whitespace-nowrap"
                     >
-                      Choose CSV
+                      CSV auswählen
                     </label>
 
                     {/* Selected file name */}
                     <span className="truncate text-xs font-mono text-footer max-w-xs">
                       {csvFile
                         ? `${csvFile.name} · ${(csvFile.size / 1024).toFixed(1)} KB`
-                        : 'No file selected'}
+                        : 'Keine Datei ausgewählt'}
                     </span>
                   </div>
 
@@ -535,9 +535,9 @@ export default function AdminDashboard() {
                         ? <span className="flex items-center gap-2">
                             <span className="h-3.5 w-3.5 animate-spin rounded-full
                                              border-2 border-white/30 border-t-white" />
-                            Processing…
+                            Wird verarbeitet…
                           </span>
-                        : 'Process CSV'}
+                        : 'CSV verarbeiten'}
                     </button>
                   </div>
 
@@ -546,27 +546,27 @@ export default function AdminDashboard() {
                     <div className="rounded-lg border border-crisis-stable/30 bg-crisis-stable/5
                                     px-4 py-3 animate-fade-in">
                       <p className="text-xs font-semibold text-crisis-stable">
-                        ✓ Ingestion complete
+                        ✓ Import abgeschlossen
                       </p>
                       <div className="mt-2 flex gap-6 font-mono text-[10px] text-footer">
                         <span>
                           <span className="text-white">
                             {ingestionResult.rows_ingested.toLocaleString()}
-                          </span>{' '}rows upserted
+                          </span>{' '}Zeilen importiert
                         </span>
                         {ingestionResult.rows_skipped > 0 && (
                           <span>
                             <span className="text-[#e8a020]">
                               {ingestionResult.rows_skipped.toLocaleString()}
-                            </span>{' '}skipped (no name)
+                            </span>{' '}übersprungen (kein Name)
                           </span>
                         )}
                       </div>
                       {ingestionResult.unmapped_columns.length > 0 && (
                         <p className="mt-2 text-[10px] text-[#e8a020]">
-                          ⚠ {ingestionResult.unmapped_columns.length} CSV column
-                          {ingestionResult.unmapped_columns.length !== 1 ? 's' : ''} not
-                          recognised and ignored:{' '}
+                          ⚠ {ingestionResult.unmapped_columns.length} CSV-Spalte
+                          {ingestionResult.unmapped_columns.length !== 1 ? 'n' : ''} nicht
+                          erkannt und ignoriert:{' '}
                           <span className="font-mono">
                             {ingestionResult.unmapped_columns.slice(0, 5).join(', ')}
                             {ingestionResult.unmapped_columns.length > 5 ? '…' : ''}

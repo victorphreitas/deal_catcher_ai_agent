@@ -31,7 +31,7 @@ export default function Login() {
     setError('');
 
     if (mode === 'signup' && password !== confirm) {
-      setError('Passwords do not match.');
+      setError('Passwörter stimmen nicht überein.');
       return;
     }
 
@@ -47,7 +47,7 @@ export default function Login() {
       const axiosErr = err as AxiosError<ApiError>;
       setError(
         axiosErr.response?.data?.detail ??
-          'Something went wrong. Please try again.',
+          'Ein Fehler ist aufgetreten. Bitte erneut versuchen.',
       );
     } finally {
       setLoading(false);
@@ -69,12 +69,12 @@ export default function Login() {
 
           {/* Heading */}
           <h1 className="mb-1 text-2xl font-extrabold gradient-text">
-            {mode === 'signin' ? 'Welcome Back' : 'Request Access'}
+            {mode === 'signin' ? 'Willkommen zurück' : 'Zugang anfordern'}
           </h1>
           <p className="mb-8 text-sm text-muted">
             {mode === 'signin'
-              ? 'Sign in to your private agent.'
-              : 'Create your account to access the platform.'}
+              ? 'Melden Sie sich bei Ihrem privaten Agenten an.'
+              : 'Erstellen Sie Ihr Konto für den Zugang zur Plattform.'}
           </p>
 
           {/* Form */}
@@ -82,7 +82,7 @@ export default function Login() {
             {/* Email */}
             <div>
               <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                Email
+                E-Mail
               </label>
               <input
                 className="input"
@@ -98,7 +98,7 @@ export default function Login() {
             {/* Password */}
             <div>
               <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                Password
+                Passwort
               </label>
               <input
                 className="input"
@@ -115,7 +115,7 @@ export default function Login() {
             {mode === 'signup' && (
               <div className="animate-fade-in">
                 <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                  Confirm Password
+                  Passwort bestätigen
                 </label>
                 <input
                   className="input"
@@ -141,12 +141,12 @@ export default function Login() {
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-base/40 border-t-base" />
-                  {mode === 'signin' ? 'Signing in…' : 'Creating account…'}
+                  {mode === 'signin' ? 'Anmeldung läuft…' : 'Konto wird erstellt…'}
                 </span>
               ) : mode === 'signin' ? (
-                'Sign In'
+                'Anmelden'
               ) : (
-                'Create Account'
+                'Konto erstellen'
               )}
             </button>
           </form>
@@ -154,33 +154,33 @@ export default function Login() {
           {/* Forgot password link */}
           {mode === 'signin' && (
             <p className="mt-4 text-center text-xs text-footer">
-              Forgot your password?{' '}
+              Passwort vergessen?{' '}
               <button
                 type="button"
                 className="text-brand hover:text-brand-dark underline-offset-2 hover:underline"
                 onClick={() => navigate('/reset-password')}
               >
-                Reset it
+                Zurücksetzen
               </button>
             </p>
           )}
 
           {/* Mode toggle */}
           <div className="mt-8 border-t border-brand/10 pt-6 text-center text-sm text-muted">
-            {mode === 'signin' ? "Don't have an account?" : 'Already have an account?'}{' '}
+            {mode === 'signin' ? 'Noch kein Konto?' : 'Bereits ein Konto vorhanden?'}{' '}
             <button
               type="button"
               className="font-semibold text-brand hover:text-brand-dark"
               onClick={toggleMode}
             >
-              {mode === 'signin' ? 'Sign up' : 'Sign in'}
+              {mode === 'signin' ? 'Registrieren' : 'Anmelden'}
             </button>
           </div>
         </div>
 
         {/* Footer */}
         <p className="mt-6 text-center text-xs text-footer">
-          Deal Catcher AI Agent · Distressed M&amp;A Intelligence
+          Deal Catcher AI Agent · M&amp;A-Krisenradar
         </p>
       </div>
     </div>

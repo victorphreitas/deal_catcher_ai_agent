@@ -129,9 +129,9 @@ def run_scan_task(scan_id: str, config: dict) -> None:
 
     try:
         # ── 1. Init client ────────────────────────────────────────────────────
-        emit("step", {"message": "Initializing OpenRegister client and cache..."})
+        emit("step", {"message": "OpenRegister-Client und Cache werden initialisiert..."})
         client = OpenRegisterClient()
-        emit("step", {"message": "Client ready."})
+        emit("step", {"message": "Client bereit."})
 
         # ── 2. Resolve config ─────────────────────────────────────────────────
         search_batch_size: int = config.get("search_batch_size") or _read_int_env("SEARCH_BATCH_SIZE", 10)
@@ -149,7 +149,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
 
         sector_label = ", ".join(keywords) if keywords else "General (no keyword filter)"
         emit("step", {
-            "message": f"Starting search: Page {current_page}, Batch {search_batch_size}",
+            "message": f"Suche wird gestartet: Seite {current_page}, Batch {search_batch_size}",
             "page": current_page,
             "batch_size": search_batch_size,
             "sector": sector_label,
@@ -166,7 +166,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
             page=current_page, per_page=search_batch_size, filters=or_filters, keywords=keywords
         )
         emit("step", {
-            "message": f"Found {len(search_results)} result(s) on page {current_page}.",
+            "message": f"{len(search_results)} Ergebnis(se) auf Seite {current_page} gefunden.",
             "count": len(search_results),
             "page": current_page,
         })
@@ -176,7 +176,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
             emit("done", {
                 "total": 0,
                 "page": current_page,
-                "message": "No results for this page. Pagination reset to 0.",
+                "message": "Keine Ergebnisse für diese Seite. Paginierung zurückgesetzt.",
             })
             return
 
@@ -204,7 +204,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
                     "total": total_search,
                     "company_id": company_id,
                     "name": name_preview,
-                    "reason": "No details or financial indicators.",
+                    "reason": "Keine Details oder Finanzkennzahlen.",
                 })
                 continue
 
@@ -215,7 +215,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
                     "total": total_search,
                     "company_id": company_id,
                     "name": name_preview,
-                    "reason": "Response lacks valid balance-sheet data.",
+                    "reason": "Antwort enthält keine gültigen Bilanzdaten.",
                 })
                 continue
 
@@ -228,7 +228,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
             })
             companies.append(raw)
 
-        emit("step", {"message": f"{len(companies)} companies loaded with valid balance sheet."})
+        emit("step", {"message": f"{len(companies)} Unternehmen mit gültiger Bilanz geladen."})
 
         # ── 4b. Post-scrape filter gate ───────────────────────────────────────
         pre_filter_count = len(companies)
@@ -237,9 +237,9 @@ def run_scan_task(scan_id: str, config: dict) -> None:
         if dropped > 0:
             emit("step", {
                 "message": (
-                    f"Filter gate: {pre_filter_count} scraped → "
-                    f"{len(companies)} passed, {dropped} dropped "
-                    f"(legal_form / founded_before mismatch)."
+                    f"Filtergate: {pre_filter_count} gescrapt → "
+                    f"{len(companies)} bestanden, {dropped} verworfen "
+                    f"(Rechtsform / Gründungsjahr)."
                 ),
                 "scraped": pre_filter_count,
                 "passed": len(companies),
@@ -250,23 +250,23 @@ def run_scan_task(scan_id: str, config: dict) -> None:
             emit("done", {
                 "total": 0,
                 "page": current_page,
-                "message": "All companies were removed by post-scrape filters.",
+                "message": "Alle Unternehmen durch Nachfilterung entfernt.",
             })
             return
 
         # ── 5. Crisis Score ───────────────────────────────────────────────────
-        emit("step", {"message": "Computing Crisis Scores (deterministic, balance-sheet only)..."})
+        emit("step", {"message": "Krisenindex wird berechnet (deterministisch, nur Bilanzdaten)..."})
         summaries = [compute_summary(c) for c in companies]
-        emit("step", {"message": "Scores computed."})
+        emit("step", {"message": "Bewertungen berechnet."})
 
         # ── 6. LLM init ───────────────────────────────────────────────────────
-        emit("step", {"message": "Initializing LLM cascade (Gemini → OpenAI → mock)..."})
+        emit("step", {"message": "LLM-Kaskade wird initialisiert (Gemini → OpenAI → Mock)..."})
         try:
             chain = _build_llm_chain()
         except Exception as exc:
-            emit("error", {"message": f"LLM init failed: {exc}"})
+            emit("error", {"message": f"LLM-Initialisierung fehlgeschlagen: {exc}"})
             return
-        emit("step", {"message": "LLM ready."})
+        emit("step", {"message": "LLM bereit."})
 
         # ── 7. Outreach config ────────────────────────────────────────────────
         generate_drafts: bool = (
@@ -296,9 +296,9 @@ def run_scan_task(scan_id: str, config: dict) -> None:
         if generate_drafts:
             emit("step", {
                 "message": (
-                    f"Outreach drafts enabled — "
-                    f"Score >= {outreach_min_score}, max {max_outreach_drafts}, "
-                    f"language: {outreach_language}"
+                    f"Anschreiben-Entwürfe aktiviert — "
+                    f"Krisenindex ≥ {outreach_min_score}, max {max_outreach_drafts}, "
+                    f"Sprache: {outreach_language}"
                 )
             })
 
@@ -308,8 +308,8 @@ def run_scan_task(scan_id: str, config: dict) -> None:
 
         for i, summary in enumerate(summaries, 1):
             emit("step", {
-                "message": f"Analyzing [{i}/{len(summaries)}] {summary.name} "
-                           f"(Score {summary.crisis_score} — {summary.crisis_category})..."
+                "message": f"Analyse [{i}/{len(summaries)}] {summary.name} "
+                           f"(Krisenindex {summary.crisis_score} — {summary.crisis_category})..."
             })
 
             company = companies[i - 1] if (i - 1) < len(companies) else None
@@ -429,10 +429,10 @@ def run_scan_task(scan_id: str, config: dict) -> None:
                     emit("email_sent", {"recipient": email_to, "count": len(filtered)})
                 except Exception as exc:
                     logger.warning("Email failed for scan %s: %s", scan_id, exc)
-                    emit("step", {"message": f"Email dispatch failed: {exc}"})
+                    emit("step", {"message": f"E-Mail-Versand fehlgeschlagen: {exc}"})
             else:
                 emit("step", {
-                    "message": f"Email not sent: no companies meet criteria (Score ≥ {email_min_score} & net-income filter)."
+                    "message": f"E-Mail nicht gesendet: keine Unternehmen erfüllen die Kriterien (Krisenindex ≥ {email_min_score} & Jahresergebnis-Filter)."
                 })
 
         # ── 11. Done ──────────────────────────────────────────────────────────

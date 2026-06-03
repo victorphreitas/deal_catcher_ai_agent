@@ -805,7 +805,7 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
 
     db = SessionLocal()
     try:
-        emit("step", {"message": "Querying North Data local database…"})
+        emit("step", {"message": "North-Data-Datenbank wird abgefragt…"})
 
         # ── Dynamic filter construction ───────────────────────────────────
         q = select(NorthDataCompany).where(NorthDataCompany.name.isnot(None))
@@ -905,19 +905,19 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
         ).offset(offset).limit(PAGE_SIZE)
 
         rows = db.execute(q).scalars().all()
-        emit("step", {"message": f"Query complete — {len(rows)} of {total_matches} matching record(s) (page {page})."})
+        emit("step", {"message": f"Abfrage abgeschlossen — {len(rows)} von {total_matches} Treffern (Seite {page})."})
 
         # ── Cache miss ────────────────────────────────────────────────────
         if not rows:
             emit("step", {
                 "message": (
-                    "⚠ No companies found in the local dataset for these filters. "
-                    "An automated import request has been dispatched to the administrator."
+                    "⚠ Keine Unternehmen im lokalen Datensatz für diese Filter gefunden. "
+                    "Ein automatischer Import-Antrag wurde an den Administrator gesendet."
                 )
             })
             _send_cache_miss_alert(filters, admin_email)
             emit("step", {
-                "message": "Admin notified — North Data CSV import expected within 24 hours."
+                "message": "Administrator benachrichtigt — North-Data-CSV-Import innerhalb von 24 Stunden erwartet."
             })
             emit("done", {"total": 0})
             return
@@ -931,7 +931,7 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
         # Initialise the LLM chain once per scan (lazy; skipped when outreach disabled).
         outreach_chain: ReportGenerator | None = None
         if nd_generate_outreach:
-            emit("step", {"message": "Initialising outreach LLM chain…"})
+            emit("step", {"message": "Outreach-LLM-Kette wird initialisiert…"})
             outreach_chain = ReportGenerator()
 
         outreach_count = 0
@@ -1015,10 +1015,10 @@ def run_north_data_search(scan_id: str, filters: dict, admin_email: str) -> None
                     emit("email_sent", {"recipient": nd_email_to, "count": len(filtered_for_email)})
                 except Exception as exc:
                     logger.warning("Email failed for North Data scan %s: %s", scan_id, exc)
-                    emit("step", {"message": f"Email dispatch failed: {exc}"})
+                    emit("step", {"message": f"E-Mail-Versand fehlgeschlagen: {exc}"})
             else:
                 emit("step", {
-                    "message": f"Email not sent: no companies meet criteria (Score ≥ {nd_email_min_score})."
+                    "message": f"E-Mail nicht gesendet: keine Unternehmen erfüllen die Kriterien (Krisenindex ≥ {nd_email_min_score})."
                 })
 
         emit("done", {"total": len(rows), "total_matches": total_matches, "page": page})

@@ -267,7 +267,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
                        text-sm text-slate-100 placeholder-slate-600
                        focus:outline-none focus:border-brand/60 focus:ring-1 focus:ring-brand/20
                        transition-colors"
-            placeholder="Sector keywords — Tanklager, Logistik, Lager…"
+            placeholder="Branchenschlüsselwörter — Tanklager, Logistik, Lager…"
             value={config.target_keywords}
             onChange={(e: ChangeEvent<HTMLInputElement>) => set('target_keywords', e.target.value)}
           />
@@ -278,7 +278,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
                        text-sm text-slate-100 placeholder-slate-600
                        focus:outline-none focus:border-brand/60 focus:ring-1 focus:ring-brand/20
                        transition-colors"
-            placeholder="Keywords, comma-separated — Lager, Logistik"
+            placeholder="Schlüsselwörter, kommagetrennt — Lager, Logistik"
             value={ndFilters.nd_keyword_subject ?? ''}
             onChange={e => setNd('nd_keyword_subject', e.target.value)}
           />
@@ -295,7 +295,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
                         : `border-slate-700 text-slate-500 hover:text-slate-300 hover:border-slate-600
                            ${hasActiveFilters ? 'bg-brand/10' : 'bg-transparent'}`}`}
         >
-          <span>Filters</span>
+          <span>Filter</span>
           {hasActiveFilters && (
             <span className="h-1.5 w-1.5 rounded-full bg-brand" />
           )}
@@ -332,9 +332,9 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
           {isRunning ? (
             <span className="flex items-center gap-2">
               <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-              Scanning…
+              Scan läuft…
             </span>
-          ) : '▶ Run Scan'}
+          ) : '▶ Scan starten'}
         </button>
       </div>
 
@@ -360,13 +360,13 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
                           border-t border-slate-800 bg-slate-950/60">
             <div className="flex items-center gap-3 text-xs">
               {saveState === 'saved' && (
-                <span className="text-crisis-stable animate-fade-in">✓ Configuration saved</span>
+                <span className="text-crisis-stable animate-fade-in">✓ Konfiguration gespeichert</span>
               )}
               {saveState === 'error' && (
-                <span className="text-crisis-acute animate-fade-in">✕ Save failed</span>
+                <span className="text-crisis-acute animate-fade-in">✕ Speichern fehlgeschlagen</span>
               )}
               {isExhausted && (
-                <span className="text-crisis-acute">Credits exhausted — contact administrator</span>
+                <span className="text-crisis-acute">Credits erschöpft — Administrator kontaktieren</span>
               )}
             </div>
             <div className="flex items-center gap-2">
@@ -379,7 +379,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
                              text-slate-500 hover:text-slate-300 hover:border-slate-600
                              transition-colors disabled:opacity-40"
                 >
-                  {isSaving ? 'Saving…' : 'Save Config'}
+                  {isSaving ? 'Wird gespeichert…' : 'Konfiguration speichern'}
                 </button>
               )}
               <button
@@ -388,7 +388,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
                 className="px-3 py-1.5 rounded-md border border-slate-700 text-[10px] font-semibold
                            text-slate-500 hover:text-slate-300 hover:border-slate-600 transition-colors"
               >
-                Close ×
+                Schließen ×
               </button>
             </div>
           </div>
@@ -411,8 +411,8 @@ function OrAdvanced({
   return (
     <div className="grid grid-cols-4 gap-px bg-slate-800">
       {/* Col 1 — Targeting */}
-      <DrawerCol title="Targeting">
-        <AdvField label={`Batch Size — ${config.search_batch_size} companies`}>
+      <DrawerCol title="Zielparameter">
+        <AdvField label={`Batch-Größe — ${config.search_batch_size} Unternehmen`}>
           <input
             type="range" min={5} max={30} step={1}
             value={config.search_batch_size}
@@ -423,7 +423,7 @@ function OrAdvanced({
             <span>5</span><span>30</span>
           </div>
         </AdvField>
-        <AdvField label="Max Net Income">
+        <AdvField label="Max. Jahresergebnis">
           <input
             type="number" className="adv-input"
             min={0} max={10_000_000} step={100_000}
@@ -437,7 +437,7 @@ function OrAdvanced({
       </DrawerCol>
 
       {/* Col 2 — Company Filters */}
-      <DrawerCol title="Company Filters">
+      <DrawerCol title="Unternehmensfilter">
         <AdvField label="Status">
           <select
             className="adv-input"
@@ -446,13 +446,13 @@ function OrAdvanced({
               setOr('or_company_status', (e.target.value || undefined) as OpenRegisterFilters['or_company_status'])
             }
           >
-            <option value="">Active (default)</option>
-            <option value="active">Active</option>
+            <option value="">Aktiv (Standard)</option>
+            <option value="active">Aktiv</option>
             <option value="liquidation">In Liquidation</option>
-            <option value="any">Any (no restriction)</option>
+            <option value="any">Alle (keine Einschränkung)</option>
           </select>
         </AdvField>
-        <AdvField label="Legal Form">
+        <AdvField label="Rechtsform">
           <input
             type="text" className="adv-input"
             placeholder="GmbH, AG, GmbH & Co. KG"
@@ -460,7 +460,7 @@ function OrAdvanced({
             onChange={e => setOr('or_legal_form', e.target.value)}
           />
         </AdvField>
-        <AdvField label="Founded Before (Year)">
+        <AdvField label="Gegründet vor (Jahr)">
           <input
             type="number" className="adv-input"
             min={1800} max={new Date().getFullYear()}
@@ -471,7 +471,7 @@ function OrAdvanced({
             }
           />
         </AdvField>
-        <AdvField label="Min Revenue (EUR)">
+        <AdvField label="Min. Umsatz (EUR)">
           <input
             type="number" className="adv-input"
             min={0} step={100_000} placeholder="e.g. 500000"
@@ -482,20 +482,20 @@ function OrAdvanced({
           />
         </AdvField>
         <AdvToggle
-          label="Distressed Only (Net Income ≤ 0)"
+          label="Nur Krisenunternehmen (Jahresergebnis ≤ 0)"
           checked={orFilters.or_distress_only ?? false}
           onChange={v => setOr('or_distress_only', v)}
         />
       </DrawerCol>
 
       {/* Col 3 — Outreach */}
-      <DrawerCol title="Outreach">
+      <DrawerCol title="Kontaktaufnahme">
         <AdvToggle
-          label="Generate Cold Outreach Drafts"
+          label="Kalt-Anschreiben generieren"
           checked={config.generate_outreach_drafts}
           onChange={v => set('generate_outreach_drafts', v)}
         />
-        <AdvField label={`Min Crisis Score — ${config.outreach_min_score}`}>
+        <AdvField label={`Min. Krisenindex — ${config.outreach_min_score}`}>
           <input
             type="range" min={0} max={100} step={5}
             value={config.outreach_min_score}
@@ -507,7 +507,7 @@ function OrAdvanced({
             <span>0</span><span>100</span>
           </div>
         </AdvField>
-        <AdvField label="Max Drafts">
+        <AdvField label="Max. Entwürfe">
           <input
             type="number" className="adv-input"
             min={0} step={10}
@@ -516,7 +516,7 @@ function OrAdvanced({
             disabled={!config.generate_outreach_drafts}
           />
         </AdvField>
-        <AdvField label="Draft Language">
+        <AdvField label="Entwurfssprache">
           <div className="flex gap-1">
             {(['de', 'en'] as const).map(lang => (
               <button
@@ -537,13 +537,13 @@ function OrAdvanced({
       </DrawerCol>
 
       {/* Col 4 — Delivery */}
-      <DrawerCol title="Delivery">
+      <DrawerCol title="Zustellung">
         <AdvToggle
-          label="Email Report on Completion"
+          label="Bericht per E-Mail nach Abschluss"
           checked={config.send_email}
           onChange={v => set('send_email', v)}
         />
-        <AdvField label="Recipient Email">
+        <AdvField label="Empfänger-E-Mail">
           <input
             type="email" className="adv-input"
             placeholder="you@example.com"
@@ -552,7 +552,7 @@ function OrAdvanced({
             disabled={!config.send_email}
           />
         </AdvField>
-        <AdvField label={`Min Crisis Score for Alert — ${config.email_min_crisis_score}`}>
+        <AdvField label={`Min. Krisenindex für Alert — ${config.email_min_crisis_score}`}>
           <input
             type="range" min={0} max={100} step={5}
             value={config.email_min_crisis_score}
@@ -564,10 +564,10 @@ function OrAdvanced({
             <span>0</span><span>100</span>
           </div>
           <p className="mt-1 text-[9px] text-slate-600 leading-snug">
-            Only companies scoring ≥ this threshold are included in the email.
+            Nur Unternehmen ab diesem Schwellenwert werden in die E-Mail aufgenommen.
           </p>
         </AdvField>
-        <AdvField label="Report Language">
+        <AdvField label="Berichtssprache">
           <div className="flex gap-1">
             {(['de', 'en'] as const).map(lang => (
               <button
@@ -604,8 +604,8 @@ function NdAdvanced({
     <div className="grid grid-cols-5 gap-px bg-slate-800">
 
       {/* Col 1 — Revenue, Earnings & Equity */}
-      <DrawerCol title="Revenue, Earnings &amp; Equity">
-        <AdvField label="Min Revenue (EUR)">
+      <DrawerCol title="Umsatz, Ergebnis &amp; Eigenkapital">
+        <AdvField label="Min. Umsatz (EUR)">
           <input
             type="number" className="adv-input"
             min={0} step={100_000} placeholder="e.g. 500000"
@@ -613,7 +613,7 @@ function NdAdvanced({
             onChange={e => setNd('nd_min_revenue', e.target.value ? Number(e.target.value) : undefined)}
           />
         </AdvField>
-        <AdvField label="Max Revenue (EUR)">
+        <AdvField label="Max. Umsatz (EUR)">
           <input
             type="number" className="adv-input"
             min={0} step={100_000} placeholder="e.g. 5000000"
@@ -621,7 +621,7 @@ function NdAdvanced({
             onChange={e => setNd('nd_max_revenue', e.target.value ? Number(e.target.value) : undefined)}
           />
         </AdvField>
-        <AdvField label="Min Earnings (EUR)">
+        <AdvField label="Min. Jahresergebnis (EUR)">
           <input
             type="number" className="adv-input"
             step={10_000} placeholder="e.g. -500000"
@@ -629,7 +629,7 @@ function NdAdvanced({
             onChange={e => setNd('nd_min_earnings', e.target.value ? Number(e.target.value) : undefined)}
           />
         </AdvField>
-        <AdvField label="Max Earnings (EUR)">
+        <AdvField label="Max. Jahresergebnis (EUR)">
           <input
             type="number" className="adv-input"
             step={10_000} placeholder="e.g. 0"
@@ -638,8 +638,8 @@ function NdAdvanced({
           />
         </AdvField>
         <AdvField
-          label="Max Equity (EUR)"
-          tooltip="Set to 0 to find §19 InsO negative equity companies"
+          label="Max. Eigenkapital (EUR)"
+          tooltip="Auf 0 setzen, um §19-InsO-Unternehmen (negatives Eigenkapital) zu finden"
         >
           <input
             type="number" className="adv-input"
@@ -648,7 +648,7 @@ function NdAdvanced({
             onChange={e => setNd('nd_max_equity_eur', e.target.value !== '' ? Number(e.target.value) : undefined)}
           />
         </AdvField>
-        <AdvField label="Max Earnings CAGR (%)">
+        <AdvField label="Max. Gewinn-CAGR (%)">
           <input
             type="number" className="adv-input"
             step={1} placeholder="e.g. -5"
@@ -656,10 +656,10 @@ function NdAdvanced({
             onChange={e => setNd('nd_max_earnings_cagr_pct', e.target.value !== '' ? Number(e.target.value) : undefined)}
           />
           <p className="mt-1 text-[9px] text-slate-600 leading-snug">
-            Filter for declining earnings — e.g. −5 = CAGR ≤ −5%
+            Für sinkende Ergebnisse filtern — z. B. −5 = CAGR ≤ −5 %
           </p>
         </AdvField>
-        <AdvField label="Min Revenue CAGR (%)">
+        <AdvField label="Min. Umsatz-CAGR (%)">
           <input
             type="number" className="adv-input"
             step={1} placeholder="e.g. -20"
@@ -670,8 +670,8 @@ function NdAdvanced({
       </DrawerCol>
 
       {/* Col 2 — Location & Industry */}
-      <DrawerCol title="Location &amp; Industry">
-        <AdvField label="City">
+      <DrawerCol title="Standort &amp; Branche">
+        <AdvField label="Stadt">
           <input
             type="text" className="adv-input"
             placeholder="München, Berlin…"
@@ -679,7 +679,7 @@ function NdAdvanced({
             onChange={e => setNd('nd_location_city', e.target.value)}
           />
         </AdvField>
-        <AdvField label="NACE Code Prefix">
+        <AdvField label="NACE-Code-Präfix">
           <input
             type="text" className="adv-input"
             placeholder="e.g. 47  or  10.41"
@@ -687,11 +687,11 @@ function NdAdvanced({
             onChange={e => setNd('nd_industry_prefix', e.target.value)}
           />
           <p className="mt-1 text-[9px] text-slate-600 leading-snug">
-            Prefix-matches the WZ/NACE industry code — e.g. "47" = all retail,
-            "49.4" = freight transport.
+            Präfix-Übereinstimmung mit dem WZ/NACE-Code — z. B. "47" = gesamter Einzelhandel,
+            "49.4" = Güterbeförderung.
           </p>
         </AdvField>
-        <AdvField label="Industry Keyword">
+        <AdvField label="Branchenschlüsselwort">
           <input
             type="text" className="adv-input"
             placeholder="Tanklager, Logistik…"
@@ -702,8 +702,8 @@ function NdAdvanced({
       </DrawerCol>
 
       {/* Col 3 — Company Size & Capital */}
-      <DrawerCol title="Company Size &amp; Capital">
-        <AdvField label="Min Total Assets (EUR)">
+      <DrawerCol title="Unternehmensgröße &amp; Kapital">
+        <AdvField label="Min. Bilanzsumme (EUR)">
           <input
             type="number" className="adv-input"
             min={0} step={100_000} placeholder="e.g. 1000000"
@@ -711,7 +711,7 @@ function NdAdvanced({
             onChange={e => setNd('nd_min_total_assets', e.target.value ? Number(e.target.value) : undefined)}
           />
         </AdvField>
-        <AdvField label="Max Total Assets (EUR)">
+        <AdvField label="Max. Bilanzsumme (EUR)">
           <input
             type="number" className="adv-input"
             min={0} step={100_000} placeholder="e.g. 50000000"
@@ -719,7 +719,7 @@ function NdAdvanced({
             onChange={e => setNd('nd_max_total_assets', e.target.value ? Number(e.target.value) : undefined)}
           />
         </AdvField>
-        <AdvField label="Min Employees">
+        <AdvField label="Min. Mitarbeiter">
           <input
             type="number" className="adv-input"
             min={0} step={1} placeholder="e.g. 10"
@@ -727,7 +727,7 @@ function NdAdvanced({
             onChange={e => setNd('nd_min_employees', e.target.value ? Number(e.target.value) : undefined)}
           />
         </AdvField>
-        <AdvField label="Max Employees">
+        <AdvField label="Max. Mitarbeiter">
           <input
             type="number" className="adv-input"
             min={0} step={1} placeholder="e.g. 250"
@@ -735,7 +735,7 @@ function NdAdvanced({
             onChange={e => setNd('nd_max_employees', e.target.value ? Number(e.target.value) : undefined)}
           />
         </AdvField>
-        <AdvField label="Min Base Capital (EUR)">
+        <AdvField label="Min. Stammkapital (EUR)">
           <input
             type="number" className="adv-input"
             min={0} step={25_000} placeholder="e.g. 25000"
@@ -743,7 +743,7 @@ function NdAdvanced({
             onChange={e => setNd('nd_min_base_capital', e.target.value ? Number(e.target.value) : undefined)}
           />
         </AdvField>
-        <AdvField label="Max Base Capital (EUR)">
+        <AdvField label="Max. Stammkapital (EUR)">
           <input
             type="number" className="adv-input"
             min={0} step={25_000} placeholder="e.g. 500000"
@@ -752,8 +752,8 @@ function NdAdvanced({
           />
         </AdvField>
         <AdvField
-          label="Min Real Estate (EUR)"
-          tooltip="Find companies with tangible recovery assets"
+          label="Min. Immobilien (EUR)"
+          tooltip="Unternehmen mit substanziellen Sachwerten finden"
         >
           <input
             type="number" className="adv-input"
@@ -765,28 +765,28 @@ function NdAdvanced({
       </DrawerCol>
 
       {/* Col 4 — Company Profile */}
-      <DrawerCol title="Company Profile">
-        <AdvField label="Company Status">
+      <DrawerCol title="Unternehmensprofil">
+        <AdvField label="Unternehmensstatus">
           <select
             className="adv-input"
             value={ndFilters.nd_company_status ?? ''}
             onChange={e => setNd('nd_company_status', e.target.value)}
           >
-            <option value="">— Any status —</option>
-            <option value="active">Active</option>
+            <option value="">— Beliebiger Status —</option>
+            <option value="active">Aktiv</option>
             <option value="liquidation">In Liquidation</option>
-            <option value="deleted">Dissolved / Deleted</option>
+            <option value="deleted">Aufgelöst / Gelöscht</option>
             <option value="insolvent">Insolvent</option>
           </select>
         </AdvField>
-        <AdvField label="Legal Form">
+        <AdvField label="Rechtsform">
           <select
             className="adv-input"
             value={ndFilters.nd_legal_form ?? ''}
             onChange={e => setNd('nd_legal_form', e.target.value)}
           >
-            <option value="">— Any form —</option>
-            <optgroup label="Common">
+            <option value="">— Beliebige Rechtsform —</option>
+            <optgroup label="Häufig">
               <option value="GmbH">GmbH</option>
               <option value="GmbH & Co. KG">GmbH &amp; Co. KG</option>
               <option value="AG">AG</option>
@@ -796,7 +796,7 @@ function NdAdvanced({
               <option value="GbR">GbR</option>
               <option value="e.K.">e.K.</option>
             </optgroup>
-            <optgroup label="Non-Profit / Charitable">
+            <optgroup label="Gemeinnützig">
               <option value="gGmbH">gGmbH</option>
               <option value="gAG">gAG</option>
               <option value="gUG">gUG (haftungsbeschränkt)</option>
@@ -804,7 +804,7 @@ function NdAdvanced({
               <option value="e.V.">e.V.</option>
               <option value="eG">eG</option>
             </optgroup>
-            <optgroup label="Specialized">
+            <optgroup label="Spezialisiert">
               <option value="eGbR">eGbR</option>
               <option value="KGaA">KGaA</option>
               <option value="InvAG">InvAG</option>
@@ -814,14 +814,14 @@ function NdAdvanced({
               <option value="SE">SE</option>
               <option value="EWIV">EWIV</option>
             </optgroup>
-            <optgroup label="Public Law">
+            <optgroup label="Öffentliches Recht">
               <option value="AöR">AöR</option>
               <option value="KöR">KöR</option>
               <option value="ZweckV">ZweckV</option>
             </optgroup>
           </select>
         </AdvField>
-        <AdvField label="Founded Before (Year)">
+        <AdvField label="Gegründet vor (Jahr)">
           <input
             type="number" className="adv-input"
             min={1800} max={new Date().getFullYear()}
@@ -833,19 +833,19 @@ function NdAdvanced({
           />
         </AdvField>
         <AdvToggle
-          label="Distressed Only (Earnings ≤ 0)"
+          label="Nur Krisenunternehmen (Ergebnis ≤ 0)"
           checked={ndFilters.nd_distress_only ?? false}
           onChange={v => setNd('nd_distress_only', v)}
         />
       </DrawerCol>
 
       {/* Col 5 — Output & Outreach */}
-      <DrawerCol title="Output &amp; Outreach">
+      <DrawerCol title="Ausgabe &amp; Kontaktaufnahme">
         {/* Format picker */}
         <div className="space-y-1.5">
           {([
-            ['narrative',   '📝 Narrative',   'Readable prose analysis per company'],
-            ['json_strict', '{ } JSON Strict', 'Raw JSON with German text & resolution dates'],
+            ['narrative',   '📝 Narrativ',    'Lesbare Prosaanalyse je Unternehmen'],
+            ['json_strict', '{ } JSON Strikt', 'Rohes JSON mit deutschem Text und Auflösungsdaten'],
           ] as const).map(([val, label, hint]) => (
             <button
               key={val}
@@ -868,16 +868,16 @@ function NdAdvanced({
         {/* Divider */}
         <div className="border-t border-slate-800 pt-3 mt-1 space-y-3">
           <p className="text-[9px] font-bold tracking-widest uppercase text-slate-600">
-            Cold Outreach
+            Kalt-Akquisition
           </p>
 
           <AdvToggle
-            label="Generate Cold Outreach Drafts"
+            label="Kalt-Anschreiben generieren"
             checked={ndFilters.nd_generate_outreach ?? false}
             onChange={v => setNd('nd_generate_outreach', v)}
           />
 
-          <AdvField label={`Min Crisis Score — ${ndFilters.nd_min_crisis_score_for_outreach ?? 50}`}>
+          <AdvField label={`Min. Krisenindex — ${ndFilters.nd_min_crisis_score_for_outreach ?? 50}`}>
             <input
               type="range" min={0} max={100} step={5}
               value={ndFilters.nd_min_crisis_score_for_outreach ?? 50}
@@ -890,7 +890,7 @@ function NdAdvanced({
             </div>
           </AdvField>
 
-          <AdvField label="Max Drafts">
+          <AdvField label="Max. Entwürfe">
             <input
               type="number" className="adv-input"
               min={1} step={1}
@@ -900,7 +900,7 @@ function NdAdvanced({
             />
           </AdvField>
 
-          <AdvField label="Draft Language">
+          <AdvField label="Entwurfssprache">
             <div className="flex gap-1">
               {(['de', 'en'] as const).map(lang => (
                 <button
@@ -923,16 +923,16 @@ function NdAdvanced({
         {/* Report Delivery */}
         <div className="border-t border-slate-800 pt-3 mt-1 space-y-3">
           <p className="text-[9px] font-bold tracking-widest uppercase text-slate-600">
-            Report Delivery
+            Berichtszustellung
           </p>
 
           <AdvToggle
-            label="Email Report on Completion"
+            label="Bericht per E-Mail nach Abschluss"
             checked={config.send_email}
             onChange={v => set('send_email', v)}
           />
 
-          <AdvField label="Recipient Email">
+          <AdvField label="Empfänger-E-Mail">
             <input
               type="email" className="adv-input"
               placeholder="you@example.com"
@@ -942,7 +942,7 @@ function NdAdvanced({
             />
           </AdvField>
 
-          <AdvField label={`Min Crisis Score for Alert — ${config.email_min_crisis_score}`}>
+          <AdvField label={`Min. Krisenindex für Alert — ${config.email_min_crisis_score}`}>
             <input
               type="range" min={0} max={100} step={5}
               value={config.email_min_crisis_score}
@@ -954,7 +954,7 @@ function NdAdvanced({
               <span>0</span><span>100</span>
             </div>
           </AdvField>
-          <AdvField label="Report Language">
+          <AdvField label="Berichtssprache">
             <div className="flex gap-1">
               {(['de', 'en'] as const).map(lang => (
                 <button

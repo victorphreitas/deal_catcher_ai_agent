@@ -134,7 +134,7 @@ async def create_scan(
     if config.send_email and not (config.email_to or "").strip():
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Delivery email is required if email reporting is enabled.",
+            detail="Empfänger-E-Mail ist erforderlich, wenn E-Mail-Bericht aktiviert ist.",
         )
 
     # Credit check applies only to the Open Register pipeline (external API calls).
@@ -143,7 +143,7 @@ async def create_scan(
         if ledger["total_credits"] > 0 and ledger["credits_remaining"] <= 0:
             raise HTTPException(
                 status_code=status.HTTP_402_PAYMENT_REQUIRED,
-                detail="Credit plan exhausted. Ask the administrator to increase the credit limit.",
+                detail="Kreditkontingent erschöpft. Bitte Administrator um Erhöhung des Limits.",
             )
 
     scan_id = str(uuid4())

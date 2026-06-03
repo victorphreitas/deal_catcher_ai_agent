@@ -125,7 +125,7 @@ async def signup(
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Account created but session verification failed.",
+            detail="Konto erstellt, aber Sitzungsverifizierung fehlgeschlagen.",
         )
 
     _set_cookie(response, _make_jwt(user.id, user.email, session.token))
@@ -152,7 +152,7 @@ async def signin(
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Signed in but session verification failed.",
+            detail="Angemeldet, aber Sitzungsverifizierung fehlgeschlagen.",
         )
 
     _set_cookie(response, _make_jwt(user.id, user.email, session.token))
@@ -179,7 +179,7 @@ async def signout(
         except (JWTError, Exception):
             pass   # malformed token — clear the cookie anyway
     _clear_cookie(response)
-    return MessageResponse(message="Signed out successfully.")
+    return MessageResponse(message="Erfolgreich abgemeldet.")
 
 
 @router.post(
@@ -214,7 +214,7 @@ async def reset_request(
     # Intentionally fire-and-forget; AuthService never reveals whether the email exists.
     auth.request_password_reset(body.email)
     return MessageResponse(
-        message="If that email is registered, a reset link has been sent."
+        message="Falls diese E-Mail-Adresse registriert ist, wurde ein Reset-Link gesendet."
     )
 
 

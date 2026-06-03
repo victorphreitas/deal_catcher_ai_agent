@@ -1,12 +1,12 @@
 import type { ScanStatus, ScanStep } from '../hooks/useScanStream';
 
 const STEPS: { id: ScanStep; label: string; icon: string }[] = [
-  { id: 'init',    label: 'Initialize', icon: '⚙' },
-  { id: 'search',  label: 'Search',     icon: '🔍' },
-  { id: 'fetch',   label: 'Fetch Data', icon: '📥' },
-  { id: 'score',   label: 'Score',      icon: '📊' },
-  { id: 'analyze', label: 'LLM',        icon: '🧠' },
-  { id: 'done',    label: 'Complete',   icon: '✓'  },
+  { id: 'init',    label: 'Initialisierung', icon: '⚙' },
+  { id: 'search',  label: 'Suche',           icon: '🔍' },
+  { id: 'fetch',   label: 'Daten laden',     icon: '📥' },
+  { id: 'score',   label: 'Bewertung',       icon: '📊' },
+  { id: 'analyze', label: 'LLM',             icon: '🧠' },
+  { id: 'done',    label: 'Abgeschlossen',   icon: '✓'  },
 ];
 
 const ORDER: ScanStep[] = ['init', 'search', 'fetch', 'score', 'analyze', 'done'];

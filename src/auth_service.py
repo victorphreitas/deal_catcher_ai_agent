@@ -147,7 +147,7 @@ class AuthService:
         email = email.lower().strip()
 
         if len(password) < 12:
-            return False, "Password must be at least 12 characters.", None
+            return False, "Das Passwort muss mindestens 12 Zeichen lang sein.", None
 
         # ── Whitelist bouncer ─────────────────────────────────────────────────
         whitelist = read_whitelist(engine=self._engine)
@@ -155,14 +155,14 @@ class AuthService:
             logger.warning("Blocked registration attempt from unlisted email: %s", email)
             return (
                 False,
-                "Access Denied. This email is not authorized for this private agent. "
-                "Please contact Victor for an invitation.",
+                "Zugriff verweigert. Diese E-Mail-Adresse ist für diesen privaten Agenten nicht autorisiert. "
+                "Bitte kontaktieren Sie Victor für eine Einladung.",
                 None,
             )
 
         # Check duplicate
         if self._get_user_by_email(email):
-            return False, "An account with this email already exists.", None
+            return False, "Ein Konto mit dieser E-Mail-Adresse existiert bereits.", None
 
         pw_hash = self._hash_password(password)
         now = self._now()
@@ -187,7 +187,7 @@ class AuthService:
             self._send_welcome_email(email)
 
         logger.info("New user registered: %s", email)
-        return True, "Account created successfully. Welcome.", session
+        return True, "Konto erfolgreich erstellt. Willkommen.", session
 
     # ── Sign-In ──────────────────────────────────────────────────────────────
 
@@ -198,7 +198,7 @@ class AuthService:
         Always returns generic error on failure — no enumeration.
         """
         email = email.lower().strip()
-        GENERIC_ERR = "Invalid email or password."
+        GENERIC_ERR = "Ungültige E-Mail-Adresse oder Passwort."
 
         user = self._get_user_by_email(email)
         if not user:
@@ -327,7 +327,7 @@ class AuthService:
         Token is single-use and expires in 15 minutes.
         """
         if len(new_password) < 12:
-            return False, "Password must be at least 12 characters."
+            return False, "Das Passwort muss mindestens 12 Zeichen lang sein."
 
         # Hash the caller-supplied token before any DB interaction so the raw
         # value is never compared directly to what's stored.
@@ -339,15 +339,15 @@ class AuthService:
             ).fetchone()
 
         if not row:
-            return False, "Invalid or expired reset link. Please request a new one."
+            return False, "Ungültiger oder abgelaufener Reset-Link. Bitte einen neuen anfordern."
 
         rt = dict(row._mapping)
 
         if rt["used"]:
-            return False, "This reset link has already been used."
+            return False, "Dieser Reset-Link wurde bereits verwendet."
 
         if self._now() > rt["expires_at"]:
-            return False, "This reset link has expired. Please request a new one."
+            return False, "Dieser Reset-Link ist abgelaufen. Bitte einen neuen anfordern."
 
         new_hash = self._hash_password(new_password)
 
@@ -370,7 +370,7 @@ class AuthService:
             )
 
         logger.info("Password reset completed for: %s", rt["email"])
-        return True, "Password updated. Please sign in with your new password."
+        return True, "Passwort aktualisiert. Bitte mit dem neuen Passwort anmelden."
 
     # ── Email Dispatch ───────────────────────────────────────────────────────
 

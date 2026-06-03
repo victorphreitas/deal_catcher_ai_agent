@@ -48,7 +48,7 @@ async def get_current_user(
     if not token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Not authenticated.",
+            detail="Nicht authentifiziert.",
             headers={"WWW-Authenticate": "Bearer"},
         )
     try:
@@ -57,14 +57,14 @@ async def get_current_user(
     except JWTError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid or expired token.",
+            detail="Ungültiger oder abgelaufener Token.",
         )
 
     user = auth.verify_session(session_token)
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Session expired. Please sign in again.",
+            detail="Sitzung abgelaufen. Bitte erneut anmelden.",
         )
     return user
 
@@ -76,6 +76,6 @@ async def require_admin(
     if not user.is_admin:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Admin access required.",
+            detail="Administratorzugriff erforderlich.",
         )
     return user

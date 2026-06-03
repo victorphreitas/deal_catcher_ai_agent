@@ -116,7 +116,7 @@ export function CompanyCard({ company: c }: Props) {
         {/* Net income */}
         <div className="py-2 pr-4 text-right">
           {c.is_profit_hidden ? (
-            <span className="text-[11px] text-slate-600 italic">Protected</span>
+            <span className="text-[11px] text-slate-600 italic">Geschützt</span>
           ) : (
             <span
               className={`text-[11px] font-mono tabular-nums ${
@@ -194,7 +194,7 @@ export function CompanyCard({ company: c }: Props) {
               {/* LLM provider */}
               {c.provider && (
                 <p className="text-[9px] text-slate-600 uppercase tracking-widest">
-                  Analysis by <span className="text-slate-500 capitalize">{c.provider}</span>
+                  Analyse durch <span className="text-slate-500 capitalize">{c.provider}</span>
                 </p>
               )}
 
@@ -448,7 +448,7 @@ function OutreachDraft({
               className="px-3 py-1.5 rounded border border-brand/25 text-[10px] font-semibold
                          text-brand hover:bg-brand/10 transition-colors"
             >
-              {copied ? '✓ Copied' : 'Copy to clipboard'}
+              {copied ? '✓ Kopiert' : 'In Zwischenablage kopieren'}
             </button>
 
             {/* Open in email client */}
@@ -460,7 +460,7 @@ function OutreachDraft({
                              text-[10px] font-semibold text-brand hover:bg-brand/20
                              transition-colors inline-block"
                 >
-                  ↗ Open in Email Client
+                  ↗ Im E-Mail-Programm öffnen
                 </a>
               ) : (
                 <span
@@ -468,7 +468,7 @@ function OutreachDraft({
                              text-[10px] font-semibold text-slate-600
                              cursor-not-allowed inline-block"
                 >
-                  ↗ Open in Email Client
+                  ↗ Im E-Mail-Programm öffnen
                 </span>
               )}
 
@@ -478,7 +478,7 @@ function OutreachDraft({
                                 whitespace-nowrap rounded bg-slate-900 border border-slate-700
                                 px-2 py-1 text-[10px] text-slate-400
                                 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                  No email address available for this target
+                  Keine E-Mail-Adresse für dieses Unternehmen verfügbar
                 </div>
               )}
             </div>

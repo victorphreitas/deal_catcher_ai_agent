@@ -34,7 +34,7 @@ export default function ResetPassword() {
       setStage('complete');
     } catch (err) {
       const axiosErr = err as AxiosError<ApiError>;
-      setError(axiosErr.response?.data?.detail ?? 'Something went wrong. Please try again.');
+      setError(axiosErr.response?.data?.detail ?? 'Ein Fehler ist aufgetreten. Bitte erneut versuchen.');
     } finally {
       setLoading(false);
     }
@@ -44,7 +44,7 @@ export default function ResetPassword() {
     e.preventDefault();
     setError('');
     if (newPassword !== confirm) {
-      setError('Passwords do not match.');
+      setError('Passwörter stimmen nicht überein.');
       return;
     }
     setLoading(true);
@@ -53,7 +53,7 @@ export default function ResetPassword() {
       setStage('done');
     } catch (err) {
       const axiosErr = err as AxiosError<ApiError>;
-      setError(axiosErr.response?.data?.detail ?? 'Invalid or expired reset token.');
+      setError(axiosErr.response?.data?.detail ?? 'Ungültiger oder abgelaufener Reset-Token.');
     } finally {
       setLoading(false);
     }
@@ -71,12 +71,12 @@ export default function ResetPassword() {
           </div>
 
           <h1 className="mb-1 text-2xl font-extrabold gradient-text">
-            {stage === 'done' ? 'Password Reset' : 'Reset Password'}
+            {stage === 'done' ? 'Passwort zurückgesetzt' : 'Passwort zurücksetzen'}
           </h1>
           <p className="mb-8 text-sm text-muted">
-            {stage === 'request' && 'Enter your email to receive a reset link.'}
-            {stage === 'complete' && 'Enter the token from your email and choose a new password.'}
-            {stage === 'done' && 'Your password has been updated successfully.'}
+            {stage === 'request' && 'E-Mail-Adresse eingeben, um einen Reset-Link zu erhalten.'}
+            {stage === 'complete' && 'Token aus der E-Mail eingeben und neues Passwort wählen.'}
+            {stage === 'done' && 'Ihr Passwort wurde erfolgreich aktualisiert.'}
           </p>
 
           {/* ── Stage: request ── */}
@@ -84,7 +84,7 @@ export default function ResetPassword() {
             <form onSubmit={handleRequest} className="space-y-4" noValidate>
               <div>
                 <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                  Email
+                  E-Mail
                 </label>
                 <input
                   className="input"
@@ -107,10 +107,10 @@ export default function ResetPassword() {
                 {loading ? (
                   <span className="flex items-center justify-center gap-2">
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-base/40 border-t-base" />
-                    Sending…
+                    Wird gesendet…
                   </span>
                 ) : (
-                  'Send Reset Link'
+                  'Reset-Link senden'
                 )}
               </button>
             </form>
@@ -127,12 +127,12 @@ export default function ResetPassword() {
 
               <div>
                 <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                  Reset Token
+                  Reset-Token
                 </label>
                 <input
                   className="input font-mono text-xs"
                   type="text"
-                  placeholder="Paste token from email"
+                  placeholder="Token aus E-Mail einfügen"
                   required
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
@@ -141,7 +141,7 @@ export default function ResetPassword() {
 
               <div>
                 <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                  New Password
+                  Neues Passwort
                 </label>
                 <input
                   className="input"
@@ -156,7 +156,7 @@ export default function ResetPassword() {
 
               <div>
                 <label className="mb-1.5 block text-xs font-semibold tracking-widest uppercase text-muted">
-                  Confirm Password
+                  Passwort bestätigen
                 </label>
                 <input
                   className="input"
@@ -179,10 +179,10 @@ export default function ResetPassword() {
                 {loading ? (
                   <span className="flex items-center justify-center gap-2">
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-base/40 border-t-base" />
-                    Resetting…
+                    Wird zurückgesetzt…
                   </span>
                 ) : (
-                  'Set New Password'
+                  'Neues Passwort festlegen'
                 )}
               </button>
             </form>
@@ -195,7 +195,7 @@ export default function ResetPassword() {
               className="btn-primary"
               onClick={() => navigate('/login', { replace: true })}
             >
-              Back to Sign In
+              Zurück zur Anmeldung
             </button>
           )}
 
@@ -207,12 +207,12 @@ export default function ResetPassword() {
             className="text-brand hover:text-brand-dark"
             onClick={() => navigate('/login')}
           >
-            ← Back to Sign In
+            ← Zurück zur Anmeldung
           </button>
         </p>
 
         <p className="mt-4 text-center text-xs text-footer">
-          Deal Catcher AI Agent · Distressed M&amp;A Intelligence
+          Deal Catcher AI Agent · M&amp;A-Krisenradar
         </p>
       </div>
     </div>

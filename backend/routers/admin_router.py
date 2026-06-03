@@ -257,14 +257,14 @@ async def upload_north_data(
     if not file.filename or not file.filename.lower().endswith(".csv"):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="Only .csv files are accepted.",
+            detail="Nur .csv-Dateien sind zulässig.",
         )
 
     contents = await file.read()
     if not contents:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="The uploaded file is empty.",
+            detail="Die hochgeladene Datei ist leer.",
         )
 
     result = process_north_data_csv(

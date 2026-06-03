@@ -41,7 +41,7 @@ export default function Dashboard() {
             ◈ DealCatcher
           </span>
           <span className="hidden sm:block text-[10px] text-slate-600">
-            Distressed M&amp;A Intelligence
+            M&amp;A-Krisenradar
           </span>
         </div>
 
@@ -61,7 +61,7 @@ export default function Dashboard() {
             onClick={signOut}
             className="text-[10px] font-semibold text-slate-600 hover:text-slate-400 transition-colors"
           >
-            Sign out
+            Abmelden
           </button>
         </div>
       </header>
@@ -80,14 +80,14 @@ export default function Dashboard() {
             <div className="flex flex-col items-center justify-center py-32 text-center animate-fade-in">
               <div className="mb-5 text-5xl opacity-10 select-none">◈</div>
               <h2 className="text-base font-semibold gradient-text mb-2">
-                Ready to Hunt
+                Bereit zur Analyse
               </h2>
               <p className="text-sm text-slate-600 max-w-xs leading-relaxed">
-                Configure targets in the ribbon above and press{" "}
+                Zielparameter oben konfigurieren und{" "}
                 <strong className="text-slate-500 font-semibold">
-                  Run Scan
+                  Scan starten
                 </strong>
-                .
+                {" "}drücken.
               </p>
             </div>
           )}
@@ -97,7 +97,7 @@ export default function Dashboard() {
             <div className="flex items-center gap-3 py-10 animate-fade-in">
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand/30 border-t-brand" />
               <span className="text-sm text-slate-500">
-                Connecting to scan stream…
+                Verbindung zum Scan-Stream wird hergestellt…
               </span>
             </div>
           )}
@@ -117,7 +117,7 @@ export default function Dashboard() {
                             px-5 py-4 mb-5 animate-fade-in"
             >
               <p className="text-sm font-semibold text-crisis-acute mb-1">
-                Scan Error
+                Scan-Fehler
               </p>
               <p className="text-xs text-crisis-acute/70 leading-relaxed">
                 {errorMessage}
@@ -126,7 +126,7 @@ export default function Dashboard() {
                 onClick={reset}
                 className="mt-3 text-xs text-slate-500 hover:text-brand transition-colors"
               >
-                Clear &amp; Reset →
+                Zurücksetzen →
               </button>
             </div>
           )}
@@ -135,14 +135,13 @@ export default function Dashboard() {
           {status === "done" && companies.length === 0 && (
             <div className="rounded-card border border-crisis-stable/25 bg-crisis-stable/5 px-5 py-4 mb-5">
               <p className="text-sm font-semibold text-crisis-stable">
-                ✓ Scan complete — no companies matched the active filters for
-                this page.
+                ✓ Scan abgeschlossen — keine Unternehmen entsprechen den aktiven Filtern für diese Seite.
               </p>
               <button
                 onClick={reset}
                 className="mt-2 text-xs text-slate-500 hover:text-brand transition-colors"
               >
-                Reset to run again →
+                Zurücksetzen →
               </button>
             </div>
           )}
@@ -157,10 +156,10 @@ export default function Dashboard() {
               >
                 <p className="text-[9px] font-bold tracking-widest uppercase text-slate-600">
                   {isActive
-                    ? `${companies.length} Analyzed — Scan in Progress`
+                    ? `${companies.length} Analysiert — Scan läuft`
                     : totalMatches > 0
-                      ? `Page ${currentPage} of ${totalPages} · ${totalMatches.toLocaleString()} total matches`
-                      : `${companies.length} Companies · Ranked by Crisis Score`}
+                      ? `Seite ${currentPage} von ${totalPages} · ${totalMatches.toLocaleString()} Treffer gesamt`
+                      : `${companies.length} Unternehmen · Nach Krisenindex sortiert`}
                 </p>
                 {status === "done" && (
                   <button
@@ -168,7 +167,7 @@ export default function Dashboard() {
                     className="text-[9px] font-semibold text-slate-600 hover:text-brand
                                uppercase tracking-widest transition-colors"
                   >
-                    New Scan →
+                    Neuer Scan →
                   </button>
                 )}
               </div>
@@ -178,10 +177,10 @@ export default function Dashboard() {
                 className={`grid ${DEAL_GRID} border-b border-slate-800 bg-slate-950/40`}
               >
                 <ColHd center>#</ColHd>
-                <ColHd>Company</ColHd>
+                <ColHd>Unternehmen</ColHd>
                 <ColHd center>Score</ColHd>
-                <ColHd>Category</ColHd>
-                <ColHd right>Net Income</ColHd>
+                <ColHd>Kategorie</ColHd>
+                <ColHd right>Jahresergebnis</ColHd>
                 <div />
               </div>
 
@@ -206,13 +205,13 @@ export default function Dashboard() {
                                disabled:border-slate-800 disabled:text-slate-700
                                disabled:cursor-not-allowed"
                   >
-                    ← Previous
+                    ← Vorherige
                   </button>
 
                   <span className="text-[9px] font-mono tabular-nums text-slate-500">
-                    Page {currentPage} of {totalPages}
+                    Seite {currentPage} von {totalPages}
                     <span className="mx-2 text-slate-700">·</span>
-                    {totalMatches.toLocaleString()} total results
+                    {totalMatches.toLocaleString()} Treffer gesamt
                   </span>
 
                   <button
@@ -225,7 +224,7 @@ export default function Dashboard() {
                                disabled:border-slate-800 disabled:text-slate-700
                                disabled:cursor-not-allowed"
                   >
-                    Next →
+                    Nächste →
                   </button>
                 </div>
               )}
