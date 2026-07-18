@@ -40,10 +40,15 @@ export default {
           from: { opacity: '0', transform: 'translateY(-8px)' },
           to:   { opacity: '1', transform: 'translateY(0)' },
         },
+        'slide-up': {
+          from: { opacity: '0', transform: 'translate(-50%, 12px)' },
+          to:   { opacity: '1', transform: 'translate(-50%, 0)' },
+        },
       },
       animation: {
         'fade-in':    'fade-in 0.18s ease-out',
         'slide-down': 'slide-down 0.18s ease-out',
+        'slide-up':   'slide-up 0.2s ease-out',
       },
     },
   },

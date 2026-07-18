@@ -200,6 +200,7 @@ class CompanyFinancialSummary:
     email: Optional[str] = None
     website: Optional[str] = None
     linkedin_url: Optional[str] = None
+    liquidation_date: Optional[str] = None
 
 
 def compute_summary(company: CompanyRaw) -> CompanyFinancialSummary:
@@ -217,6 +218,7 @@ def compute_summary(company: CompanyRaw) -> CompanyFinancialSummary:
         email=getattr(company, "email", None),
         website=getattr(company, "website", None),
         linkedin_url=getattr(company, "linkedin_url", None),
+        liquidation_date=getattr(company, "liquidation_date", None),
     )
     if not years:
         return summary

@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+from datetime import date, datetime
 from pathlib import Path
 from typing import Callable
 
@@ -76,6 +77,16 @@ def _format_net_income_eur(value: float | None) -> str:
     return f"€ {sign}{whole.replace(',', '.')},{dec}"
 
 
+def _parse_date(value: str | None) -> date | None:
+    """Parses an ISO-ish date string (YYYY-MM-DD, optionally with time) into a date. None if unparseable."""
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(str(value)[:10]).date()
+    except (ValueError, TypeError):
+        return None
+
+
 def _apply_post_scrape_filters(companies: list[CompanyRaw], config: dict) -> list[CompanyRaw]:
     """
     Post-scrape, pre-LLM filter gate for the Open Register pipeline.
@@ -89,11 +100,14 @@ def _apply_post_scrape_filters(companies: list[CompanyRaw], config: dict) -> lis
                          of company.legal_form; e.g. "GmbH" matches "GmbH & Co. KG"
       or_founded_before — companies with a known founded_year strictly greater
                           than this value are dropped
+      or_liquidation_after — companies with a known liquidation_date strictly
+                          before this value (parsed as date) are dropped
     """
     legal_form_filter: str | None = (config.get("or_legal_form") or "").strip().lower() or None
     founded_before: int | None = config.get("or_founded_before")
+    liquidation_after: date | None = _parse_date(config.get("or_liquidation_after"))
 
-    if legal_form_filter is None and founded_before is None:
+    if legal_form_filter is None and founded_before is None and liquidation_after is None:
         return companies
 
     passed: list[CompanyRaw] = []
@@ -106,6 +120,11 @@ def _apply_post_scrape_filters(companies: list[CompanyRaw], config: dict) -> lis
         if founded_before is not None:
             fy = getattr(company, "founded_year", None)
             if fy is not None and fy > founded_before:
+                continue
+
+        if liquidation_after is not None:
+            ld = _parse_date(getattr(company, "liquidation_date", None))
+            if ld is not None and ld < liquidation_after:
                 continue
 
         passed.append(company)
@@ -389,6 +408,7 @@ def run_scan_task(scan_id: str, config: dict) -> None:
                 "email": r.email,
                 "website": r.website,
                 "linkedin_url": r.linkedin_url,
+                "liquidation_date": r.liquidation_date,
                 "has_outreach_draft": bool(r.outreach_draft),
                 "outreach_draft": r.outreach_draft or "",
             })

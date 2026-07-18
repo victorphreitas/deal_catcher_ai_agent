@@ -73,6 +73,7 @@ export interface OpenRegisterFilters {
   or_min_revenue?: number;
   or_legal_form?: string;
   or_founded_before?: number;
+  or_liquidation_after?: string;
 }
 
 export type ScanPayload = Partial<ApiConfig> & NorthDataFilters & OpenRegisterFilters & {
@@ -112,6 +113,7 @@ export interface CompanyResult {
   email: string | null;
   website: string | null;
   linkedin_url: string | null;
+  liquidation_date?: string | null;
   has_outreach_draft: boolean;
   outreach_draft: string;
   // M&A Distress Core — present on North Data results, absent on Open Register results
@@ -121,4 +123,17 @@ export interface CompanyResult {
   earnings_cagr_pct?: number | null;
   revenue_cagr_pct?: number | null;
   cash_on_hand_eur?: number | null;
+}
+
+// ── Curated report dispatch (POST /api/reports/send-curated) ──────────────────
+
+export interface SendCuratedReportPayload {
+  email_to: string;
+  language: 'de' | 'en';
+  companies: CompanyResult[];
+}
+
+export interface SendCuratedReportResponse {
+  sent: boolean;
+  count: number;
 }

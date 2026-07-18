@@ -38,11 +38,12 @@ const DEFAULTS: ApiConfig = {
 };
 
 const OR_DEFAULTS: OpenRegisterFilters = {
-  or_company_status:  undefined,
-  or_distress_only:   false,
-  or_min_revenue:     undefined,
-  or_legal_form:      '',
-  or_founded_before:  undefined,
+  or_company_status:    undefined,
+  or_distress_only:     false,
+  or_min_revenue:       undefined,
+  or_legal_form:        '',
+  or_founded_before:    undefined,
+  or_liquidation_after: undefined,
 };
 
 const ND_DEFAULTS: NorthDataFilters = {
@@ -158,6 +159,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
       if (orFilters.or_min_revenue != null)     payload.or_min_revenue     = orFilters.or_min_revenue;
       if (orFilters.or_legal_form)              payload.or_legal_form      = orFilters.or_legal_form;
       if (orFilters.or_founded_before != null)  payload.or_founded_before  = orFilters.or_founded_before;
+      if (orFilters.or_liquidation_after)       payload.or_liquidation_after = orFilters.or_liquidation_after;
     } else {
       if (ndFilters.nd_min_revenue != null)      payload.nd_min_revenue      = ndFilters.nd_min_revenue;
       if (ndFilters.nd_max_revenue != null)      payload.nd_max_revenue      = ndFilters.nd_max_revenue;
@@ -207,7 +209,7 @@ export function ConfigPanel({ scanStatus, onStartScan }: Props) {
     if (dataSource === 'open_register') {
       return !!(orFilters.or_company_status || orFilters.or_distress_only ||
                 orFilters.or_min_revenue != null || orFilters.or_legal_form ||
-                orFilters.or_founded_before != null);
+                orFilters.or_founded_before != null || orFilters.or_liquidation_after);
     }
     return !!(ndFilters.nd_keyword_subject ||
               ndFilters.nd_min_revenue != null || ndFilters.nd_max_revenue != null ||
@@ -481,6 +483,22 @@ function OrAdvanced({
             }
           />
         </AdvField>
+        <AdvField
+          label="Liquidation nach (Datum)"
+          tooltip="Nur Unternehmen mit Liquidationsbeginn ab diesem Datum; fehlendes Datum lässt das Unternehmen passieren"
+        >
+          <input
+            type="date" className="adv-input"
+            value={orFilters.or_liquidation_after ?? ''}
+            onChange={e =>
+              setOr('or_liquidation_after', e.target.value || undefined)
+            }
+          />
+          <p className="text-xs text-slate-400 mt-1">Format: TT.MM.JJJJ</p>
+        </AdvField>
+
+        <hr className="my-4 border-slate-700" />
+
         <AdvToggle
           label="Nur Krisenunternehmen (Jahresergebnis ≤ 0)"
           checked={orFilters.or_distress_only ?? false}

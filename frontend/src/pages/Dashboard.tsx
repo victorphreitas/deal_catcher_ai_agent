@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { useScanStream } from "../hooks/useScanStream";
@@ -5,9 +6,11 @@ import { ConfigPanel } from "../components/ConfigPanel";
 import { StepIndicator } from "../components/StepIndicator";
 import { LiveLogStream } from "../components/LiveLogStream";
 import { CompanyCard } from "../components/CompanyCard";
+import { SelectionActionBar } from "../components/SelectionActionBar";
+import type { CompanyResult } from "../types/api";
 
 // Shared grid template — must stay in sync with CompanyCard's row grid
-export const DEAL_GRID = "grid-cols-[3rem_1fr_5.5rem_10rem_10rem_3rem]";
+export const DEAL_GRID = "grid-cols-[2.5rem_3rem_1fr_5.5rem_10rem_10rem_3rem]";
 
 export default function Dashboard() {
   const { user, isAdmin, signOut } = useAuth();
@@ -24,6 +27,47 @@ export default function Dashboard() {
     reset,
     goToPage,
   } = useScanStream();
+
+  // ── Curated selection (independent of useScanStream — survives page nav) ──
+  const [selected, setSelected] = useState<Map<string, CompanyResult>>(new Map());
+
+  function toggleSelect(company: CompanyResult) {
+    setSelected((prev) => {
+      const next = new Map(prev);
+      if (next.has(company.company_id)) next.delete(company.company_id);
+      else next.set(company.company_id, company);
+      return next;
+    });
+  }
+
+  function selectAllOnPage() {
+    setSelected((prev) => {
+      const next = new Map(prev);
+      companies.forEach((c) => next.set(c.company_id, c));
+      return next;
+    });
+  }
+
+  function deselectAllOnPage() {
+    setSelected((prev) => {
+      const next = new Map(prev);
+      companies.forEach((c) => next.delete(c.company_id));
+      return next;
+    });
+  }
+
+  function clearSelection() {
+    setSelected(new Map());
+  }
+
+  function handleReset() {
+    clearSelection();
+    reset();
+  }
+
+  const allOnPageSelected =
+    companies.length > 0 && companies.every((c) => selected.has(c.company_id));
+  const someOnPageSelected = companies.some((c) => selected.has(c.company_id));
 
   const isActive = status === "running" || status === "starting";
   const totalPages = totalMatches > 0 ? Math.ceil(totalMatches / 50) : 1;
@@ -123,7 +167,7 @@ export default function Dashboard() {
                 {errorMessage}
               </p>
               <button
-                onClick={reset}
+                onClick={handleReset}
                 className="mt-3 text-xs text-slate-500 hover:text-brand transition-colors"
               >
                 Zurücksetzen →
@@ -138,7 +182,7 @@ export default function Dashboard() {
                 ✓ Scan abgeschlossen — keine Unternehmen entsprechen den aktiven Filtern für diese Seite.
               </p>
               <button
-                onClick={reset}
+                onClick={handleReset}
                 className="mt-2 text-xs text-slate-500 hover:text-brand transition-colors"
               >
                 Zurücksetzen →
@@ -163,7 +207,7 @@ export default function Dashboard() {
                 </p>
                 {status === "done" && (
                   <button
-                    onClick={reset}
+                    onClick={handleReset}
                     className="text-[9px] font-semibold text-slate-600 hover:text-brand
                                uppercase tracking-widest transition-colors"
                   >
@@ -176,6 +220,22 @@ export default function Dashboard() {
               <div
                 className={`grid ${DEAL_GRID} border-b border-slate-800 bg-slate-950/40`}
               >
+                <div className="h-8 flex items-center justify-center">
+                  <input
+                    type="checkbox"
+                    checked={allOnPageSelected}
+                    ref={(el) => {
+                      if (el) el.indeterminate = someOnPageSelected && !allOnPageSelected;
+                    }}
+                    onChange={() =>
+                      allOnPageSelected ? deselectAllOnPage() : selectAllOnPage()
+                    }
+                    aria-label="Alle auf dieser Seite auswählen"
+                    className="h-3.5 w-3.5 rounded-sm border-slate-700 bg-slate-900
+                               text-brand accent-brand cursor-pointer
+                               focus:ring-1 focus:ring-brand/50 focus:ring-offset-0"
+                  />
+                </div>
                 <ColHd center>#</ColHd>
                 <ColHd>Unternehmen</ColHd>
                 <ColHd center>Score</ColHd>
@@ -186,7 +246,12 @@ export default function Dashboard() {
 
               {/* Rows */}
               {companies.map((company) => (
-                <CompanyCard key={company.company_id} company={company} />
+                <CompanyCard
+                  key={company.company_id}
+                  company={company}
+                  selected={selected.has(company.company_id)}
+                  onToggleSelect={() => toggleSelect(company)}
+                />
               ))}
 
               {/* ── Pagination strip ───────────────────────────────────────── */}
@@ -232,6 +297,13 @@ export default function Dashboard() {
           )}
         </div>
       </main>
+
+      {selected.size > 0 && (
+        <SelectionActionBar
+          companies={Array.from(selected.values())}
+          onClear={clearSelection}
+        />
+      )}
     </div>
   );
 }

@@ -5,7 +5,7 @@
  * Expanded:  full-width inline panel with LLM analysis, diagnoses, outreach draft.
  *
  * Grid template (must match Dashboard.tsx DEAL_GRID):
- *   grid-cols-[3rem_1fr_5.5rem_10rem_10rem_3rem]
+ *   grid-cols-[2.5rem_3rem_1fr_5.5rem_10rem_10rem_3rem]
  */
 import { useState } from 'react';
 import type { CompanyResult } from '../types/api';
@@ -31,6 +31,14 @@ function fmtPct(val: number): string {
   return `${val >= 0 ? '+' : ''}${val.toFixed(1)}%`;
 }
 
+function fmtDateDe(iso: string): string | null {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  return `${dd}.${mm}.${d.getUTCFullYear()}`;
+}
+
 function scoreBadgeClass(category: string): string {
   const c = category.toLowerCase();
   if (c.includes('acute') || c.includes('akut'))          return 'text-crisis-acute   bg-crisis-acute/10   border-crisis-acute/30';
@@ -47,15 +55,17 @@ const DIAGNOSES = [
   { key: 'diagnosis_balance_sheet_quality', label: 'Bilanzqualität'         },
 ] as const;
 
-const GRID = 'grid grid-cols-[3rem_1fr_5.5rem_10rem_10rem_3rem]';
+const GRID = 'grid grid-cols-[2.5rem_3rem_1fr_5.5rem_10rem_10rem_3rem]';
 
 // ── CompanyCard ──────────────────────────────────────────────────────────────
 
 interface Props {
   company: CompanyResult;
+  selected: boolean;
+  onToggleSelect: () => void;
 }
 
-export function CompanyCard({ company: c }: Props) {
+export function CompanyCard({ company: c, selected, onToggleSelect }: Props) {
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -70,6 +80,20 @@ export function CompanyCard({ company: c }: Props) {
                       ? 'bg-slate-900/60'
                       : 'hover:bg-slate-900/40'}`}
       >
+        {/* Select */}
+        <div className="flex items-center justify-center h-12">
+          <input
+            type="checkbox"
+            checked={selected}
+            onChange={onToggleSelect}
+            onClick={(e) => e.stopPropagation()}
+            aria-label={`${c.name} auswählen`}
+            className="h-3.5 w-3.5 rounded-sm border-slate-700 bg-slate-900
+                       text-brand accent-brand cursor-pointer
+                       focus:ring-1 focus:ring-brand/50 focus:ring-offset-0"
+          />
+        </div>
+
         {/* Rank */}
         <div className="flex items-center justify-center h-12 text-[10px] font-mono font-bold text-slate-600">
           {String(c.rank).padStart(2, '0')}
@@ -111,6 +135,11 @@ export function CompanyCard({ company: c }: Props) {
           <span className={`pill border ${scoreBadgeClass(c.category)}`}>
             {c.category}
           </span>
+          {c.liquidation_date && fmtDateDe(c.liquidation_date) && (
+            <span className="block mt-1 text-[9px] text-slate-500 whitespace-nowrap">
+              In Liquidation seit {fmtDateDe(c.liquidation_date)}
+            </span>
+          )}
         </div>
 
         {/* Net income */}

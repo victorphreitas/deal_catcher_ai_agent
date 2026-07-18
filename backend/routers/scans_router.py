@@ -9,12 +9,13 @@ Auth: both endpoints require a valid dc_api_token cookie (Phase A.2).
 """
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Literal, Optional
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from backend.config import settings
 from backend.dependencies import get_current_user
@@ -58,6 +59,7 @@ class ScanConfig(BaseModel):
     or_min_revenue: Optional[float] = Field(default=None, ge=0)
     or_legal_form: Optional[str] = None
     or_founded_before: Optional[int] = Field(default=None, ge=1800, le=2100)
+    or_liquidation_after: Optional[str] = None
 
     # ── North Data filter fields ──────────────────────────────────────────────
     nd_min_revenue: Optional[float] = Field(default=None, ge=0)
@@ -100,6 +102,17 @@ class ScanConfig(BaseModel):
     nd_outreach_language: Optional[Literal['de', 'en']] = None
     nd_min_crisis_score_for_outreach: Optional[int] = Field(default=None, ge=0, le=100)
     nd_max_outreach_drafts: Optional[int] = Field(default=None, ge=0)
+
+    @field_validator("or_liquidation_after")
+    @classmethod
+    def _validate_or_liquidation_after(cls, value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return value
+        try:
+            datetime.fromisoformat(value[:10])
+        except ValueError:
+            raise ValueError("Invalid date format. Expected YYYY-MM-DD")
+        return value
 
 
 class ScanCreatedResponse(BaseModel):

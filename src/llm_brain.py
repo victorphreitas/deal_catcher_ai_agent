@@ -72,6 +72,7 @@ class LLMScoreResult:
     email: Optional[str] = None
     website: Optional[str] = None
     linkedin_url: Optional[str] = None
+    liquidation_date: Optional[str] = None
     outreach_draft: Optional[str] = None
 
     @property
@@ -624,5 +625,6 @@ def analyze_company(
         email=getattr(summary, "email", None),
         website=getattr(summary, "website", None),
         linkedin_url=getattr(summary, "linkedin_url", None),
+        liquidation_date=getattr(summary, "liquidation_date", None),
         outreach_draft=outreach_draft,
     )

@@ -67,6 +67,8 @@ _TRANSLATIONS: dict[str, dict[str, str]] = {
         "smart_link_text":    "🔍 Kontakte bei Google recherchieren",
         "outreach_btn_text":  "📧 Outreach-Entwurf öffnen",
         "profit_hidden":      "GEHEIM / GESCHÜTZT",
+        "curated_banner_title": "✦ Kuratierter Bericht",
+        "curated_banner_body":  "Manuell ausgewählt — {n} Unternehmen.",
         "analyst_note_title": "💡 Analysten-Hinweis",
         "analyst_note_body":  (
             "Ertragsdaten (GuV) nicht im Kurzbilanz enthalten. "
@@ -102,6 +104,8 @@ _TRANSLATIONS: dict[str, dict[str, str]] = {
         "smart_link_text":    "🔍 Research contacts on Google",
         "outreach_btn_text":  "📧 Open Outreach Draft",
         "profit_hidden":      "CONFIDENTIAL / PROTECTED",
+        "curated_banner_title": "✦ Curated Report",
+        "curated_banner_body":  "Manually selected — {n} companies.",
         "analyst_note_title": "💡 Analyst Note",
         "analyst_note_body":  (
             "Earnings data (P&L) not included in the condensed balance sheet. "
@@ -179,9 +183,17 @@ def _escape(s: str) -> str:
 
 # ── HTML builder ──────────────────────────────────────────────────────────────
 
-def _build_html(results: List[Any], language: str = "de") -> str:
+def _build_html(results: List[Any], language: str = "de", is_curated: bool = False) -> str:
     """Build the executive report HTML in the requested language."""
     T = _t(language)
+
+    curated_banner = ""
+    if is_curated:
+        curated_banner = f"""
+            <div class="curated-banner">
+                <strong>{_escape(T["curated_banner_title"])}</strong>
+                <span>{_escape(T["curated_banner_body"].format(n=len(results)))}</span>
+            </div>"""
 
     rows = []
     for r in results:
@@ -304,6 +316,7 @@ def _build_html(results: List[Any], language: str = "de") -> str:
         .header {{ background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); color: #fff; padding: 24px 32px; }}
         .header h1 {{ margin: 0; font-size: 1.5rem; font-weight: 600; }}
         .header p {{ margin: 8px 0 0; opacity: .9; font-size: .95rem; }}
+        .curated-banner {{ background: #fff8e6; border-bottom: 3px solid #e6a800; padding: 10px 32px; font-size: .9rem; color: #7a5b00; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }}
         .content {{ padding: 32px; }}
         h2 {{ margin: 0 0 20px; font-size: 1.15rem; color: #1e3a5f; border-bottom: 2px solid #e0e0e0; padding-bottom: 8px; }}
         table {{ width: 100%; border-collapse: collapse; font-size: .9rem; table-layout: fixed; }}
@@ -347,6 +360,7 @@ def _build_html(results: List[Any], language: str = "de") -> str:
             <h1>{_escape(T["h1"])}</h1>
             <p>{_escape(T["subtitle"])}</p>
         </div>
+        {curated_banner}
         <div class="content">
             <h2>{_escape(T["section_overview"])}</h2>
             <div class="table-wrapper" style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: block;">
@@ -378,7 +392,12 @@ def _build_html(results: List[Any], language: str = "de") -> str:
 
 # ── Public API ────────────────────────────────────────────────────────────────
 
-def send_executive_report(results: list, recipient_email: str, language: str = "de") -> None:
+def send_executive_report(
+    results: list,
+    recipient_email: str,
+    language: str = "de",
+    is_curated: bool = False,
+) -> None:
     """Send the executive HTML report via Resend. language: 'de' | 'en'."""
     T = _t(language)
     api_key   = (os.getenv("RESEND_API_KEY") or "").strip()
@@ -390,10 +409,14 @@ def send_executive_report(results: list, recipient_email: str, language: str = "
     if not to_addr:
         raise ValueError("recipient_email não pode ser vazio")
 
+    subject = T["email_subject"]
+    if is_curated:
+        subject = f"[Kuratiert] {subject}" if language == "de" else f"[Curated] {subject}"
+
     resend.api_key = api_key
     resend.Emails.send({
         "from":    from_addr or "Deal Catcher <onboarding@resend.dev>",
         "to":      [to_addr],
-        "subject": T["email_subject"],
-        "html":    _build_html(results, language=language),
+        "subject": subject,
+        "html":    _build_html(results, language=language, is_curated=is_curated),
     })

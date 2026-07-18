@@ -15,7 +15,7 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
 from backend.limiter import limiter
-from backend.routers import admin_router, auth_router, config_router, scans_router
+from backend.routers import admin_router, auth_router, config_router, reports_router, scans_router
 
 
 # ── Lifespan ─────────────────────────────────────────────────────────────────
@@ -118,10 +118,11 @@ app.add_middleware(
 
 # ── Routers ───────────────────────────────────────────────────────────────────
 
-app.include_router(config_router.router, prefix="/api")
-app.include_router(auth_router.router,   prefix="/api")
-app.include_router(scans_router.router,  prefix="/api")
-app.include_router(admin_router.router,  prefix="/api")
+app.include_router(config_router.router,  prefix="/api")
+app.include_router(auth_router.router,    prefix="/api")
+app.include_router(scans_router.router,   prefix="/api")
+app.include_router(admin_router.router,   prefix="/api")
+app.include_router(reports_router.router, prefix="/api")
 
 
 # ── Utility endpoints ─────────────────────────────────────────────────────────

@@ -310,6 +310,7 @@ def map_api_response_to_company_raw(company_id: str, api_response: dict[str, Any
         if not isinstance(representation, list):
             representation = []
         management_names = []
+        liquidation_date: Optional[str] = None
         for r in representation:
             item = r if isinstance(r, dict) else {}
             role = (item.get("role") or item.get("position") or getattr(r, "role", None) or getattr(r, "position", "") or "").upper()
@@ -317,6 +318,10 @@ def map_api_response_to_company_raw(company_id: str, api_response: dict[str, Any
                 n = (item.get("name") or getattr(r, "name", None) or "").strip()
                 if n and n not in management_names:
                     management_names.append(n)
+            if role == "LIQUIDATOR" and liquidation_date is None:
+                sd = (item.get("start_date") or getattr(r, "start_date", None) or "").strip() or None
+                if sd:
+                    liquidation_date = sd
         contact = api_response.get("contact") or {}
         if not isinstance(contact, dict):
             contact = {}
@@ -365,6 +370,7 @@ def map_api_response_to_company_raw(company_id: str, api_response: dict[str, Any
             founded_year=founded_year,
             status=status,
             publications=publications,
+            liquidation_date=liquidation_date,
         )
     except Exception:
         return None

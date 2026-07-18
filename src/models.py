@@ -56,6 +56,7 @@ class CompanyRaw(BaseModel):
     founded_year: Optional[int] = None
     status: Optional[str] = None
     publications: list[dict] = Field(default_factory=list)
+    liquidation_date: Optional[str] = Field(default=None, description="Data de início da liquidação (representation role=LIQUIDATOR, start_date)")
 
 
 def load_mock_companies(path: str | Path) -> list[CompanyRaw]:
